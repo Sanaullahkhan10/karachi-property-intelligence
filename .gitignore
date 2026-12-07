@@ -1,0 +1,24 @@
+# Private handoff notes for AI tools
+.notes/
+
+# Secrets (never commit these)
+.env
+*.key
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Raw and intermediate data stay on my laptop
+data/raw/
+data/interim/
+
+# Editor and OS files
+.vscode/
+Thumbs.db

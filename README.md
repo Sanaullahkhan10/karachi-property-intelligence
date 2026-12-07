@@ -1,0 +1,22 @@
+# Karachi Property Intelligence
+
+End-to-end data analytics and machine learning project on Karachi real estate listings:
+data cleaning, exploratory analysis, SQL insights, price prediction, a similar-property
+recommender and a Streamlit web app.
+
+## Status
+
+Work in progress. Project setup is done; data collection is next.
+
+## Planned contents
+
+- Data cleaning (PKR prices, Marla / Kanal / sq yd area units)
+- Exploratory data analysis and market insights
+- SQL business questions (for example rental yield by area)
+- Price prediction model with explainability (SHAP)
+- Similar-property recommender
+- Streamlit app
+
+## Tech stack
+
+Python, pandas, scikit-learn, SQL, Streamlit (more will be added)
