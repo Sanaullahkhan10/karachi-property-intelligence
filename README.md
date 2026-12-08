@@ -5,11 +5,9 @@ data cleaning, exploratory analysis, SQL insights, price prediction, a similar-p
 recommender and a Streamlit web app.
 
 ## Status
-
 Work in progress. Project setup is done; data collection is next.
 
 ## Planned contents
-
 - Data cleaning (PKR prices, Marla / Kanal / sq yd area units)
 - Exploratory data analysis and market insights
 - SQL business questions (for example rental yield by area)
@@ -18,5 +16,10 @@ Work in progress. Project setup is done; data collection is next.
 - Streamlit app
 
 ## Tech stack
-
 Python, pandas, scikit-learn, SQL, Streamlit (more will be added)
+
+## Setup
+
+    python -m venv .venv
+    .\.venv\Scripts\Activate.ps1
+    pip install -r requirements.txt
