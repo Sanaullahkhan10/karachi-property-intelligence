@@ -23,3 +23,7 @@ Python, pandas, scikit-learn, SQL, Streamlit (more will be added)
     python -m venv .venv
     .\.venv\Scripts\Activate.ps1
     pip install -r requirements.txt
+
+## Data sources
+- Property Data for Pakistan (Zameen listings with prices, area and coordinates), Open Data Pakistan, organization CHISEL, licensed CC BY. Listings were added between Aug 2018 and Jul 2019 (dataset published May 2020). https://opendata.com.pk/dataset/property-data-for-pakistan
+- Raw data files are not stored in this repository.
