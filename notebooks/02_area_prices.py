@@ -146,3 +146,101 @@ for chart_purpose, chart_type in CHARTS:
     if not chart_file.exists():
         raise FileNotFoundError(chart_file.name)
 print("saved " + str(len(CHARTS)) + " charts in reports/figures")
+
+# %% [markdown]
+# ## Insights
+# The text below is calculated from the table every time the notebook runs, so the numbers always match the data.
+
+# %%
+def show_markdown(text):
+    # Show text as formatted markdown in the notebook output.
+    from IPython.display import Markdown, display
+
+    display(Markdown(text))
+
+
+def money(value):
+    # Format an amount as PKR with thousands separators.
+    return "PKR " + format(round(value), ",")
+
+
+def area_word(count):
+    # Return "area" or "areas" for a count.
+    if count == 1:
+        return "area"
+    return "areas"
+
+
+TYPE_LABELS = {"other": "other (type not stated in the listing)"}
+MIN_AREAS_FOR_COMPARISON = 5
+
+insight_lines = []
+for (purpose, type_group), group in table.groupby(["purpose", "type_group"]):
+    prices = group["median_price_per_sq_yd"]
+    lowest = group.loc[prices.idxmin()]
+    highest = group.loc[prices.idxmax()]
+    label = TYPE_LABELS.get(type_group, type_group)
+    if purpose == "rent":
+        unit = "per sq yd per month"
+    else:
+        unit = "per sq yd"
+    total_listings = format(int(group["listings"].sum()), ",")
+    start = "- **" + purpose.title() + " " + label + "** ("
+    start = start + str(len(group)) + " " + area_word(len(group)) + ", "
+    start = start + total_listings + " listings): "
+
+    if len(group) < MIN_AREAS_FOR_COMPARISON:
+        # Too few areas to compare, so only describe what is there.
+        names = ", ".join(group["area"].tolist())
+        line = start + "only " + names + " qualifies (" + money(prices.median())
+        line = line + " " + unit + "), so areas cannot be compared."
+    else:
+        gap = highest["median_price_per_sq_yd"] / lowest["median_price_per_sq_yd"]
+        line = start + "the typical area is " + money(prices.median()) + " " + unit
+        if type_group == "flat":
+            # Flats are usually quoted per sq ft in Karachi (1 sq yd = 9 sq ft).
+            line = line + " (about " + money(prices.median() / 9) + " per sq ft)"
+        line = line + ". The middle half of areas lies between "
+        line = line + money(prices.quantile(0.25)) + " and "
+        line = line + money(prices.quantile(0.75)) + ". "
+        line = line + "The highest is " + highest["area"] + " ("
+        line = line + money(highest["median_price_per_sq_yd"]) + ", "
+        line = line + str(int(highest["listings"])) + " listings) and the lowest is "
+        line = line + lowest["area"] + " (" + money(lowest["median_price_per_sq_yd"])
+        line = line + ", " + str(int(lowest["listings"])) + " listings), a gap of "
+        line = line + str(round(gap, 1)) + " times."
+        if type_group == "plot":
+            line = line + " Plot areas may mix commercial and residential plots,"
+            line = line + " so this gap is not like for like."
+    insight_lines.append(line)
+
+show_markdown("\n".join(insight_lines))
+
+# %%
+# Do areas that are expensive for houses also look expensive for flats? (sale prices only)
+sale_table = table[table["purpose"] == "sale"]
+by_type = sale_table.pivot(index="area", columns="type_group", values="median_price_per_sq_yd")
+shared = by_type[["house", "flat"]].dropna()
+if len(shared) >= 15:
+    rank_corr = shared["house"].corr(shared["flat"], method="spearman")
+    show_markdown(
+        "**Rank agreement between houses and flats.** In " + str(len(shared))
+        + " areas that have both, the rank correlation of price per sq yd is "
+        + str(round(rank_corr, 2)) + " (1.0 means the same order, 0 means no link)."
+    )
+else:
+    show_markdown(
+        "**Houses versus flats.** Only " + str(len(shared))
+        + " areas have both houses and flats for sale in the table, which is too few"
+        + " to compare their price order."
+    )
+
+# %% [markdown]
+# ## Limits to keep in mind
+# - These are asking prices from one scrape on 2026-12-08, not final sale prices.
+# - Only areas with at least 30 usable listings are included, and very wide areas are left out. The tables describe the main parts of the city, not every small neighbourhood.
+# - The table covers about 56 to 67 percent of the usable flat and house listings, 82 percent of the sale plots, 24 percent of the sale portions and 4 to 6 percent of the listings with no stated type.
+# - Groups with fewer than five areas are described but not compared.
+# - Plot areas may mix commercial and residential plots. Commercial plots usually cost much more per sq yd, so the top plot areas can be commercial areas.
+# - A median describes the typical listing in an area. Mixed areas can hide large differences inside them.
+# - Rent is treated as a monthly amount. This is inferred from the data and not confirmed by the source.
