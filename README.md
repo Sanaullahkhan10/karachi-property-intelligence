@@ -42,3 +42,30 @@ These points describe the 2026 snapshot. Full details: reports/data_quality_repo
 - Rent is treated as monthly. This is inferred from a median gross yield of 4.27 percent and is not confirmed.
 - Sale and rent are always analysed separately. Areas are in square yards (Karachi convention) and 1 square yard is 9 square feet. Marla and Kanal are never converted by guessing.
 - Built year is known for only about 24 percent of rows. Furnished status comes only from the exact tag, so no tag means unknown. Unknown parking stays missing, not zero.
+
+<!-- growth:start -->
+## Price growth by place (2018-19 to 2026)
+
+How much did asking prices per sq yd change between the 2018-19 snapshot and the 2026 snapshot? The table is built per place, property type and purpose. Only places with at least 30 usable listings in both snapshots are included.
+
+![Sale price growth by place](reports/figures/growth_sale_by_place.png)
+
+![Rent growth by place](reports/figures/growth_rent_by_place.png)
+
+Results (all numbers come from `data/processed/growth_by_place.csv`):
+
+- Sale: 29 place and property type groups, typical ratio 1.98 (median of the place ratios), place ratios from 1.34 to 4.51. Precision labels: 19 high, 8 medium, 2 low.
+- Rent: 31 place and property type groups, typical ratio 2.32 (median of the place ratios), place ratios from 1.56 to 3.11. Precision labels: 13 high, 12 medium, 6 low.
+
+How to read the charts: each dot is the ratio 2026 / 2018-19 of the median price per sq yd for one place and property type. The bar is a 95 percent bootstrap interval (2,000 draws, seed 42, each snapshot resampled separately). The marker fill is the precision label: high if the interval width is 15 percent of the ratio or less and both snapshots have 50 or more rows, low if the width is above 25 percent, medium otherwise. The dashed line is the median of the place ratios, not a city ratio.
+
+Limits:
+
+- These are asking prices from listings, not final sale prices, in nominal PKR (no inflation adjustment).
+- Only flats, houses and portions are compared, because the 2018-19 file has no plots. Rows flagged by the price and area checks are left out. Wide areas from the cleaning step (for example Gadap Town and University Road) are left out too.
+- The intervals and the precision label show sampling noise only. Repeated listings are kept, and the bootstrap treats every listing as independent.
+- Rent: the sources do not state the rent period. Rent looks monthly in both files (gross yield check on 40 common places, median yield ratio 1.21), so the rent ratios assume the same period in both files. This is not confirmed.
+- 2018-19 areas are given in Marla and Kanal. The factors 1 Marla = 25 sq yd and 1 Kanal = 500 sq yd were tested on the data. This is evidence, not proof.
+- The old files have no building age or quality. A size band check changed the place ratios by about 2 to 7 percent at the median, so size mix is not the main driver, but other differences between the snapshots remain.
+- The 2023 file was scraped for only Bahria Town Karachi, DHA Defence and Clifton, so it is not citywide and is not part of this table.
+<!-- growth:end -->
