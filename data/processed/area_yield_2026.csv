@@ -1,0 +1,119 @@
+area,type_group,sale_listings,rent_listings,median_sale_per_sq_yd,median_rent_per_sq_yd,gross_yield_percent
+Al-Murtaza Commercial Area,flat,24,28,276970.28,1250.0,5.42
+Askari 5,flat,33,20,150150.15,449.83,3.6
+Askari 6,flat,66,62,129129.13,350.61,3.26
+Badar Commercial Area,flat,29,37,139344.26,769.23,6.62
+Bahadurabad,flat,24,37,203390.69,900.0,5.31
+Bahria Apartments,flat,32,36,81094.34,325.09,4.81
+Bahria Heights,flat,25,17,59016.39,327.87,6.67
+Bahria Town - Precinct 19,flat,17,13,77319.59,330.19,5.12
+Bath Island,flat,33,87,329341.32,1045.08,3.81
+Bukhari Commercial Area,flat,49,98,260000.0,1159.79,5.35
+Burj-Ul-Harmain,flat,24,52,111242.76,406.02,4.38
+Callachi Cooperative Housing Society,flat,174,20,172998.08,804.68,5.58
+Cantt View Lodges,flat,15,14,118000.0,403.73,4.11
+Civil Lines,flat,22,83,402286.45,1074.22,3.2
+Clifton - Block 1,flat,20,39,200796.89,902.26,5.39
+Clifton - Block 2,flat,42,61,197834.74,900.9,5.46
+Clifton - Block 3,flat,10,15,197546.56,1123.6,6.83
+Clifton - Block 4,flat,12,17,176149.08,872.09,5.94
+Clifton - Block 8,flat,29,94,325000.0,1005.62,3.71
+Clifton - Block 9,flat,31,80,284360.19,1083.57,4.57
+Creek Vista,flat,41,112,323204.42,1012.52,3.76
+DHA Phase 2 Extension,flat,28,42,141509.43,734.87,6.23
+DHA Phase 5,flat,47,67,148000.0,735.85,5.97
+DHA Phase 6,flat,59,139,226415.09,1041.67,5.52
+DHA Phase 7,flat,18,32,188089.62,801.89,5.12
+DHA Phase 8,flat,63,67,376000.0,1311.48,4.19
+Daniyal Residency,flat,11,24,130000.0,429.78,3.97
+Defence View Society,flat,14,21,163221.85,617.98,4.54
+Dhoraji Colony,flat,14,13,156953.83,585.59,4.48
+Emaar Coral Towers,flat,29,84,291095.89,1242.26,5.12
+Emaar Crescent Bay,flat,58,129,370769.37,1456.04,4.71
+Emaar Pearl Towers,flat,47,108,393835.62,1447.04,4.41
+Emaar Reef Towers,flat,27,61,385000.0,1433.82,4.47
+Emaar The Views,flat,70,133,451755.55,1442.79,3.83
+Frere Town,flat,15,43,236051.5,961.54,4.89
+Gulistan-e-Jauhar,flat,69,39,107638.89,485.44,5.41
+Gulistan-e-Jauhar - Block 13,flat,16,10,110389.22,365.17,3.97
+Gulistan-e-Jauhar - Block 7,flat,18,15,106666.67,450.45,5.07
+Gulshan-e-Iqbal,flat,92,43,145904.26,486.11,4.0
+Gulshan-e-Iqbal - Block 1,flat,17,14,136627.91,483.58,4.25
+Gulshan-e-Iqbal - Block 10-A,flat,20,14,144432.4,438.02,3.64
+Gulshan-e-Iqbal Town,flat,35,19,135135.14,630.63,5.6
+Gulzar-e-Hijri,flat,52,19,110384.05,476.19,5.18
+Ittehad Commercial Area,flat,32,19,271907.22,1137.57,5.02
+Jinnah Avenue,flat,35,12,130331.75,469.77,4.33
+Khalid Bin Walid Road,flat,24,51,276946.67,901.64,3.91
+Malir Cantonment,flat,14,15,141100.7,449.44,3.82
+Metropolis Residency,flat,16,14,132342.34,478.9,4.34
+Muslim Commercial Area,flat,10,44,203214.29,1325.38,7.83
+Navy Housing Scheme Karsaz,flat,11,27,385604.11,875.0,2.72
+Naya Nazimabad,flat,99,15,139175.26,647.48,5.58
+Nishat Commercial Area,flat,11,33,207207.21,925.0,5.36
+North Nazimabad,flat,56,19,118503.12,517.99,5.25
+North Nazimabad - Block F,flat,30,19,179977.73,696.72,4.65
+North Nazimabad - Block N,flat,17,20,159793.81,523.95,3.93
+PECHS Block 2,flat,19,23,236486.49,961.54,4.88
+Rahat Commercial Area,flat,22,20,225707.55,1027.76,5.46
+Rashid Minhas Road,flat,28,15,179600.23,594.59,3.97
+Sawera Enclave,flat,10,15,132077.35,500.0,4.54
+Scheme 33,flat,171,45,112612.61,429.69,4.58
+Sea View Apartments,flat,16,19,284400.23,1038.06,4.38
+Sehar Commercial Area,flat,21,25,190000.0,773.2,4.88
+Shaheed Millat Road,flat,44,97,307027.03,952.38,3.72
+Tariq Road,flat,12,12,209790.42,899.83,5.15
+The Court Twin Towers,flat,13,14,232919.25,799.11,4.12
+Tipu Sultan Road,flat,10,25,326357.68,1147.54,4.22
+Askari 6,house,131,92,265000.0,445.0,2.02
+Bahria Paradise,house,11,12,96000.0,355.0,4.44
+Bahria Paradise - Precinct 51,house,17,13,98000.0,360.0,4.41
+Bahria Sports City,house,42,26,61857.14,157.14,3.05
+Bahria Town - Ali Block,house,40,30,131600.0,480.0,4.38
+Bahria Town - Precinct 1,house,36,24,145220.59,514.71,4.25
+Bahria Town - Precinct 10-A,house,38,33,108500.0,325.0,3.59
+Bahria Town - Precinct 11-A,house,33,12,105263.16,326.97,3.73
+Bahria Town - Precinct 11-B,house,26,11,108552.63,328.95,3.64
+Bahria Town - Precinct 2,house,20,11,138157.89,460.53,4.0
+Bahria Town - Precinct 27,house,22,11,74468.09,212.77,3.43
+Bahria Town - Precinct 31,house,40,12,70212.77,170.21,2.91
+Bahria Town - Precinct 6,house,24,14,128676.47,441.18,4.11
+Bahria Town - Precinct 8,house,34,15,136933.82,459.56,4.03
+Bahria Town - Quaid Villas,house,20,25,136250.0,450.0,3.96
+DHA Phase 2,house,16,30,365833.33,1100.0,3.61
+DHA Phase 4,house,54,22,412500.0,1250.0,3.64
+DHA Phase 5,house,115,170,310000.0,1000.0,3.87
+DHA Phase 6,house,250,312,368933.93,1166.67,3.79
+DHA Phase 7,house,78,57,355000.0,1040.0,3.52
+DHA Phase 7 Extension,house,40,66,575000.0,2091.67,4.37
+DHA Phase 8,house,312,252,550000.0,1500.0,3.27
+Falcon Complex New Malir,house,141,104,285714.29,641.43,2.69
+Federal B Area,house,60,11,308333.33,1060.0,4.13
+Gulistan-e-Jauhar,house,41,14,233333.33,872.93,4.49
+Gulshan-e-Iqbal Town,house,27,20,550000.0,1341.67,2.93
+KDA Scheme 1,house,16,31,500000.0,1250.0,3.0
+Navy Housing Scheme Karsaz,house,17,29,657142.86,1142.86,2.09
+Naya Nazimabad,house,49,13,329166.67,1083.33,3.95
+North Nazimabad,house,63,21,229166.67,916.67,4.8
+PECHS,house,11,40,526315.79,1316.67,3.0
+PECHS Block 2,house,14,37,493750.0,1400.0,3.4
+PECHS Block 6,house,21,63,380000.0,1600.0,5.05
+SMCHS - Sindhi Muslim Society,house,11,28,304166.67,1550.0,6.12
+Saadi Town,house,56,30,185416.67,329.17,2.13
+Scheme 33,house,67,24,195833.33,516.67,3.17
+DHA Phase 5,other,18,13,375000.0,855.86,2.74
+DHA Phase 6,other,37,50,346153.85,1005.62,3.49
+DHA Phase 7,other,11,12,300000.0,600.0,2.4
+DHA Phase 8,other,29,28,550000.0,1864.66,4.07
+Emaar Crescent Bay,other,22,23,371291.32,1373.63,4.44
+Emaar The Views,other,13,18,432098.77,1436.69,3.99
+Gulistan-e-Jauhar,other,19,18,96153.85,380.74,4.75
+Gulshan-e-Iqbal,other,20,23,256612.83,545.45,2.55
+Jinnah Avenue,other,10,12,135375.49,491.41,4.36
+Naya Nazimabad,other,13,10,333333.33,1036.46,3.73
+Scheme 33,other,25,20,105000.0,411.04,4.7
+Gulshan-e-Iqbal,portion,10,46,129166.67,428.57,3.98
+Gulshan-e-Iqbal - Block 1,portion,14,13,153958.33,466.67,3.64
+Gulshan-e-Iqbal Town,portion,10,27,209722.22,750.0,4.29
+PECHS,portion,10,23,201351.35,690.69,4.12
+PECHS Block 2,portion,66,77,183333.33,900.0,5.89
