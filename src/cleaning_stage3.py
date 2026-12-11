@@ -1,4 +1,4 @@
-﻿"""Stage 3 cleaning for the 2026 Karachi file: place hierarchy and area column.
+"""Stage 3 cleaning for the 2026 Karachi file: place hierarchy and area column.
 
 Input : data/interim/karachi_2026_stage2.csv
 Output: data/interim/karachi_2026_stage3.csv   (stage 2 plus area columns)
@@ -17,6 +17,8 @@ from collections import Counter, defaultdict
 import numpy as np
 import pandas as pd
 
+from area_utils import chain_of, clean_name, final_area, km_between
+
 # ---------- settings ----------
 IN_FILE = os.path.join("data", "interim", "karachi_2026_stage2.csv")
 OUT_FILE = os.path.join("data", "interim", "karachi_2026_stage3.csv")
@@ -25,7 +27,6 @@ REPORT_FILE = os.path.join(".notes", "cleaning_stage3_report.txt")
 
 MIN_ROWS = 30    # an area needs at least this many rows
 WIDE_KM = 8.0    # p90 distance from the area centre above this means a wide area
-MAX_DEPTH = 10   # safety limit when walking up the tree
 
 report_lines = []
 
@@ -34,27 +35,6 @@ def say(text=""):
     """Print a line and keep it for the report file."""
     print(text)
     report_lines.append(str(text))
-
-
-def clean_name(value):
-    """Return a stripped text, or None when the value is empty."""
-    if pd.isna(value):
-        return None
-    text = str(value).strip()
-    if text == "":
-        return None
-    return text
-
-
-def km_between(lat1, lon1, lat2, lon2):
-    """Distance in km between points (haversine formula)."""
-    earth_radius = 6371.0
-    phi1 = np.radians(lat1)
-    phi2 = np.radians(lat2)
-    d_phi = phi2 - phi1
-    d_lambda = np.radians(lon2) - np.radians(lon1)
-    a = np.sin(d_phi / 2) ** 2 + np.cos(phi1) * np.cos(phi2) * np.sin(d_lambda / 2) ** 2
-    return 2 * earth_radius * np.arcsin(np.sqrt(a))
 
 
 # ---------- 1. load the file and check the columns we need ----------
@@ -98,21 +78,10 @@ for child, counter in edge_counts.items():
         conflict_names[child] = ranked
 
 
-def chain_of(name):
-    """List of names from the place itself up to its root."""
-    chain = [name]
-    while chain[-1] in parent_of and len(chain) < MAX_DEPTH:
-        next_name = parent_of[chain[-1]]
-        if next_name in chain:  # loop guard (the audit found no loops)
-            break
-        chain.append(next_name)
-    return chain
-
-
-all_names = set(n for n in leaf_names if n is not None)
+all_names = {n for n in leaf_names if n is not None}
 all_names.update(parent_of.keys())
 all_names.update(parent_of.values())
-chain_cache = {name: chain_of(name) for name in all_names}
+chain_cache = {name: chain_of(name, parent_of) for name in all_names}
 
 # ---------- 4. roll-up: small places give their rows to the parent ----------
 own_rows = Counter(n for n in leaf_names if n is not None)
@@ -132,16 +101,7 @@ for name in names_deep_first:
     total[parent_of[name]] += total[name]
 
 
-def final_area(name):
-    """Follow the moves until we reach a place that keeps its own name."""
-    steps = 0
-    while name in moves_to and steps < MAX_DEPTH:
-        name = moves_to[name]
-        steps += 1
-    return name
-
-
-area_of = {name: final_area(name) for name in all_names}
+area_of = {name: final_area(name, moves_to) for name in all_names}
 
 # ---------- 5. add the area columns to every row ----------
 df["area_leaf"] = leaf_names

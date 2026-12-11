@@ -1,4 +1,4 @@
-﻿"""Stage 4 cleaning for the 2026 Karachi file.
+"""Stage 4 cleaning for the 2026 Karachi file.
 
 Reads data/interim/karachi_2026_stage3.csv and adds:
   price_check          ok, price_low, price_high, area_unit_suspect or not_checked
@@ -18,6 +18,8 @@ import sys
 
 import numpy as np
 import pandas as pd
+
+from report_utils import percent
 
 # ---------- Settings (all rules live here) ----------
 INPUT_FILE = "data/interim/karachi_2026_stage3.csv"
@@ -48,13 +50,6 @@ def say(text=""):
 def check(name, passed):
     """Store the result of one self check."""
     check_results.append((name, bool(passed)))
-
-
-def percent(part, whole):
-    """Percentage rounded to 1 decimal, safe when whole is 0."""
-    if whole == 0:
-        return 0.0
-    return round(100 * part / whole, 1)
 
 
 # ---------- 1. Load ----------

@@ -1,4 +1,4 @@
-﻿"""Stage 1 cleaning of the 2026 Karachi file.
+"""Stage 1 cleaning of the 2026 Karachi file.
 
 Input : data/raw/karachi_2026_final.csv  (raw scrape, 21 columns, never committed)
 Output: data/interim/karachi_2026_stage1.csv  (no title, url or description)
@@ -9,6 +9,7 @@ Every derived column is rebuilt here from the raw text, using rules found in the
 Rows are removed only when they are broken or exact repeats. Everything else gets a flag.
 """
 import os
+
 import pandas as pd
 
 RAW_PATH = "data/raw/karachi_2026_final.csv"
@@ -101,8 +102,8 @@ df["area_under_30"] = (df["area_sq_yd"] < 30).astype(int)
 df["area_over_5000"] = (df["area_sq_yd"] > 5000).astype(int)
 
 print("\nrows removed, by reason:")
-for reason in removed:
-    print("  ", removed[reason], "|", reason)
+for reason, removed_count in removed.items():
+    print("  ", removed_count, "|", reason)
 print("rows kept:", len(df))
 
 # 10. Double-check our rules against the friend's cleaned file (read-only, nothing is copied from it)

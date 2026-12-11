@@ -6,7 +6,10 @@ Text columns (title, link, description) are never read here.
 """
 
 import os
+
 import pandas as pd
+
+from report_utils import num, pct
 
 RAW_FILE = "data/raw/karachi_2026_final.csv"
 STAGE1_FILE = "data/interim/karachi_2026_stage1.csv"
@@ -25,18 +28,6 @@ def add(text=""):
 def say(text=""):
     summary.append(str(text))
     print(text)
-
-
-def num(value):
-    # Whole number with thousands separator
-    return f"{int(value):,}"
-
-
-def pct(part, whole):
-    # Percent with one decimal, safe when whole is 0
-    if whole == 0:
-        return "0.0 %"
-    return f"{100 * part / whole:.1f} %"
 
 
 def table(header, rows):
