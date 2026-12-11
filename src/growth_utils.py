@@ -23,3 +23,23 @@ def percentile_interval(draws, level=0.95):
     tail = (1 - level) / 2 * 100
     low, high = np.percentile(draws, [tail, 100 - tail])
     return float(low), float(high)
+
+
+# Confidence label of a place ratio (step 3.10)
+HIGH_WIDTH = 0.15   # interval width as a share of the ratio: at most this for high
+LOW_WIDTH = 0.25    # wider than this is low
+HIGH_ROWS = 50      # high also needs this many rows in both snapshots
+
+
+def confidence_label(rel_width, rows_old, rows_new,
+                     high_width=HIGH_WIDTH, low_width=LOW_WIDTH, high_rows=HIGH_ROWS):
+    """Return high, medium or low for a place ratio.
+
+    The width of the bootstrap interval is the main signal. Bootstrap intervals
+    are optimistic with small samples, so high also needs enough rows.
+    """
+    if rel_width > low_width:
+        return "low"
+    if rel_width <= high_width and min(rows_old, rows_new) >= high_rows:
+        return "high"
+    return "medium"
