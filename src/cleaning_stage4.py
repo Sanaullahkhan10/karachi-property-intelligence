@@ -5,6 +5,7 @@ Reads data/interim/karachi_2026_stage3.csv and adds:
   price_check_reason   why a row was checked or not checked
   price_ref_level      area, area_root or none (which group gave the reference price)
   price_ratio          price per sq yd divided by the reference median
+  is_commercial        1 if the title or place name says commercial (not near commercial)
   area_ratio           area divided by the typical area for the same bedrooms
   model_ready          1 if the row may be used for model training and price statistics
   age_known            1 if the built year is a valid past year
@@ -22,6 +23,9 @@ import pandas as pd
 INPUT_FILE = "data/interim/karachi_2026_stage3.csv"
 OUTPUT_FILE = "data/interim/karachi_2026_stage4.csv"
 REPORT_FILE = ".notes/cleaning_stage4_report.txt"
+RAW_FILE = "data/raw/karachi_2026_final.csv"   # only the title column is read, never saved
+# A phrase like "near commercial" or "non commercial" does not make a plot commercial
+NOT_COMMERCIAL_PATTERN = r"\b(?:(?:near|nearby|facing|behind|back of|opposite|close to|next to|adjacent to)\s+(?:\w+\s+){0,2}|non[\s-]*|not\s+)commercial"
 
 MIN_REF_ROWS = 20          # a reference group needs at least this many usable rows
 LOW_LIMIT = 0.33           # non plot: price ratio below this is price_low
@@ -69,14 +73,41 @@ is_wide = rows["area_quality"] == "wide"
 eligible = usable & ~is_wide
 is_plot = rows["type_group"] == "plot"
 
+# ---------- 2b. Commercial wording ----------
+# A commercial plot is priced differently from a residential plot in the same area,
+# so plots are compared only with plots of the same kind.
+# The raw title is read here only to find the word commercial. It is never saved.
+raw_titles = pd.read_csv(RAW_FILE, usecols=["title"])["title"].fillna("").str.lower()
+check("every row_id exists in the raw file", rows["row_id"].isin(raw_titles.index).all())
+title_text = rows["row_id"].map(raw_titles).fillna("")
+place_text = rows["area_leaf"].fillna("").astype(str).str.lower()
+# Remove phrases like "near commercial" first, then look for the word that is left.
+title_clean = title_text.str.replace(NOT_COMMERCIAL_PATTERN, " ", regex=True)
+place_clean = place_text.str.replace(NOT_COMMERCIAL_PATTERN, " ", regex=True)
+rows["is_commercial"] = (
+    title_clean.str.contains("commercial") | place_clean.str.contains("commercial")
+).astype(int)
+# Only plots use it for the reference group (other types always get 0 here).
+rows["ref_split"] = np.where(is_plot, rows["is_commercial"], 0)
+
+sale_plot_rows = is_plot & (rows["purpose"] == "sale")
+near_only = title_text.str.contains("commercial") & (rows["is_commercial"] == 0)
+say("")
+say(f"is_commercial = 1: {int(rows['is_commercial'].sum())} rows "
+    f"({int(rows.loc[sale_plot_rows, 'is_commercial'].sum())} are sale plots)")
+say(f"rows with the word commercial only in a near or non phrase: {int(near_only.sum())}")
+# Sanity check of the row_id to title mapping: plot rows should say plot far more often.
+say(f"title mapping check: word plot in {percent(int(title_text[is_plot].str.contains('plot').sum()), int(is_plot.sum()))} percent "
+    f"of plot rows, {percent(int(title_text[~is_plot].str.contains('plot').sum()), int((~is_plot).sum()))} percent of other rows")
+
 # ---------- 3. Reference median price per sq yd ----------
 # Try the area first, then the area root. Plots only use their own area.
 rows["price_ref_level"] = "none"
 rows["ref_median"] = np.nan
 eligible_rows = rows[eligible]
 levels = [
-    ("area", ["purpose", "type_group", "area"]),
-    ("area_root", ["purpose", "type_group", "area_root"]),
+    ("area", ["purpose", "type_group", "area", "ref_split"]),
+    ("area_root", ["purpose", "type_group", "area_root", "ref_split"]),
 ]
 for level_name, key_columns in levels:
     group_sizes = eligible_rows.groupby(key_columns)["price_per_sq_yd"].transform("size")
@@ -255,7 +286,7 @@ all_passed = all(passed for name, passed in check_results)
 
 # ---------- 11. Save ----------
 if all_passed:
-    rows.drop(columns=["ref_median"]).to_csv(OUTPUT_FILE, index=False)
+    rows.drop(columns=["ref_median", "ref_split"]).to_csv(OUTPUT_FILE, index=False)
     say(f"saved: {OUTPUT_FILE}")
 else:
     say("a self check failed: the stage 4 file was NOT saved")
