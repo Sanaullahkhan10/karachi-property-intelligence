@@ -43,3 +43,24 @@ def confidence_label(rel_width, rows_old, rows_new,
     if rel_width <= high_width and min(rows_old, rows_new) >= high_rows:
         return "high"
     return "medium"
+
+
+# Place words shown in capitals on charts (display only, never used to group data)
+ACRONYMS = {"dha"}
+
+
+def display_place(text):
+    """Readable place name for charts: DHA Defence, Gulistan-e-Jauhar, Federal B Area."""
+    words = []
+    for word in str(text).split():
+        parts = word.split("-")
+        shown = []
+        for part in parts:
+            if part.lower() in ACRONYMS:
+                shown.append(part.upper())
+            elif len(parts) > 1 and len(part) == 1:
+                shown.append(part.lower())   # the e in Gulshan-e-Iqbal stays small
+            else:
+                shown.append(part.capitalize())
+        words.append("-".join(shown))
+    return " ".join(words)
