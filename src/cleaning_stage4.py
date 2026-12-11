@@ -19,6 +19,18 @@ import sys
 import numpy as np
 import pandas as pd
 
+from flag_utils import (
+    NOT_COMMERCIAL_PATTERN,
+    find_commercial,
+    is_price_flagged,
+    make_area_ratio,
+    make_model_ready,
+    make_price_check,
+    make_price_check_reason,
+    make_price_ratio,
+    make_years_to_completion,
+    reference_median,
+)
 from report_utils import percent
 
 # ---------- Settings (all rules live here) ----------
@@ -26,8 +38,6 @@ INPUT_FILE = "data/interim/karachi_2026_stage3.csv"
 OUTPUT_FILE = "data/interim/karachi_2026_stage4.csv"
 REPORT_FILE = ".notes/cleaning_stage4_report.txt"
 RAW_FILE = "data/raw/karachi_2026_final.csv"   # only the title column is read, never saved
-# A phrase like "near commercial" or "non commercial" does not make a plot commercial
-NOT_COMMERCIAL_PATTERN = r"\b(?:(?:near|nearby|facing|behind|back of|opposite|close to|next to|adjacent to)\s+(?:\w+\s+){0,2}|non[\s-]*|not\s+)commercial"
 
 MIN_REF_ROWS = 20          # a reference group needs at least this many usable rows
 LOW_LIMIT = 0.33           # non plot: price ratio below this is price_low
@@ -76,12 +86,7 @@ raw_titles = pd.read_csv(RAW_FILE, usecols=["title"])["title"].fillna("").str.lo
 check("every row_id exists in the raw file", rows["row_id"].isin(raw_titles.index).all())
 title_text = rows["row_id"].map(raw_titles).fillna("")
 place_text = rows["area_leaf"].fillna("").astype(str).str.lower()
-# Remove phrases like "near commercial" first, then look for the word that is left.
-title_clean = title_text.str.replace(NOT_COMMERCIAL_PATTERN, " ", regex=True)
-place_clean = place_text.str.replace(NOT_COMMERCIAL_PATTERN, " ", regex=True)
-rows["is_commercial"] = (
-    title_clean.str.contains("commercial") | place_clean.str.contains("commercial")
-).astype(int)
+rows["is_commercial"] = find_commercial(title_text, place_text, NOT_COMMERCIAL_PATTERN)
 # Only plots use it for the reference group (other types always get 0 here).
 rows["ref_split"] = np.where(is_plot, rows["is_commercial"], 0)
 
@@ -97,78 +102,43 @@ say(f"title mapping check: word plot in {percent(int(title_text[is_plot].str.con
 
 # ---------- 3. Reference median price per sq yd ----------
 # Try the area first, then the area root. Plots only use their own area.
-rows["price_ref_level"] = "none"
-rows["ref_median"] = np.nan
-eligible_rows = rows[eligible]
-levels = [
-    ("area", ["purpose", "type_group", "area", "ref_split"]),
-    ("area_root", ["purpose", "type_group", "area_root", "ref_split"]),
-]
-for level_name, key_columns in levels:
-    group_sizes = eligible_rows.groupby(key_columns)["price_per_sq_yd"].transform("size")
-    group_medians = eligible_rows.groupby(key_columns)["price_per_sq_yd"].transform("median")
-    plot_here = eligible_rows["type_group"] == "plot"
-    if level_name == "area":
-        # plots need an area with good quality
-        level_allowed = ~plot_here | (eligible_rows["area_quality"] == "ok")
-    else:
-        # plots never fall back to the area root
-        level_allowed = ~plot_here
-    no_reference_yet = rows.loc[eligible_rows.index, "price_ref_level"] == "none"
-    take = no_reference_yet & level_allowed & (group_sizes >= MIN_REF_ROWS)
-    take_index = take[take].index
-    rows.loc[take_index, "price_ref_level"] = level_name
-    rows.loc[take_index, "ref_median"] = group_medians.loc[take_index]
+rows["price_ref_level"], rows["ref_median"] = reference_median(rows, eligible, MIN_REF_ROWS)
 
 has_ref = rows["price_ref_level"] != "none"
 
 # ---------- 4. Price ratio ----------
-rows["price_ratio"] = np.nan
-rows.loc[has_ref, "price_ratio"] = (
-    rows.loc[has_ref, "price_per_sq_yd"] / rows.loc[has_ref, "ref_median"]
-)
+rows["price_ratio"] = make_price_ratio(rows["price_per_sq_yd"], rows["ref_median"], has_ref)
 
 # ---------- 5. Area ratio (non plots with 1 to 10 bedrooms) ----------
 # Compares the area with the typical area of the same purpose, type group and bedrooms.
-rows["area_ratio"] = np.nan
-bedrooms_ok = rows["bedrooms"].between(1, 10)
-area_part = rows[eligible & ~is_plot & bedrooms_ok]
-bed_keys = ["purpose", "type_group", "bedrooms"]
-bed_sizes = area_part.groupby(bed_keys)["area_sq_yd"].transform("size")
-bed_medians = area_part.groupby(bed_keys)["area_sq_yd"].transform("median")
-area_ratio = (area_part["area_sq_yd"] / bed_medians).where(bed_sizes >= MIN_REF_ROWS)
-rows.loc[area_part.index, "area_ratio"] = area_ratio
+rows["area_ratio"] = make_area_ratio(rows, eligible, is_plot, MIN_REF_ROWS)
 
 # ---------- 6. price_check and the reason ----------
-rows["price_check_reason"] = "checked"
-rows.loc[eligible & ~has_ref, "price_check_reason"] = "no_reference"
-rows.loc[usable & is_wide, "price_check_reason"] = "wide_area"
-rows.loc[~usable, "price_check_reason"] = "bad_area_or_price"
-
-low_limit = np.where(is_plot, PLOT_LOW_LIMIT, LOW_LIMIT)
-high_limit = np.where(is_plot, PLOT_HIGH_LIMIT, HIGH_LIMIT)
-too_low = has_ref & (rows["price_ratio"] < low_limit)
-too_high = has_ref & (rows["price_ratio"] > high_limit)
-# a very cheap row with a very big area for its bedrooms looks like sq ft typed as sq yd
-unit_suspect = too_low & ~is_plot & (rows["area_ratio"] >= AREA_RATIO_SUSPECT)
-
-rows["price_check"] = "not_checked"
-rows.loc[has_ref, "price_check"] = "ok"
-rows.loc[too_low, "price_check"] = "price_low"
-rows.loc[too_high, "price_check"] = "price_high"
-rows.loc[unit_suspect, "price_check"] = "area_unit_suspect"
+rows["price_check_reason"] = make_price_check_reason(eligible, has_ref, usable, is_wide)
+rows["price_check"] = make_price_check(
+    has_ref,
+    rows["price_ratio"],
+    rows["area_ratio"],
+    is_plot,
+    low_limit=LOW_LIMIT,
+    high_limit=HIGH_LIMIT,
+    plot_low_limit=PLOT_LOW_LIMIT,
+    plot_high_limit=PLOT_HIGH_LIMIT,
+    area_ratio_suspect=AREA_RATIO_SUSPECT,
+)
 
 # ---------- 7. model_ready ----------
 # 1 = usable for model training and price statistics.
 # Not ready: area flags, bad price, or a price flag. not_checked rows stay in.
-flagged_price = rows["price_check"].isin(["price_low", "price_high", "area_unit_suspect"])
-rows["model_ready"] = (usable & ~flagged_price).astype(int)
+flagged_price = is_price_flagged(rows["price_check"])
+rows["model_ready"] = make_model_ready(usable, flagged_price)
 
 # ---------- 8. Built year helpers ----------
 rows["age_known"] = (rows["built_year_status"] == "ok").astype(int)
-rows["years_to_completion"] = np.nan
 future = rows["built_year_status"] == "future_year"
-rows.loc[future, "years_to_completion"] = rows.loc[future, "built_year_num"] - REFERENCE_YEAR
+rows["years_to_completion"] = make_years_to_completion(
+    future, rows["built_year_num"], REFERENCE_YEAR
+)
 
 # ---------- 9. Report ----------
 say("")
