@@ -1,7 +1,8 @@
 ﻿"""Step 3.9: bootstrap intervals for the place growth ratios, 2026 vs 2018-19.
 
 Same rows and place keys as step 3.8: clean rows of flat, house and portion,
-places with at least 30 clean rows in both snapshots. The ratio of a place is
+places with at least 30 clean rows in both snapshots, without the wide areas of
+stage 3. The ratio of a place is
 the median price per sq yd in 2026 divided by the one in 2018-19. The interval
 comes from resampling the rows of each snapshot (95 percent, percentile method).
 It shows sampling noise only: asking prices, repeated listings and quality
@@ -13,7 +14,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-from growth_utils import bootstrap_median_ratios, percentile_interval
+from growth_utils import bootstrap_median_ratios, percentile_interval, wide_place_keys
 
 FILE_2019 = "data/interim/zameen_2018_2019_karachi_stage2.csv"
 FILE_2026 = "data/interim/karachi_2026_stage4.csv"
@@ -70,7 +71,8 @@ def prices_by_place(table):
 
 # ---------- 1. Load the two snapshots (only the columns we need) ----------
 columns_2019 = ["purpose", "type_group", "place_key", "price_per_sq_yd", "growth_ready"]
-columns_2026 = ["purpose", "type_group", "area_root", "price_per_sq_yd", "model_ready"]
+columns_2026 = ["purpose", "type_group", "area", "area_root", "area_quality",
+                "price_per_sq_yd", "model_ready"]
 d19 = pd.read_csv(FILE_2019, usecols=columns_2019, low_memory=False)
 d26 = pd.read_csv(FILE_2026, usecols=columns_2026, low_memory=False)
 prices_2019 = prices_by_place(clean_prices(d19, "place_key", "growth_ready"))
@@ -82,6 +84,12 @@ for key in sorted(prices_2019):
     if key in prices_2026 and len(prices_2019[key]) >= MIN_ROWS \
             and len(prices_2026[key]) >= MIN_ROWS:
         places.append(key)
+
+# Wide areas are left out, as in the other area statistics (stage 3 rule)
+wide_rows = d26[d26["area_quality"] == "wide"]
+wide_keys = wide_place_keys(wide_rows["area"].dropna(), wide_rows["area_root"].dropna())
+dropped = [key for key in places if key[2] in wide_keys]
+places = [key for key in places if key[2] not in wide_keys]
 
 # ---------- 2. Point ratio and bootstrap interval for each place ----------
 rng = np.random.default_rng(SEED)
@@ -123,6 +131,7 @@ table.loc[table["ci_high"] < table["headline"], "vs_headline"] = "below"
 
 # ---------- 4. Report ----------
 say(f"GROWTH INTERVALS | places {len(table)} | draws {REPEATS} | seed {SEED} | 95 percent")
+say("  left out as wide areas: " + ", ".join(f"{k[2]} ({k[0]} {k[1]})" for k in dropped))
 say("A. headline per purpose (median of the place ratios; interval from row resampling only)")
 say(headline.round(2).to_string())
 say()
@@ -151,10 +160,12 @@ note(table.round(3).to_string(index=False))
 say()
 say("E. self checks")
 step38 = pd.read_csv(FILE_STEP_38)
+step38 = step38[~step38["place_key"].isin(wide_keys)]
 merged = table.merge(step38[PLACE_LEVELS + ["ratio_clean"]], on=PLACE_LEVELS,
                      how="outer", indicator=True)
 same_places = bool((merged["_merge"] == "both").all())
-check("same places as step 3.8", same_places)
+check("same places as step 3.8 without the wide areas", same_places)
+check("no wide area is left in the table", not table["place_key"].isin(wide_keys).any())
 if same_places:
     biggest_diff = (merged["ratio"] - merged["ratio_clean"]).abs().max()
     check(f"point ratios equal step 3.8 ratio_clean (max difference {biggest_diff:.1e})",

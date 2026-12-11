@@ -64,3 +64,12 @@ def display_place(text):
                 shown.append(part.capitalize())
         words.append("-".join(shown))
     return " ".join(words)
+
+
+def wide_place_keys(*name_lists):
+    """Lower case names of wide areas, the keys used in the growth tables."""
+    keys = set()
+    for names in name_lists:
+        for name in names:
+            keys.add(str(name).strip().lower())
+    return keys
