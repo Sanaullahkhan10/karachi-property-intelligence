@@ -69,3 +69,55 @@ Limits:
 - The old files have no building age or quality. A size band check changed the place ratios by about 2 to 7 percent at the median, so size mix is not the main driver, but other differences between the snapshots remain.
 - The 2023 file was scraped for only Bahria Town Karachi, DHA Defence and Clifton, so it is not citywide and is not part of this table.
 <!-- growth:end -->
+
+<!-- sql:start -->
+## SQL layer and 2026 area tables
+
+The cleaned 2026 file is loaded into a local DuckDB database. SQL views then calculate the area statistics, and the results are exported as small aggregate tables. The database file stays on the local machine (it holds listing rows and is git-ignored). Only the aggregate tables are committed.
+
+- `listings` table: all 24,692 rows of the stage 4 file, with their flags. No row is deleted; the views decide what is used.
+- `v_price_listings` (`sql/01_area_price_views.sql`): rows that are model ready, without wide areas.
+- `v_area_price_stats` (`sql/01_area_price_views.sql`): median and quartile price per sq yd by purpose, property type and area, for groups with 30 or more listings.
+- `v_area_yield` (`sql/02_area_yield_view.sql`): gross rental yield by area and property type, for groups with 10 or more sale and 10 or more rent listings. Plots are not included.
+
+Rebuild everything in this order:
+
+```
+python src/build_database.py
+python src/run_sql_views.py
+python src/export_area_prices.py
+python src/export_area_yield.py
+```
+
+Each script checks its result against pandas or against the data before it saves anything. The two committed tables are `data/processed/area_price_stats_2026.csv` and `data/processed/area_yield_2026.csv`.
+
+### Area price table
+
+Median price per sq yd for 220 groups of purpose, property type and area. Sale and rent are never mixed. Together the groups cover 15,066 of 24,113 usable listings (62 percent):
+
+| Purpose | Type | Usable listings | Area groups | Listings covered | Covered |
+| --- | --- | ---: | ---: | ---: | ---: |
+| rent | flat | 3,359 | 34 | 2,260 | 67% |
+| rent | house | 2,240 | 17 | 1,429 | 64% |
+| rent | other | 843 | 1 | 50 | 6% |
+| rent | plot | 2 | 0 | 0 | 0% |
+| rent | portion | 1,693 | 9 | 843 | 50% |
+| sale | flat | 3,443 | 31 | 1,920 | 56% |
+| sale | house | 3,490 | 27 | 1,973 | 57% |
+| sale | other | 848 | 1 | 37 | 4% |
+| sale | plot | 7,919 | 99 | 6,488 | 82% |
+| sale | portion | 276 | 1 | 66 | 24% |
+
+### Area yield table
+
+Gross yield = 12 x median monthly rent per sq yd / median sale price per sq yd, calculated per area and property type, never per listing. The table has 118 groups (flat 66, house 36, other 11, portion 5). The median group yield is 4.25 percent (10th to 90th percentile: 3.04 to 5.54).
+
+Limits:
+
+- These are asking prices and asking rents from listings, not final prices, in nominal PKR.
+- Rent is treated as monthly. This is inferred from the yield checks and not confirmed by the source.
+- The yield is a gross figure. It has no costs, no vacancy and no negotiation discount.
+- Groups with fewer than 30 listings (10 for the yield) are not shown, so small areas are missing. Coverage differs by type (see the table above), and types spread over many small areas have low coverage.
+- 62 of 118 yield groups have only 10 to 19 sale or rent listings and are noisy. Read them together with the listing counts in the table.
+- Flagged rows and wide areas are left out. An area name can combine several smaller societies with different price levels, so the median describes the area name, not each society.
+<!-- sql:end -->
