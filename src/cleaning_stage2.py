@@ -1,4 +1,4 @@
-﻿"""Stage 2 cleaning of the 2026 Karachi file (step 2.7).
+"""Stage 2 cleaning of the 2026 Karachi file (step 2.7).
 
 Input : data/interim/karachi_2026_stage1.csv (made by src/cleaning.py)
         data/raw/karachi_2026_final.csv (raw file; only the title is read, to test the
@@ -21,10 +21,17 @@ Rules (version 1, written from the audits of steps 2.5 and 2.6):
 """
 
 import os
-import re
 import sys
 
 import pandas as pd
+
+from cleaning_utils import (
+    REFERENCE_YEAR,
+    find_first_number,
+    make_type_group,
+    parse_built_year,
+    parse_floor,
+)
 
 STAGE1_FILE = "data/interim/karachi_2026_stage1.csv"
 RAW_FILE = "data/raw/karachi_2026_final.csv"
@@ -32,11 +39,6 @@ FRIEND_FILE = "data/raw/karachi_2026.csv"
 OUT_FILE = "data/interim/karachi_2026_stage2.csv"
 REPORT_FILE = ".notes/cleaning_stage2_report.txt"
 
-REFERENCE_YEAR = 2026    # year of the scrape (one scrape date: 2026-12-08)
-FLOOR_MIN = 0
-FLOOR_MAX = 60           # real floors in the data stop at 43, the next value is 201
-YEAR_MIN = 1950
-YEAR_FUTURE_MAX = 2032   # the data has years up to 2032, then jumps to 2050 and 2222
 
 report_lines = []
 
@@ -45,56 +47,6 @@ def say(text=""):
     """Print a line and keep it for the report file."""
     print(text)
     report_lines.append(str(text))
-
-
-def find_first_number(text):
-    """Return the first group of digits in the text (as text), or None."""
-    if not isinstance(text, str):
-        return None
-    found = re.findall(r"\d+", text)
-    if len(found) == 0:
-        return None
-    return found[0]
-
-
-def parse_floor(text):
-    """Return (floor number, status) for a text like Floor : 12."""
-    if not isinstance(text, str):
-        return float("nan"), "no_text"
-    digits = find_first_number(text)
-    if digits is None:
-        return float("nan"), "no_number"
-    number = int(digits)
-    if number < FLOOR_MIN or number > FLOOR_MAX:
-        return float("nan"), "out_of_range"
-    return float(number), "ok"
-
-
-def parse_built_year(text):
-    """Return (year, status) for a text like Built in year : 2019."""
-    if not isinstance(text, str):
-        return float("nan"), "no_text"
-    digits = find_first_number(text)
-    if digits is None:
-        return float("nan"), "no_number"
-    if len(digits) != 4:
-        return float("nan"), "not_a_year"
-    year = int(digits)
-    if year < YEAR_MIN:
-        return float("nan"), "invalid_year"
-    if year <= REFERENCE_YEAR:
-        return float(year), "ok"
-    if year <= YEAR_FUTURE_MAX:
-        return float(year), "future_year"
-    return float("nan"), "invalid_year"
-
-
-def make_type_group(property_type, title):
-    """Return (type_group, rule). Only other rows with the word studio become flat."""
-    if property_type == "other" and isinstance(title, str):
-        if re.search(r"\bstudio", title.lower()):
-            return "flat", "studio_title"
-    return property_type, "raw"
 
 
 def compare_columns(ours, theirs, label):
@@ -110,33 +62,6 @@ def compare_columns(ours, theirs, label):
         + " | only friend " + str(int((ours.isna() & theirs.notna()).sum()))
     )
 
-
-def run_self_checks():
-    """Small tests with known examples. The script stops if one of them fails."""
-    assert parse_floor("Floor : 12") == (12.0, "ok")
-    assert parse_floor("Floor: 3") == (3.0, "ok")
-    number, status = parse_floor("Floor : 123456789")
-    assert pd.isna(number) and status == "out_of_range"
-    number, status = parse_floor(float("nan"))
-    assert pd.isna(number) and status == "no_text"
-    assert parse_built_year("Built in year : 2019") == (2019.0, "ok")
-    assert parse_built_year("Built in year: 2026") == (2026.0, "ok")
-    assert parse_built_year("Built in year : 2030") == (2030.0, "future_year")
-    number, status = parse_built_year("Built in year : 2222")
-    assert pd.isna(number) and status == "invalid_year"
-    number, status = parse_built_year("Built in year : 15")
-    assert pd.isna(number) and status == "not_a_year"
-    number, status = parse_built_year("Built in year")
-    assert pd.isna(number) and status == "no_number"
-    number, status = parse_built_year(float("nan"))
-    assert pd.isna(number) and status == "no_text"
-    assert make_type_group("other", "Studio Apartment for Sale") == ("flat", "studio_title")
-    assert make_type_group("other", "Property for Sale") == ("other", "raw")
-    assert make_type_group("house", "Studio") == ("house", "raw")
-    print("self checks passed")
-
-
-run_self_checks()
 
 # ---------- Load stage 1 and the raw title (joined by row_id) ----------
 stage1 = pd.read_csv(STAGE1_FILE)

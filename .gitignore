@@ -22,3 +22,5 @@ data/interim/
 # Editor and OS files
 .vscode/
 Thumbs.db
+.pytest_cache/
+.ruff_cache/
