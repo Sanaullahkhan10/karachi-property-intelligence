@@ -93,7 +93,7 @@ def draw_chart(rows, purpose, path):
                               markerfacecolor=FACE_COLORS[label_name], markeredgecolor=BAR_COLOR,
                               label=label_name))
     handles.append(Line2D([0], [0], color=TYPICAL_COLOR, linestyle="--",
-                          label=f"typical ratio {typical:.2f}"))
+                          label=f"median of places {typical:.2f}"))
     handles.append(Line2D([0], [0], color="grey", linestyle=":", label="no change (1.0)"))
     ax.legend(handles=handles, loc="lower right", fontsize=8, title="Confidence (interval precision)",
               title_fontsize=8)
