@@ -12,6 +12,14 @@ import os
 
 import pandas as pd
 
+from parsing_utils import (
+    parse_area,
+    parse_furnished_tag,
+    parse_parking_spaces,
+    parse_price,
+    split_location,
+)
+
 RAW_PATH = "data/raw/karachi_2026_final.csv"
 FRIEND_PATH = "data/raw/karachi_2026.csv"
 OUT_PATH = "data/interim/karachi_2026_stage1.csv"
@@ -37,11 +45,7 @@ removed["status is not ok"] = int(mask.sum())
 df = df[~mask].copy()
 
 # 2. Price: rebuild price_pkr from price_text (number x unit word)
-multipliers = {"thousand": 1000, "lakh": 100000, "crore": 10000000, "arab": 1000000000}
-df["price_unit"] = df["price_text"].str.findall(r"[A-Za-z]+").str[-1].str.lower()
-price_text_number = df["price_text"].str.extract(r"([\d,]*\.?\d+)")[0].str.replace(",", "", regex=False)
-price_number = pd.to_numeric(price_text_number, errors="coerce")
-df["price_pkr"] = price_number * df["price_unit"].map(multipliers)
+df["price_unit"], df["price_pkr"] = parse_price(df["price_text"])
 print("\nprice units by purpose:")
 print(pd.crosstab(df["price_unit"].fillna("missing"), df["purpose"]).to_string())
 mask = df["price_pkr"].isna()
@@ -49,15 +53,10 @@ removed["price cannot be read"] = int(mask.sum())
 df = df[~mask].copy()
 
 # 3. Area: rebuild area_sq_yd from area_text. Marla and Kanal are NOT converted (never guessed)
-area_unit = df["area_text"].str.findall(r"[A-Za-z]+").str[-1].str.lower()
+area_unit, area_sq_yd = parse_area(df["area_text"])
 print("\narea units:")
 print(area_unit.fillna("missing").value_counts().to_string())
-area_text_number = df["area_text"].str.extract(r"([\d,]+\.?\d*)")[0].str.replace(",", "", regex=False)
-area_number = pd.to_numeric(area_text_number, errors="coerce")
-is_sq_yd = area_unit == "yd"
-is_sq_ft = area_unit == "ft"
-df["area_sq_yd"] = area_number.where(is_sq_yd)
-df.loc[is_sq_ft, "area_sq_yd"] = area_number[is_sq_ft] / 9
+df["area_sq_yd"] = area_sq_yd
 mask = df["area_sq_yd"].isna() | (df["area_sq_yd"] <= 0)
 removed["area unit is not sq yd or sq ft, or no number"] = int(mask.sum())
 df = df[~mask].copy()
@@ -71,12 +70,7 @@ df = df[~mask].copy()
 
 # 5. Location is "first part, last part". If the last part is only the city,
 #    the first part is the society. Otherwise the last part is the society and the first part the phase or block.
-parts = df["location"].str.split(",")
-first_part = parts.str[0].str.strip()
-last_part = parts.str[-1].str.strip()
-city_only = last_part.str.lower() == "karachi"
-df["society_raw"] = first_part.where(city_only, last_part)
-df["phase_block_raw"] = first_part.where(~city_only)
+df["society_raw"], df["phase_block_raw"] = split_location(df["location"])
 
 # 6. Duplicates: flags first, then remove only the strong ones (same key AND same description)
 key_columns = ["purpose", "property_type", "society_raw", "phase_block_raw", "price_pkr", "area_sq_yd", "bedrooms"]
@@ -87,13 +81,10 @@ removed["strong duplicate (same key and description)"] = int(mask.sum())
 df = df[~mask].copy()
 
 # 7. Furnished: only the exact tag counts (link-style text is not used)
-furnished_in_column = df["furnished"].str.strip().str.lower() == "furnished"
-furnished_in_amenities = df["amenities"].str.contains(r"(?:^|;)\s*Furnished\s*(?:;|$)", case=False, na=False, regex=True)
-df["furnished_tag"] = (furnished_in_column.fillna(False) | furnished_in_amenities).astype(int)
+df["furnished_tag"] = parse_furnished_tag(df["furnished"], df["amenities"])
 
 # 8. Parking: unknown stays missing (NaN), it is not turned into 0
-parking_number = df["parking"].str.extract(r"Parking Spaces\s*:\s*(\d+)")[0]
-df["parking_spaces"] = pd.to_numeric(parking_number, errors="coerce")
+df["parking_spaces"] = parse_parking_spaces(df["parking"])
 df["parking_mentioned"] = df["parking"].notna().astype(int)
 
 # 9. Flags (nothing is removed for these)
