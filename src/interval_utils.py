@@ -12,6 +12,8 @@ errors of the OTHER folds, so the test areas are never part of the calibration.
 import numpy as np
 
 ALL_GROUPS = "_all"  # key for the factors of all rows together
+GROUPINGS = ["family", "segment", "segment_status", "tercile_status", "segment_status_tercile"]
+PICK_FROM = ["segment", "segment_status", "tercile_status", "segment_status_tercile"]  # simplest first; family is a reference only
 
 
 def log_errors(actual, predicted):
@@ -88,3 +90,38 @@ def median_width_percent(predicted, lower, upper):
     if predicted.size == 0:
         return float("nan")
     return 100 * float(np.median((upper - lower) / predicted))
+
+
+def price_levels(predicted, cutoffs):
+    """Price level of each prediction (low, mid or high) from two cut points in PKR."""
+    predicted = np.asarray(predicted, dtype=float)
+    levels = np.where(predicted <= cutoffs[0], "low", np.where(predicted <= cutoffs[1], "mid", "high"))
+    return levels.astype(object)
+
+
+def group_keys(grouping, segments, statuses, levels):
+    """Group key of every row for one grouping. The app uses the same rule to pick the factors.
+
+    family          one group for all rows
+    segment         the segment (type group; plots also by commercial wording)
+    segment_status  the segment for checked rows, one shared group for not_checked rows
+    tercile_status  price level plus status, like low_checked
+    segment_status_tercile  the segment_status key plus the price level, like flat_low or not_checked_mid
+    """
+    segments = np.asarray(segments, dtype=object)
+    statuses = np.asarray(statuses, dtype=object)
+    levels = np.asarray(levels, dtype=object)
+    if grouping == "family":
+        return np.full(len(segments), "all", dtype=object)
+    if grouping == "segment":
+        return segments
+    if grouping == "segment_status":
+        return np.where(statuses == "checked", segments, "not_checked").astype(object)
+    if grouping == "tercile_status":
+        keys = [level + "_" + status for level, status in zip(levels, statuses, strict=True)]
+        return np.array(keys, dtype=object)
+    if grouping == "segment_status_tercile":
+        base = np.where(statuses == "checked", segments, "not_checked")
+        keys = [str(name) + "_" + level for name, level in zip(base, levels, strict=True)]
+        return np.array(keys, dtype=object)
+    raise ValueError("unknown grouping: " + str(grouping))

@@ -1,171 +1,228 @@
 {
   "model": "random_forest",
   "scheme": "unseen (errors measured on areas the model did not see)",
-  "usage": "interval = prediction * low_factor to prediction * high_factor; use the segment entry, or _all when the segment is missing",
+  "usage": "Find the family grouping, build the group key as src/interval_utils.group_keys does (status checked means the area and type have a price reference; level low, mid or high uses price_cutoffs_pkr on the prediction), take the factors of that key, or of _all when the key is missing. Interval = prediction * low_factor to prediction * high_factor.",
   "levels_percent": [
     80,
     90
   ],
   "families": {
     "sale_home": {
-      "_all": {
-        "80": {
-          "low_factor": 0.7113,
-          "high_factor": 1.4401,
-          "rows": 8149
+      "grouping": "segment_status",
+      "price_cutoffs_pkr": [
+        26200065.0,
+        64537707.0
+      ],
+      "factors": {
+        "_all": {
+          "80": {
+            "low_factor": 0.7113,
+            "high_factor": 1.4401,
+            "rows": 8149
+          },
+          "90": {
+            "low_factor": 0.6191,
+            "high_factor": 1.6235,
+            "rows": 8149
+          }
         },
-        "90": {
-          "low_factor": 0.6191,
-          "high_factor": 1.6235,
-          "rows": 8149
-        }
-      },
-      "flat": {
-        "80": {
-          "low_factor": 0.697,
-          "high_factor": 1.3769,
-          "rows": 3492
+        "flat": {
+          "80": {
+            "low_factor": 0.7068,
+            "high_factor": 1.3625,
+            "rows": 3110
+          },
+          "90": {
+            "low_factor": 0.6316,
+            "high_factor": 1.5026,
+            "rows": 3110
+          }
         },
-        "90": {
-          "low_factor": 0.6109,
-          "high_factor": 1.5175,
-          "rows": 3492
-        }
-      },
-      "house": {
-        "80": {
-          "low_factor": 0.7447,
-          "high_factor": 1.5102,
-          "rows": 3523
+        "house": {
+          "80": {
+            "low_factor": 0.7647,
+            "high_factor": 1.4926,
+            "rows": 3269
+          },
+          "90": {
+            "low_factor": 0.671,
+            "high_factor": 1.7147,
+            "rows": 3269
+          }
         },
-        "90": {
-          "low_factor": 0.6492,
-          "high_factor": 1.7445,
-          "rows": 3523
-        }
-      },
-      "other": {
-        "80": {
-          "low_factor": 0.6914,
-          "high_factor": 1.4725,
-          "rows": 858
+        "not_checked": {
+          "80": {
+            "low_factor": 0.5869,
+            "high_factor": 1.5403,
+            "rows": 909
+          },
+          "90": {
+            "low_factor": 0.4522,
+            "high_factor": 1.8902,
+            "rows": 909
+          }
         },
-        "90": {
-          "low_factor": 0.6081,
-          "high_factor": 1.6435,
-          "rows": 858
-        }
-      },
-      "portion": {
-        "80": {
-          "low_factor": 0.6026,
-          "high_factor": 1.1687,
-          "rows": 276
+        "other": {
+          "80": {
+            "low_factor": 0.7078,
+            "high_factor": 1.4373,
+            "rows": 662
+          },
+          "90": {
+            "low_factor": 0.6254,
+            "high_factor": 1.5997,
+            "rows": 662
+          }
         },
-        "90": {
-          "low_factor": 0.5418,
-          "high_factor": 1.3025,
-          "rows": 276
+        "portion": {
+          "80": {
+            "low_factor": 0.6443,
+            "high_factor": 1.181,
+            "rows": 199
+          },
+          "90": {
+            "low_factor": 0.5941,
+            "high_factor": 1.3019,
+            "rows": 199
+          }
         }
       }
     },
     "rent_home": {
-      "_all": {
-        "80": {
-          "low_factor": 0.7357,
-          "high_factor": 1.405,
-          "rows": 8181
+      "grouping": "segment_status",
+      "price_cutoffs_pkr": [
+        132935.0,
+        281719.0
+      ],
+      "factors": {
+        "_all": {
+          "80": {
+            "low_factor": 0.7357,
+            "high_factor": 1.405,
+            "rows": 8181
+          },
+          "90": {
+            "low_factor": 0.6569,
+            "high_factor": 1.6428,
+            "rows": 8181
+          }
         },
-        "90": {
-          "low_factor": 0.6569,
-          "high_factor": 1.6428,
-          "rows": 8181
-        }
-      },
-      "flat": {
-        "80": {
-          "low_factor": 0.74,
-          "high_factor": 1.3549,
-          "rows": 3390
+        "flat": {
+          "80": {
+            "low_factor": 0.7419,
+            "high_factor": 1.3456,
+            "rows": 3114
+          },
+          "90": {
+            "low_factor": 0.6743,
+            "high_factor": 1.4983,
+            "rows": 3114
+          }
         },
-        "90": {
-          "low_factor": 0.6696,
-          "high_factor": 1.524,
-          "rows": 3390
-        }
-      },
-      "house": {
-        "80": {
-          "low_factor": 0.7416,
-          "high_factor": 1.5849,
-          "rows": 2246
+        "house": {
+          "80": {
+            "low_factor": 0.7655,
+            "high_factor": 1.5914,
+            "rows": 2095
+          },
+          "90": {
+            "low_factor": 0.6763,
+            "high_factor": 1.8423,
+            "rows": 2095
+          }
         },
-        "90": {
-          "low_factor": 0.6449,
-          "high_factor": 1.8361,
-          "rows": 2246
-        }
-      },
-      "other": {
-        "80": {
-          "low_factor": 0.708,
-          "high_factor": 1.4953,
-          "rows": 851
+        "not_checked": {
+          "80": {
+            "low_factor": 0.5843,
+            "high_factor": 1.5783,
+            "rows": 792
+          },
+          "90": {
+            "low_factor": 0.4647,
+            "high_factor": 1.7959,
+            "rows": 792
+          }
         },
-        "90": {
-          "low_factor": 0.5947,
-          "high_factor": 1.7493,
-          "rows": 851
-        }
-      },
-      "portion": {
-        "80": {
-          "low_factor": 0.7334,
-          "high_factor": 1.2649,
-          "rows": 1694
+        "other": {
+          "80": {
+            "low_factor": 0.7269,
+            "high_factor": 1.406,
+            "rows": 636
+          },
+          "90": {
+            "low_factor": 0.6055,
+            "high_factor": 1.7119,
+            "rows": 636
+          }
         },
-        "90": {
-          "low_factor": 0.6639,
-          "high_factor": 1.4331,
-          "rows": 1694
+        "portion": {
+          "80": {
+            "low_factor": 0.7461,
+            "high_factor": 1.254,
+            "rows": 1544
+          },
+          "90": {
+            "low_factor": 0.6911,
+            "high_factor": 1.3886,
+            "rows": 1544
+          }
         }
       }
     },
     "sale_plot": {
-      "_all": {
-        "80": {
-          "low_factor": 0.5829,
-          "high_factor": 1.6546,
-          "rows": 8115
+      "grouping": "segment_status",
+      "price_cutoffs_pkr": [
+        11881037.0,
+        32189336.0
+      ],
+      "factors": {
+        "_all": {
+          "80": {
+            "low_factor": 0.5829,
+            "high_factor": 1.6546,
+            "rows": 8115
+          },
+          "90": {
+            "low_factor": 0.4532,
+            "high_factor": 2.051,
+            "rows": 8115
+          }
         },
-        "90": {
-          "low_factor": 0.4532,
-          "high_factor": 2.051,
-          "rows": 8115
-        }
-      },
-      "plot_c0": {
-        "80": {
-          "low_factor": 0.5856,
-          "high_factor": 1.5839,
-          "rows": 7414
+        "not_checked": {
+          "80": {
+            "low_factor": 0.3888,
+            "high_factor": 2.5431,
+            "rows": 1387
+          },
+          "90": {
+            "low_factor": 0.2029,
+            "high_factor": 3.2897,
+            "rows": 1387
+          }
         },
-        "90": {
-          "low_factor": 0.4573,
-          "high_factor": 1.8723,
-          "rows": 7414
-        }
-      },
-      "plot_c1": {
-        "80": {
-          "low_factor": 0.5322,
-          "high_factor": 2.7561,
-          "rows": 701
+        "plot_c0": {
+          "80": {
+            "low_factor": 0.6168,
+            "high_factor": 1.5456,
+            "rows": 6452
+          },
+          "90": {
+            "low_factor": 0.5133,
+            "high_factor": 1.8039,
+            "rows": 6452
+          }
         },
-        "90": {
-          "low_factor": 0.4053,
-          "high_factor": 3.7117,
-          "rows": 701
+        "plot_c1": {
+          "80": {
+            "low_factor": 0.6163,
+            "high_factor": 2.5305,
+            "rows": 276
+          },
+          "90": {
+            "low_factor": 0.5322,
+            "high_factor": 3.4747,
+            "rows": 276
+          }
         }
       }
     }

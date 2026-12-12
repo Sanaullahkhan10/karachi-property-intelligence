@@ -1,6 +1,7 @@
 """Tests for interval_utils (made-up numbers only)."""
 
 import numpy as np
+import pytest
 
 from interval_utils import (
     ALL_GROUPS,
@@ -9,8 +10,10 @@ from interval_utils import (
     cross_fold_factors,
     error_quantiles,
     group_factors,
+    group_keys,
     log_errors,
     median_width_percent,
+    price_levels,
 )
 
 
@@ -107,3 +110,50 @@ def test_small_group_uses_the_factors_of_all_rows():
     expected = error_quantiles(errors[folds != 0], 0.8)
     assert abs(low[tiny_row] - expected[0]) < 1e-12
     assert abs(high[tiny_row] - expected[1]) < 1e-12
+
+
+def test_price_levels_use_two_cut_points():
+    levels = price_levels([5.0, 10.0, 15.0, 20.0, 30.0], [10.0, 20.0])
+    assert levels.tolist() == ["low", "low", "mid", "mid", "high"]
+
+
+def test_group_keys_for_every_grouping():
+    segments = ["flat", "house", "flat"]
+    statuses = ["checked", "not_checked", "checked"]
+    levels = ["low", "mid", "high"]
+    assert group_keys("family", segments, statuses, levels).tolist() == ["all", "all", "all"]
+    assert group_keys("segment", segments, statuses, levels).tolist() == ["flat", "house", "flat"]
+    assert group_keys("segment_status", segments, statuses, levels).tolist() == ["flat", "not_checked", "flat"]
+    assert group_keys("tercile_status", segments, statuses, levels).tolist() == [
+        "low_checked",
+        "mid_not_checked",
+        "high_checked",
+    ]
+    assert group_keys("segment_status_tercile", segments, statuses, levels).tolist() == [
+        "flat_low",
+        "not_checked_mid",
+        "flat_high",
+    ]
+    with pytest.raises(ValueError):
+        group_keys("other", segments, statuses, levels)
+
+
+def test_status_groups_keep_both_statuses_on_target():
+    rng = np.random.default_rng(42)
+    n = 1500
+    errors = np.concatenate([rng.normal(0.0, 0.2, n), rng.normal(0.0, 0.5, n)])
+    statuses = np.array(["checked"] * n + ["not_checked"] * n, dtype=object)
+    segments = np.full(2 * n, "flat", dtype=object)
+    levels = np.full(2 * n, "mid", dtype=object)
+    folds = np.arange(2 * n) % 5
+    predicted = np.full(2 * n, 100.0)
+    actual = predicted * np.exp(errors)
+    by_segment = group_keys("segment", segments, statuses, levels)
+    low, high = cross_fold_factors(errors, by_segment, folds, 0.8)
+    lower, upper = apply_factors(predicted, low, high)
+    rows = statuses == "not_checked"
+    assert coverage_percent(actual[rows], lower[rows], upper[rows]) < 70.0
+    by_status = group_keys("segment_status", segments, statuses, levels)
+    low, high = cross_fold_factors(errors, by_status, folds, 0.8)
+    lower, upper = apply_factors(predicted, low, high)
+    assert 75.0 <= coverage_percent(actual[rows], lower[rows], upper[rows]) <= 85.0

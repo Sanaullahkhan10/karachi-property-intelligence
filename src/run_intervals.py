@@ -1,11 +1,17 @@
-"""Step 5.5: prediction intervals for the random forest, with measured coverage.
+"""Step 5.5b: prediction intervals for the random forest, grouped so coverage holds for every kind of row.
 
-Uses the out-of-fold predictions of the random forest tested on unseen areas
-(data/interim/model_oof.csv, scheme unseen). Log errors give interval factors.
-Coverage is measured on every fold with factors built only from the other folds.
-Two ways are compared: one set of factors per family, and one set per segment
-(type group; plots also split by commercial wording).
+Step 5.5 showed that factors by segment are on target overall but too narrow for
+not_checked rows and for cheap rents. Five groupings are compared:
+  family          one set of factors for the whole family (reference only)
+  segment         by segment (type group; plots also by commercial wording)
+  segment_status  by segment for checked rows, one shared group for not_checked rows
+  tercile_status  by predicted price level (low, mid, high) and status
+  segment_status_tercile  the segment_status groups, each split by predicted price level
+For every grouping, coverage is measured on each fold with factors built only from
+the other folds. Per family, the grouping with the smallest worst coverage gap is
+chosen (groups with 300+ rows; ties go to the simpler grouping).
 
+Uses the out-of-fold random forest predictions on unseen areas (data/interim/model_oof.csv).
 Outputs (aggregates only, no listing data):
   reports/interval_coverage.csv
   models/interval_config.json
@@ -21,12 +27,16 @@ import pandas as pd
 from format_utils import format_half_up, round_columns, round_half_up
 from interval_utils import (
     ALL_GROUPS,
+    GROUPINGS,
+    PICK_FROM,
     apply_factors,
     coverage_percent,
     cross_fold_factors,
     group_factors,
+    group_keys,
     log_errors,
     median_width_percent,
+    price_levels,
 )
 from report_utils import num
 
@@ -39,9 +49,11 @@ LOG_FILE = ".notes/check_intervals.txt"
 
 FAMILIES = ["sale_home", "rent_home", "sale_plot"]
 LEVELS = [0.8, 0.9]
-MIN_GROUP_ROWS = 100  # a segment needs this many calibration rows, else the factors of all rows are used
+MIN_GROUP_ROWS = 100  # a group needs this many calibration rows, else the factors of all rows are used
 MIN_REPORT_ROWS = 30  # smaller groups are not reported
-TOLERANCE = 3.0  # coverage within this many points of the level counts as on target
+MIN_PICK_ROWS = 300  # only groups of this size count when the grouping is chosen (less noise)
+TIE_POINTS = 0.5  # gaps closer than this are a tie: the simpler grouping wins
+TOLERANCE = 3.0  # overall coverage within this many points of the level counts as on target
 
 log = []
 problems = []
@@ -90,6 +102,17 @@ def pick(table, family, method, level, group_type, group):
     return found.iloc[0]
 
 
+def worst_gap(table, family, method):
+    # The group with the largest distance between coverage and level (groups with enough rows)
+    found = table[
+        (table["family"] == family) & (table["method"] == method) & (table["rows"] >= MIN_PICK_ROWS)
+    ]
+    if len(found) == 0:
+        return None, float("nan")
+    gaps = (found["coverage_percent"] - found["level_percent"]).abs()
+    return found.loc[gaps.idxmax()], float(gaps.max())
+
+
 # ---------- 1. Load and join ----------
 oof = pd.read_csv(OOF_FILE)
 forest = oof[(oof["model"] == "random_forest") & (oof["scheme"] == "unseen")]
@@ -108,13 +131,18 @@ for name in ["predicted_price_pkr", "price_pkr", "unseen_fold"]:
         problems.append("missing values in " + name)
 if int((data["predicted_price_pkr"] <= 0).sum()) > 0:
     problems.append("predicted price is not positive")
+other_status = set(data["price_check"].unique()) - {"ok", "not_checked"}
+if other_status:
+    problems.append("unexpected price_check values: " + ", ".join(sorted(other_status)))
 
 # Segment = type group; plots are also split by commercial wording (as in the baseline)
 plot_segment = "plot_c" + data["is_commercial"].astype(int).astype(str)
 data["segment"] = data["type_group"].where(data["type_group"] != "plot", plot_segment)
+# Status is known before a price is seen: checked rows have a price reference for their area and type
+data["status"] = np.where(data["price_check"] == "ok", "checked", "not_checked")
 
-# ---------- 2. Coverage by family, method and level ----------
-config_families = {}
+# ---------- 2. Coverage for every family, grouping and level ----------
+arrays = {}
 for family in FAMILIES:
     part = data[data["model_family"] == family].reset_index(drop=True)
     actual = part["price_pkr"].to_numpy(dtype=float)
@@ -122,100 +150,110 @@ for family in FAMILIES:
     errors = log_errors(actual, predicted)
     fold_ids = part["unseen_fold"].to_numpy()
     segments = part["segment"].to_numpy(dtype=object)
-    everyone = np.full(len(part), "all", dtype=object)
-    check_values = part["price_check"].to_numpy()
+    statuses = part["status"].to_numpy(dtype=object)
+    # Price level cut points come from the predictions only (no actual price is used)
+    cutoffs = np.quantile(predicted, [1 / 3, 2 / 3])
+    levels = price_levels(predicted, cutoffs)
+    arrays[family] = (errors, segments, statuses, levels, cutoffs)
     subsets = {
         "all": np.ones(len(part), dtype=bool),
-        "checked": check_values == "ok",
-        "not_checked": check_values == "not_checked",
+        "checked": statuses == "checked",
+        "not_checked": statuses == "not_checked",
     }
-    # Predicted price level: three equal-size groups, to see whether wide errors sit at one level
-    terciles = np.asarray(pd.qcut(predicted, 3, labels=["low", "mid", "high"]), dtype=object)
 
     for level in LEVELS:
-        for method, groups in [("family", everyone), ("segment", segments)]:
-            low, high = cross_fold_factors(errors, groups, fold_ids, level, MIN_GROUP_ROWS)
+        for grouping in GROUPINGS:
+            keys = group_keys(grouping, segments, statuses, levels)
+            low, high = cross_fold_factors(errors, keys, fold_ids, level, MIN_GROUP_ROWS)
             lower, upper = apply_factors(predicted, low, high)
             if not (np.isfinite(lower).all() and np.isfinite(upper).all() and (lower < upper).all()):
-                problems.append(family + " " + method + ": interval bounds are not finite or not ordered")
+                problems.append(family + " " + grouping + ": interval bounds are not finite or not ordered")
             values = (actual, predicted, lower, upper)
             for name, mask in subsets.items():
-                add_record(family, method, level, "subset", name, mask, values)
+                add_record(family, grouping, level, "subset", name, mask, values)
             for name in np.unique(segments):
-                add_record(family, method, level, "segment", str(name), segments == name, values)
+                add_record(family, grouping, level, "segment", str(name), segments == name, values)
             for name in ["low", "mid", "high"]:
-                add_record(family, method, level, "price_tercile", name, terciles == name, values)
+                add_record(family, grouping, level, "price_tercile", name, levels == name, values)
 
-    # Final factors for the app: all out-of-fold errors, by segment
-    family_config = {}
+table = pd.DataFrame(records)
+
+# ---------- 3. Choose a grouping per family and build the final factors ----------
+chosen_by_family = {}
+config_families = {}
+for family in FAMILIES:
+    gaps = {method: worst_gap(table, family, method)[1] for method in PICK_FROM}
+    if not all(np.isfinite(list(gaps.values()))):
+        problems.append(family + ": no group with enough rows to choose a grouping")
+        continue
+    best = min(gaps.values())
+    chosen = next(method for method in PICK_FROM if gaps[method] <= best + TIE_POINTS)
+    chosen_by_family[family] = chosen
+
+    errors, segments, statuses, levels, cutoffs = arrays[family]
+    keys = group_keys(chosen, segments, statuses, levels)
+    family_factors = {}
     for level in LEVELS:
-        factors = group_factors(errors, segments, level, MIN_GROUP_ROWS)
-        for name, (low_value, high_value, count) in factors.items():
-            family_config.setdefault(name, {})[str(percent_level(level))] = {
+        for name, (low_value, high_value, count) in group_factors(errors, keys, level, MIN_GROUP_ROWS).items():
+            family_factors.setdefault(name, {})[str(percent_level(level))] = {
                 "low_factor": float(round_half_up(np.exp(low_value), 4)),
                 "high_factor": float(round_half_up(np.exp(high_value), 4)),
                 "rows": count,
             }
-    config_families[family] = family_config
+    config_families[family] = {
+        "grouping": chosen,
+        "price_cutoffs_pkr": [float(round_half_up(x, 0)) for x in cutoffs],
+        "factors": family_factors,
+    }
 
-table = pd.DataFrame(records)
-
-# ---------- 3. Short summary ----------
-say("=== INTERVAL SUMMARY | random forest, unseen areas, factors from the other folds only ===")
-say("rows joined " + num(len(data)) + " | families " + str(len(FAMILIES)) + " | levels " + str(LEVELS))
+# ---------- 4. Short summary ----------
+say("=== INTERVAL SUMMARY 5.5b | random forest, unseen areas, factors from the other folds only ===")
+say("rows joined " + num(len(data)) + " | groupings " + ", ".join(GROUPINGS))
 say("")
-say("SECTION 1 | segment factors: share of actual prices inside the interval (target = level)")
+say("SECTION 1 | worst coverage gap per grouping (groups with " + str(MIN_PICK_ROWS) + "+ rows, both levels)")
+for family in FAMILIES:
+    for method in GROUPINGS:
+        row, gap = worst_gap(table, family, method)
+        width = pick(table, family, method, 80, "subset", "all")
+        if row is None or width is None:
+            say(family + " | " + method + " | n/a")
+            continue
+        mark = "  <-- chosen" if chosen_by_family.get(family) == method else ""
+        say(family + " | " + method + " | worst gap " + format_half_up(gap, 1) + " pts at " + row["group_type"]
+            + " " + row["group"] + " " + str(row["level_percent"]) + " % | width " + format_half_up(width["median_width_percent"], 0)
+            + " %" + mark)
+
+say("")
+say("SECTION 2 | chosen grouping: coverage by status")
 off_target = 0
 for family in FAMILIES:
+    chosen = chosen_by_family.get(family)
+    if chosen is None:
+        continue
     for level in [percent_level(x) for x in LEVELS]:
         cells = []
         for name in ["all", "checked", "not_checked"]:
-            row = pick(table, family, "segment", level, "subset", name)
-            if row is None:
-                cells.append(name + " n/a")
-            else:
-                cells.append(name + " " + format_half_up(row["coverage_percent"], 1) + " (n " + num(row["rows"]) + ")")
-        main = pick(table, family, "segment", level, "subset", "all")
+            row = pick(table, family, chosen, level, "subset", name)
+            cells.append(name + " " + ("n/a" if row is None else format_half_up(row["coverage_percent"], 1)))
+        main = pick(table, family, chosen, level, "subset", "all")
         verdict = "on target"
         if main is None or abs(main["coverage_percent"] - level) > TOLERANCE:
             verdict = "OFF TARGET"
             off_target += 1
-        factor = config_families[family][ALL_GROUPS][str(level)]
-        say(family + " " + str(level) + " % | " + " | ".join(cells) + " | " + verdict)
-        say("    factors of all rows: x" + format_half_up(factor["low_factor"], 2) + " to x"
-            + format_half_up(factor["high_factor"], 2) + " of the prediction | median width "
-            + format_half_up(main["median_width_percent"], 0) + " % of the prediction")
+        say(family + " " + chosen + " " + str(level) + " % | " + " | ".join(cells) + " | " + verdict)
 
 say("")
-say("SECTION 2 | worst segment (80 % level, segments with 100+ rows): family factors vs segment factors")
+say("SECTION 3 | chosen grouping, 80 % level: coverage by predicted price level, then by segment")
 for family in FAMILIES:
-    parts = []
-    for method in ["family", "segment"]:
-        found = table[
-            (table["family"] == family) & (table["method"] == method) & (table["level_percent"] == 80)
-            & (table["group_type"] == "segment") & (table["rows"] >= MIN_GROUP_ROWS)
-        ]
-        if len(found) == 0:
-            continue
-        worst = found.loc[(found["coverage_percent"] - 80).abs().idxmax()]
-        parts.append(method + ": " + worst["group"] + " " + format_half_up(worst["coverage_percent"], 1) + " %")
-    say(family + " | " + " | ".join(parts))
-
-say("")
-say("SECTION 3 | segment factors, 80 % level: coverage by predicted price level")
-for family in FAMILIES:
+    chosen = chosen_by_family.get(family)
+    if chosen is None:
+        continue
     parts = []
     for name in ["low", "mid", "high"]:
-        row = pick(table, family, "segment", 80, "price_tercile", name)
+        row = pick(table, family, chosen, 80, "price_tercile", name)
         parts.append(name + " " + ("n/a" if row is None else format_half_up(row["coverage_percent"], 1)))
-    say(family + " | " + " | ".join(parts))
-
-say("")
-say("SECTION 4 | segment factors, 80 % level: coverage by segment (rows)")
-for family in FAMILIES:
-    parts = []
     found = table[
-        (table["family"] == family) & (table["method"] == "segment") & (table["level_percent"] == 80)
+        (table["family"] == family) & (table["method"] == chosen) & (table["level_percent"] == 80)
         & (table["group_type"] == "segment")
     ]
     for _, row in found.iterrows():
@@ -223,11 +261,23 @@ for family in FAMILIES:
     say(family + " | " + " | ".join(parts))
 
 say("")
-say("lines off target (more than " + format_half_up(TOLERANCE, 0) + " points from the level): " + str(off_target))
+say("SECTION 4 | chosen grouping: factors at the 80 % level (x of the prediction)")
+for family in FAMILIES:
+    if family not in config_families:
+        continue
+    parts = []
+    for name, entry in config_families[family]["factors"].items():
+        if "80" in entry:
+            parts.append(name + " x" + format_half_up(entry["80"]["low_factor"], 2) + " to x"
+                         + format_half_up(entry["80"]["high_factor"], 2))
+    say(family + " | " + " | ".join(parts))
+
+say("")
+say("overall lines off target (more than " + format_half_up(TOLERANCE, 0) + " points from the level): " + str(off_target))
 for item in problems:
     say("PROBLEM: " + item)
 
-# ---------- 4. Save ----------
+# ---------- 5. Save ----------
 if not problems:
     os.makedirs("reports", exist_ok=True)
     os.makedirs("models", exist_ok=True)
@@ -236,7 +286,13 @@ if not problems:
     config = {
         "model": "random_forest",
         "scheme": "unseen (errors measured on areas the model did not see)",
-        "usage": "interval = prediction * low_factor to prediction * high_factor; use the segment entry, or _all when the segment is missing",
+        "usage": (
+            "Find the family grouping, build the group key as src/interval_utils.group_keys does "
+            "(status checked means the area and type have a price reference; level low, mid or high "
+            "uses price_cutoffs_pkr on the prediction), take the factors of that key, or of "
+            + ALL_GROUPS
+            + " when the key is missing. Interval = prediction * low_factor to prediction * high_factor."
+        ),
         "levels_percent": [percent_level(x) for x in LEVELS],
         "families": config_families,
     }
