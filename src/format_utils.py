@@ -42,3 +42,21 @@ def round_frame(frame, digits=2):
         if pd.api.types.is_float_dtype(result[column]):
             result[column] = result[column].map(lambda v: round_half_up(v, digits))
     return result
+
+
+def round_series(series, digits=2):
+    """Return a copy of a series with float values rounded half up (other types stay as they are)."""
+    if pd.api.types.is_float_dtype(series):
+        return series.map(lambda v: round_half_up(v, digits))
+    return series.copy()
+
+
+def round_columns(frame, digits_by_column):
+    """Return a copy of a table where each listed column is rounded half up to its own digits.
+
+    Example: round_columns(table, {"price": 0, "ratio": 2}). A missing column raises an error.
+    """
+    result = frame.copy()
+    for column, digits in digits_by_column.items():
+        result[column] = round_series(result[column], digits)
+    return result
