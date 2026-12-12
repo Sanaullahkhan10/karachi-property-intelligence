@@ -61,9 +61,11 @@ PLOT_FEATURES = [
     "dist_centre_km",
     "is_commercial",
 ]
+# Rent homes have only 9 future built years (suspicious rows), so they do not use years_to_completion
+RENT_HOME_FEATURES = [name for name in HOME_FEATURES if name != "years_to_completion"]
 FEATURES_BY_FAMILY = {
     "sale_home": HOME_FEATURES,
-    "rent_home": HOME_FEATURES,
+    "rent_home": RENT_HOME_FEATURES,
     "sale_plot": PLOT_FEATURES,
 }
 
