@@ -5,18 +5,58 @@ data cleaning, exploratory analysis, SQL insights, price prediction, a similar-p
 recommender and a Streamlit web app.
 
 ## Status
-Work in progress. Setup, data audit and cleaning of the 2026 snapshot are done. Next: tests, then analysis and SQL insights, feature engineering, modeling, a recommender and a Streamlit app.
+Work in progress. Done: project setup, data audit and cleaning of three listing snapshots (2018-19, 2023, 2026), a data quality report, a DuckDB SQL layer with aggregated area tables, four analysis notebooks, unit tests and CI. Next: feature engineering, price prediction model, similar-property recommender, Streamlit app and deployment.
+
+## Notebooks
+
+<!-- notebooks:start -->
+Four executed notebooks read only the committed aggregate tables (no listing rows). Each one has a jupytext .py source and an executed .ipynb with the outputs.
+
+### 01 Market overview
+The 2026 asking market on one page: what is listed, price levels by property type, rental yield and growth headlines.
+
+[Open the notebook](notebooks/01_market_overview.ipynb)
+
+![Preview: 01 Market overview](reports/figures/overview_price_levels.png)
+
+### 02 Area prices
+Which areas have the highest and the lowest asking prices per sq yd, by property type.
+
+[Open the notebook](notebooks/02_area_prices.ipynb)
+
+![Preview: 02 Area prices](reports/figures/area_prices_sale_house.png)
+
+### 03 Rental yield and value
+Which areas give the best gross rental yield, and what you pay per sq yd for it.
+
+[Open the notebook](notebooks/03_yield_value.ipynb)
+
+![Preview: 03 Rental yield and value](reports/figures/yield_top_bottom.png)
+
+### 04 Growth story
+How asking prices and rents per sq yd changed since 2018-19, place by place, with uncertainty intervals.
+
+[Open the notebook](notebooks/04_growth_story.ipynb)
+
+![Preview: 04 Growth story](reports/figures/growth_sale_by_place.png)
+
+<!-- notebooks:end -->
 
 ## Planned contents
-- Data cleaning (PKR prices, Marla / Kanal / sq yd area units)
-- Exploratory data analysis and market insights
-- SQL business questions (for example rental yield by area)
-- Price prediction model with explainability (SHAP)
-- Similar-property recommender
-- Streamlit app
+- [x] Data cleaning (PKR prices, area in sq yd and sq ft, Marla and Kanal for the 2018-19 file)
+- [x] Data quality report (reports/data_quality_report.md)
+- [x] SQL layer (DuckDB views) and aggregated area tables
+- [x] Exploratory analysis notebooks 01 to 04
+- [x] Unit tests, ruff and GitHub Actions CI
+- [ ] Feature engineering
+- [ ] Price prediction model (grouped cross validation, honest error metrics, prediction intervals, SHAP)
+- [ ] Similar-property recommender
+- [ ] Streamlit app
+- [ ] Deployment
 
 ## Tech stack
-Python, pandas, scikit-learn, SQL, Streamlit (more will be added)
+- Used now: Python, pandas, NumPy, DuckDB (SQL), matplotlib, seaborn, Jupyter notebooks (jupytext), pytest, ruff, GitHub Actions
+- Planned for modeling and the app: scikit-learn, SHAP, Streamlit
 
 ## Setup
 
