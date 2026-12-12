@@ -12,6 +12,7 @@
 # buying costs. Payback years = 100 divided by the yield.
 
 # %%
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -26,6 +27,9 @@ while not (ROOT / "pytest.ini").exists():
     if ROOT == ROOT.parent:
         raise FileNotFoundError("project folder not found")
     ROOT = ROOT.parent
+
+sys.path.insert(0, str(ROOT / "src"))
+from format_utils import format_half_up, round_frame
 
 TABLE_FILE = ROOT / "data" / "processed" / "area_yield_2026.csv"
 FIGURE_FOLDER = ROOT / "reports" / "figures"
@@ -86,7 +90,7 @@ overview = table.groupby("type_group").agg(
     highest_yield=("gross_yield_percent", "max"),
     typical_payback_years=("payback_years", "median"),
 )
-print(overview.round(2).to_string())
+print(round_frame(overview, 2).to_string())
 
 # %%
 # Small helpers for the charts.
@@ -136,7 +140,7 @@ ax.barh(positions, extremes["gross_yield_percent"], color=colors)
 ax.set_yticks(positions)
 ax.set_yticklabels(labels)
 for position, (_, row) in zip(positions, extremes.iterrows(), strict=True):
-    note = format(row["gross_yield_percent"], ".2f") + "%  (" + str(row["sale_listings"])
+    note = format_half_up(row["gross_yield_percent"], 2) + "%  (" + str(row["sale_listings"])
     note = note + " sale, " + str(row["rent_listings"]) + " rent)"
     ax.text(row["gross_yield_percent"] + 0.05, position, note, va="center", fontsize=8)
 used_types = extremes["type_group"].unique().tolist()
@@ -170,7 +174,7 @@ for type_group, group in table.groupby("type_group"):
 typical_yield = table["gross_yield_percent"].median()
 ax.axhline(typical_yield, color="#555555", linestyle="--", linewidth=1)
 ax.text(table["median_sale_per_sq_yd"].min(), typical_yield + 0.08,
-        "median of groups: " + format(typical_yield, ".2f") + "%", fontsize=8, color="#555555")
+        "median of groups: " + format_half_up(typical_yield, 2) + "%", fontsize=8, color="#555555")
 for _, row in reliable.nlargest(5, "gross_yield_percent").iterrows():
     ax.annotate(row["area"], (row["median_sale_per_sq_yd"], row["gross_yield_percent"]),
                 xytext=(5, 5), textcoords="offset points", fontsize=8)
@@ -237,12 +241,12 @@ def show_markdown(text):
 
 def pct(value):
     # Format a percent value with two decimals.
-    return format(value, ".2f") + "%"
+    return format_half_up(value, 2) + "%"
 
 
 def money(value):
     # Format an amount as PKR with thousands separators.
-    return "PKR " + format(round(value), ",")
+    return "PKR " + format_half_up(value, 0, thousands=True)
 
 
 def describe_groups(rows):
@@ -262,7 +266,7 @@ typical = yields.median()
 line = "- **Typical yield.** Across " + str(len(table)) + " area and type groups the median "
 line = line + "gross yield is " + pct(typical) + ", and the middle half of groups lies between "
 line = line + pct(yields.quantile(0.25)) + " and " + pct(yields.quantile(0.75)) + ". "
-line = line + "At the median, gross rent pays back the price in about " + str(round(100 / typical))
+line = line + "At the median, gross rent pays back the price in about " + format_half_up(100 / typical, 0)
 line = line + " years, before any costs."
 lines.append(line)
 
@@ -286,7 +290,7 @@ elif link >= 0.3:
 else:
     meaning = "there is no clear link between price level and yield"
 line = "- **Price and yield.** Across " + str(len(reliable)) + " reliable groups the rank "
-line = line + "correlation between sale price per sq yd and yield is " + format(link, ".2f")
+line = line + "correlation between sale price per sq yd and yield is " + format_half_up(link, 2)
 line = line + ", so " + meaning + ". This is a pattern in asking prices, not proof of a cause."
 lines.append(line)
 
@@ -299,7 +303,7 @@ lines.append(line)
 
 noisy_count = len(table) - len(reliable)
 line = "- **Reliability.** " + str(noisy_count) + " of " + str(len(table)) + " groups ("
-line = line + str(round(100 * noisy_count / len(table))) + " percent) have fewer than 20 sale "
+line = line + format_half_up(100 * noisy_count / len(table), 0) + " percent) have fewer than 20 sale "
 line = line + "or 20 rent listings. Their yields can move a lot with a few listings, so they are "
 line = line + "not ranked."
 lines.append(line)
