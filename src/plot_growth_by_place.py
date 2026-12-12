@@ -12,6 +12,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.lines import Line2D
 
+from format_utils import format_half_up
 from growth_utils import display_place
 
 plt.switch_backend("Agg")   # draw to files only, no window
@@ -93,7 +94,7 @@ def draw_chart(rows, purpose, path):
                               markerfacecolor=FACE_COLORS[label_name], markeredgecolor=BAR_COLOR,
                               label=label_name))
     handles.append(Line2D([0], [0], color=TYPICAL_COLOR, linestyle="--",
-                          label=f"median of places {typical:.2f}"))
+                          label=f"median of places {format_half_up(typical, 2)}"))
     handles.append(Line2D([0], [0], color="grey", linestyle=":", label="no change (1.0)"))
     ax.legend(handles=handles, loc="lower right", fontsize=8, title="Confidence (interval precision)",
               title_fontsize=8)
@@ -125,8 +126,8 @@ say("GROWTH CHARTS | dot = ratio, bar = 95 percent interval, marker fill = confi
 for purpose_name in PURPOSES:
     info = infos[purpose_name]
     say(f"  {purpose_name}: places {len(info['labels'])} | top {info['tick_labels'][-1]} "
-        f"{info['plotted_ratios'][-1]:.2f} | bottom {info['tick_labels'][0]} "
-        f"{info['plotted_ratios'][0]:.2f}")
+        f"{format_half_up(info['plotted_ratios'][-1], 2)} | bottom {info['tick_labels'][0]} "
+        f"{format_half_up(info['plotted_ratios'][0], 2)}")
     say(f"     saved: {info['path']}")
     note("     labels from the bottom: " + " | ".join(info["labels"]))
 short_words = sorted({word for info in infos.values() for place in info["places"]
