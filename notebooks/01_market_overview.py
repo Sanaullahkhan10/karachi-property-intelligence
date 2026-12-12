@@ -17,6 +17,7 @@
 # 04 go into prices, yield and growth in detail.
 
 # %%
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -32,6 +33,9 @@ while not (ROOT / "pytest.ini").exists():
     if ROOT == ROOT.parent:
         raise FileNotFoundError("project folder not found")
     ROOT = ROOT.parent
+
+sys.path.insert(0, str(ROOT / "src"))
+from format_utils import format_half_up
 
 PRICE_FILE = ROOT / "data" / "processed" / "area_price_stats_2026.csv"
 YIELD_FILE = ROOT / "data" / "processed" / "area_yield_2026.csv"
@@ -91,10 +95,10 @@ def color_for(type_group):
 def pkr_text(value):
     # Karachi style amounts: crore, lakh or plain rupees.
     if value >= CRORE:
-        return format(value / CRORE, ".2f") + " crore"
+        return format_half_up(value / CRORE, 2) + " crore"
     if value >= LAKH:
-        return format(value / LAKH, ".2f") + " lakh"
-    return format(value, ",.0f")
+        return format_half_up(value / LAKH, 2) + " lakh"
+    return format_half_up(value, 0, thousands=True)
 
 
 def markdown_table(header, rows):
@@ -127,7 +131,7 @@ def tidy_axes(ax):
 
 def tick_text(value, _position):
     # Axis labels with thousands separators.
-    return format(value, ",.0f")
+    return format_half_up(value, 0, thousands=True)
 
 
 JITTER = [-0.2, -0.1, 0.0, 0.1, 0.2]
@@ -222,7 +226,7 @@ def typical_sentence(purpose):
     # The typical area value of every compared type, as one text.
     parts = []
     for type_group in compared_types(purpose):
-        parts.append(type_group + " " + format(price_groups[(purpose, type_group)]["typical"], ",.0f"))
+        parts.append(type_group + " " + format_half_up(price_groups[(purpose, type_group)]["typical"], 0, thousands=True))
     return ", ".join(parts)
 
 # %%
@@ -233,7 +237,7 @@ yields["reliable"] = (yields["sale_listings"] >= RELIABLE_LISTINGS) & (yields["r
 expected_yield = 12 * yields["median_rent_per_sq_yd"] / yields["median_sale_per_sq_yd"] * 100
 yield_gap = float((expected_yield - yields["gross_yield_percent"]).abs().max())
 if yield_gap > 0.05:
-    raise ValueError("yield formula check failed, largest gap " + format(yield_gap, ".3f"))
+    raise ValueError("yield formula check failed, largest gap " + format_half_up(yield_gap, 3))
 
 reliable_all = yields[yields["reliable"]].sort_values("gross_yield_percent")
 yield_groups = {}
@@ -248,7 +252,7 @@ for type_group in sorted_types(yields["type_group"]):
         "typical": float(solid["gross_yield_percent"].median()) if len(solid) > 0 else None,
     }
 yield_types = [name for name in yield_groups if yield_groups[name]["reliable"] >= MIN_GROUP_SIZE]
-print("yield formula check passed, largest gap " + format(yield_gap, ".3f") + " points")
+print("yield formula check passed, largest gap " + format_half_up(yield_gap, 3) + " points")
 
 # %%
 # Growth numbers: one entry per purpose, with the property types inside it.
@@ -297,14 +301,14 @@ headlines = [
     + typical_sentence("rent") + ".",
     "- **Rental yield.** Across " + str(len(reliable_all)) + " reliable groups (" + str(RELIABLE_LISTINGS)
     + " or more sale and rent listings) the typical gross yield is "
-    + format(float(reliable_all["gross_yield_percent"].median()), ".2f") + " percent, from "
-    + format(float(low_row["gross_yield_percent"]), ".2f") + " percent (" + str(low_row["area"]) + " "
-    + str(low_row["type_group"]) + ") to " + format(float(high_row["gross_yield_percent"]), ".2f")
+    + format_half_up(float(reliable_all["gross_yield_percent"].median()), 2) + " percent, from "
+    + format_half_up(float(low_row["gross_yield_percent"]), 2) + " percent (" + str(low_row["area"]) + " "
+    + str(low_row["type_group"]) + ") to " + format_half_up(float(high_row["gross_yield_percent"]), 2)
     + " percent (" + str(high_row["area"]) + " " + str(high_row["type_group"]) + ").",
-    "- **Growth since 2018-19.** The typical place ratio is " + format(growth_groups["sale"]["typical"], ".2f")
-    + "x for sale prices and " + format(growth_groups["rent"]["typical"], ".2f") + "x for rents, roughly "
-    + format(yearly_rate(growth_groups["sale"]["typical"]), ".0f") + " and "
-    + format(yearly_rate(growth_groups["rent"]["typical"]), ".0f") + " percent a year in nominal PKR.",
+    "- **Growth since 2018-19.** The typical place ratio is " + format_half_up(growth_groups["sale"]["typical"], 2)
+    + "x for sale prices and " + format_half_up(growth_groups["rent"]["typical"], 2) + "x for rents, roughly "
+    + format_half_up(yearly_rate(growth_groups["sale"]["typical"]), 0) + " and "
+    + format_half_up(yearly_rate(growth_groups["rent"]["typical"]), 0) + " percent a year in nominal PKR.",
 ]
 display(Markdown("\n".join(headlines)))
 
@@ -320,14 +324,14 @@ for purpose, title in [("sale", "Sale: asking price per sq yd (PKR)"),
     rows = []
     for type_group in compared_types(purpose):
         info = price_groups[(purpose, type_group)]
-        typical_text = format(info["typical"], ",.0f")
+        typical_text = format_half_up(info["typical"], 0, thousands=True)
         if type_group == "flat":
-            typical_text = typical_text + " (" + format(info["typical"] / SQ_FT_PER_SQ_YD, ",.0f") + " per sq ft)"
+            typical_text = typical_text + " (" + format_half_up(info["typical"] / SQ_FT_PER_SQ_YD, 0, thousands=True) + " per sq ft)"
         rows.append([
             type_group, str(info["areas"]), format(info["listings"], ","), typical_text,
             pkr_text(info["typical_pkr"]),
-            info["low_area"] + " " + format(info["values"][0], ",.0f"),
-            info["high_area"] + " " + format(info["values"][-1], ",.0f"),
+            info["low_area"] + " " + format_half_up(info["values"][0], 0, thousands=True),
+            info["high_area"] + " " + format_half_up(info["values"][-1], 0, thousands=True),
         ])
     listing_header = "Typical price" if purpose == "sale" else "Typical monthly rent"
     display(Markdown("**" + title + "**"))
@@ -372,7 +376,7 @@ for purpose, title in [("sale", "Sale prices"), ("rent", "Rents")]:
     for type_group in compared_types(purpose):
         info = price_groups[(purpose, type_group)]
         times = info["values"][-1] / info["values"][0]
-        spread.append(type_group + " " + format(times, ".1f") + "x (" + info["high_area"] + " against "
+        spread.append(type_group + " " + format_half_up(times, 1) + "x (" + info["high_area"] + " against "
                       + info["low_area"] + ")")
     lines.append("- **" + title + ": spread between areas.** Dearest area against cheapest area: "
                  + "; ".join(spread) + ". A city-wide number hides these differences.")
@@ -396,8 +400,8 @@ display(Markdown("\n".join(lines)))
 rows = []
 for type_group in yield_types:
     info = yield_groups[type_group]
-    rows.append([type_group, str(info["reliable"]), str(info["noisy"]), format(info["typical"], ".2f"),
-                 format(info["solid"][0], ".2f"), format(info["solid"][-1], ".2f")])
+    rows.append([type_group, str(info["reliable"]), str(info["noisy"]), format_half_up(info["typical"], 2),
+                 format_half_up(info["solid"][0], 2), format_half_up(info["solid"][-1], 2)])
 display(Markdown(markdown_table(
     ["Type", "Reliable groups", "Noisy groups", "Typical yield (percent)", "Lowest", "Highest"], rows)))
 
@@ -426,13 +430,13 @@ plt.show()
 # Insights for yield, generated from the numbers.
 lines = [
     "- **Typical yield.** The median of " + str(len(reliable_all)) + " reliable groups is "
-    + format(float(reliable_all["gross_yield_percent"].median()), ".2f") + " percent. "
+    + format_half_up(float(reliable_all["gross_yield_percent"].median()), 2) + " percent. "
     + str(len(yields) - len(reliable_all)) + " further groups have 10 to 19 listings on one side, are noisy and are not ranked.",
     "- **Extremes.** Highest reliable group: " + str(high_row["area"]) + " " + str(high_row["type_group"]) + " at "
-    + format(float(high_row["gross_yield_percent"]), ".2f") + " percent. Lowest: " + str(low_row["area"]) + " "
-    + str(low_row["type_group"]) + " at " + format(float(low_row["gross_yield_percent"]), ".2f") + " percent.",
+    + format_half_up(float(high_row["gross_yield_percent"]), 2) + " percent. Lowest: " + str(low_row["area"]) + " "
+    + str(low_row["type_group"]) + " at " + format_half_up(float(low_row["gross_yield_percent"]), 2) + " percent.",
     "- **Formula check.** The yield column matches 12 x rent / price in all " + str(len(yields))
-    + " groups (largest gap " + format(yield_gap, ".3f") + " points). Rent is treated as monthly, which is inferred.",
+    + " groups (largest gap " + format_half_up(yield_gap, 3) + " points). Rent is treated as monthly, which is inferred.",
 ]
 few = []
 for type_group, info in yield_groups.items():
@@ -453,11 +457,11 @@ display(Markdown("\n".join(lines)))
 rows = []
 for purpose in ["sale", "rent"]:
     info = growth_groups[purpose]
-    rows.append([purpose, "all compared types", str(info["places"]), format(info["typical"], ".2f") + "x", "", ""])
+    rows.append([purpose, "all compared types", str(info["places"]), format_half_up(info["typical"], 2) + "x", "", ""])
     for type_group, type_info in info["by_type"].items():
         if type_info["places"] >= MIN_GROUP_SIZE:
-            rows.append([purpose, type_group, str(type_info["places"]), format(type_info["typical"], ".2f") + "x",
-                         format(type_info["lowest"], ".2f") + "x", format(type_info["highest"], ".2f") + "x"])
+            rows.append([purpose, type_group, str(type_info["places"]), format_half_up(type_info["typical"], 2) + "x",
+                         format_half_up(type_info["lowest"], 2) + "x", format_half_up(type_info["highest"], 2) + "x"])
 display(Markdown(markdown_table(["Purpose", "Type", "Places", "Typical ratio", "Lowest place", "Highest place"], rows)))
 
 # %%
@@ -491,12 +495,12 @@ for purpose, title in [("sale", "Sale prices"), ("rent", "Rents")]:
     parts = []
     for type_group, type_info in info["by_type"].items():
         if type_info["places"] >= MIN_GROUP_SIZE:
-            parts.append(type_group + " " + format(type_info["typical"], ".2f") + "x (" + str(type_info["places"]) + " places)")
+            parts.append(type_group + " " + format_half_up(type_info["typical"], 2) + "x (" + str(type_info["places"]) + " places)")
     lines.append(
         "- **" + title + ": typical place.** The median of " + str(info["places"]) + " place ratios is "
-        + format(info["typical"], ".2f") + "x, so the typical asking level per sq yd is "
-        + format((info["typical"] - 1) * 100, ".0f") + " percent above 2018-19. Over about " + str(YEARS_BETWEEN)
-        + " years that is roughly " + format(yearly_rate(info["typical"]), ".0f")
+        + format_half_up(info["typical"], 2) + "x, so the typical asking level per sq yd is "
+        + format_half_up((info["typical"] - 1) * 100, 0) + " percent above 2018-19. Over about " + str(YEARS_BETWEEN)
+        + " years that is roughly " + format_half_up(yearly_rate(info["typical"]), 0)
         + " percent a year in nominal PKR. By type: " + ", ".join(parts) + ".")
     lines.append(
         "- **" + title + ": confidence.** high " + str(info["counts"]["high"]) + ", medium "
@@ -506,7 +510,7 @@ if len(paired) >= MIN_PAIRS:
     pair_ratio = float((paired["ratio_rent"] / paired["ratio_sale"]).median())
     lines.append(
         "- **Rent compared with price.** In " + str(len(paired)) + " place and type pairs with both ratios, the rent ratio is larger than the sale ratio in "
-        + str(rent_higher) + ". The median of rent ratio divided by sale ratio is " + format(pair_ratio, ".2f")
+        + str(rent_higher) + ". The median of rent ratio divided by sale ratio is " + format_half_up(pair_ratio, 2)
         + ". If the rent period is the same in both files, rents rose more than prices and gross yields rose.")
 display(Markdown("\n".join(lines)))
 

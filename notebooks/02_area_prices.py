@@ -18,6 +18,7 @@
 # - Sale and rent are never mixed.
 
 # %%
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -31,6 +32,9 @@ while not (ROOT / "pytest.ini").exists():
     if ROOT == ROOT.parent:
         raise FileNotFoundError("project folder not found")
     ROOT = ROOT.parent
+
+sys.path.insert(0, str(ROOT / "src"))
+from format_utils import format_half_up, round_columns, round_half_up
 
 TABLE_FILE = ROOT / "data" / "processed" / "area_price_stats_2026.csv"
 FIGURE_FOLDER = ROOT / "reports" / "figures"
@@ -70,7 +74,7 @@ overview = table.groupby(["purpose", "type_group"]).agg(
     highest_median=("median_price_per_sq_yd", "max"),
 )
 overview["highest_to_lowest"] = overview["highest_median"] / overview["lowest_median"]
-overview = overview.round({
+overview = round_columns(overview, {
     "lowest_median": 0, "typical_median": 0, "highest_median": 0, "highest_to_lowest": 1,
 })
 print(overview.to_string())
@@ -106,7 +110,7 @@ def plot_extremes(purpose, type_group, count=10):
     ax.axhline(count - 0.5, color="gray", linestyle="--", linewidth=1)
     ax.set_yticks(range(len(shown)))
     ax.set_yticklabels(labels)
-    ax.xaxis.set_major_formatter(FuncFormatter(lambda value, _: format(value, ",.0f")))
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda value, _: format_half_up(value, 0, thousands=True)))
     if purpose == "sale":
         ax.set_xlabel("Median asking price per sq yd (PKR)")
     else:
@@ -125,9 +129,9 @@ def plot_extremes(purpose, type_group, count=10):
     bottom = shown.iloc[0]
     print(
         purpose + " " + type_group + " | highest: " + top["area"] + " "
-        + format(top["median_price_per_sq_yd"], ",.0f") + " (n=" + str(top["listings"])
+        + format_half_up(top["median_price_per_sq_yd"], 0, thousands=True) + " (n=" + str(top["listings"])
         + ") | lowest: " + bottom["area"] + " "
-        + format(bottom["median_price_per_sq_yd"], ",.0f") + " (n=" + str(bottom["listings"]) + ")"
+        + format_half_up(bottom["median_price_per_sq_yd"], 0, thousands=True) + " (n=" + str(bottom["listings"]) + ")"
     )
 
 
@@ -161,7 +165,7 @@ def show_markdown(text):
 
 def money(value):
     # Format an amount as PKR with thousands separators.
-    return "PKR " + format(round(value), ",")
+    return "PKR " + format_half_up(value, 0, thousands=True)
 
 
 def area_word(count):
@@ -208,7 +212,7 @@ for (purpose, type_group), group in table.groupby(["purpose", "type_group"]):
         line = line + str(int(highest["listings"])) + " listings) and the lowest is "
         line = line + lowest["area"] + " (" + money(lowest["median_price_per_sq_yd"])
         line = line + ", " + str(int(lowest["listings"])) + " listings), a gap of "
-        line = line + str(round(gap, 1)) + " times."
+        line = line + str(round_half_up(gap, 1)) + " times."
         if type_group == "plot":
             line = line + " Plot areas may mix commercial and residential plots,"
             line = line + " so this gap is not like for like."
@@ -226,7 +230,7 @@ if len(shared) >= 15:
     show_markdown(
         "**Rank agreement between houses and flats.** In " + str(len(shared))
         + " areas that have both, the rank correlation of price per sq yd is "
-        + str(round(rank_corr, 2)) + " (1.0 means the same order, 0 means no link)."
+        + str(round_half_up(rank_corr, 2)) + " (1.0 means the same order, 0 means no link)."
     )
 else:
     show_markdown(

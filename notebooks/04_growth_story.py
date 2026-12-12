@@ -32,6 +32,9 @@ while not (ROOT / "pytest.ini").exists():
         raise FileNotFoundError("project folder not found")
     ROOT = ROOT.parent
 
+sys.path.insert(0, str(ROOT / "src"))
+from format_utils import format_half_up, round_frame, round_series
+
 TABLE_FILE = ROOT / "data" / "processed" / "growth_by_place.csv"
 FIGURE_FOLDER = ROOT / "reports" / "figures"
 EXISTING_CHARTS = ["growth_sale_by_place.png", "growth_rent_by_place.png"]
@@ -85,14 +88,13 @@ expected.loc[table["interval_width"] > 0.25] = "low"
 expected.loc[(table["interval_width"] <= 0.15) & both_enough] = "high"
 differs = int((expected != table["confidence"]).sum())
 print("Rows where the confidence label differs from the rule:", differs)
-print("Median of place ratios:", table.groupby("purpose")["ratio"].median().round(2).to_dict())
-print("Typical ratio column:", table.groupby("purpose")["typical_ratio"].first().round(2).to_dict())
+print("Median of place ratios:", round_series(table.groupby("purpose")["ratio"].median(), 2).to_dict())
+print("Typical ratio column:", round_series(table.groupby("purpose")["typical_ratio"].first(), 2).to_dict())
 print("Confidence labels:", table["confidence"].value_counts().to_dict())
 print("vs_typical labels:", table["vs_typical"].value_counts().to_dict())
 
 # %%
 # Readable place names use the same rule as the charts (src/growth_utils.py).
-sys.path.insert(0, str(ROOT / "src"))
 from growth_utils import display_place
 
 
@@ -117,7 +119,7 @@ overview = table.groupby(["purpose", "type_group"]).agg(
     highest=("ratio", "max"),
     high_confidence=("confidence", lambda values: int((values == "high").sum())),
 )
-print(overview.round(2).to_string())
+print(round_frame(overview, 2).to_string())
 
 # %% [markdown]
 # ## Growth by place
@@ -185,7 +187,7 @@ for ax, purpose in zip(axes, ["sale", "rent"], strict=True):
                 ax.scatter([x_value], [row["ratio"]], s=40, color=color, alpha=0.85)
     typical = part["typical_ratio"].iloc[0]
     ax.axhline(typical, color="#555555", linestyle="--", linewidth=1)
-    ax.text(-0.45, typical + 0.04, "median of places: " + format(typical, ".2f") + "x",
+    ax.text(-0.45, typical + 0.04, "median of places: " + format_half_up(typical, 2) + "x",
             fontsize=8, color="#555555")
     ax.set_xticks(range(len(types)))
     ax.set_xticklabels([name + " (" + str(int((part["type_group"] == name).sum())) + ")"
@@ -266,7 +268,7 @@ def show_markdown(text):
 
 def ratio_text(value):
     # Format a ratio, for example 1.98x.
-    return format(value, ".2f") + "x"
+    return format_half_up(value, 2) + "x"
 
 
 def describe_places(rows):
@@ -274,8 +276,8 @@ def describe_places(rows):
     parts = []
     for _, row in rows.iterrows():
         part = row["place"] + " " + row["type_group"] + " " + ratio_text(row["ratio"])
-        part = part + " (interval " + format(row["ci_low"], ".2f") + " to "
-        part = part + format(row["ci_high"], ".2f") + ")"
+        part = part + " (interval " + format_half_up(row["ci_low"], 2) + " to "
+        part = part + format_half_up(row["ci_high"], 2) + ")"
         parts.append(part)
     return "; ".join(parts)
 
@@ -298,9 +300,9 @@ for purpose in ["sale", "rent"]:
 
     line = "- **" + label + ": typical place.** The median of " + str(len(part))
     line = line + " place ratios is " + ratio_text(typical) + ", so the typical 2026 asking level per sq yd is "
-    line = line + str(round((typical - 1) * 100)) + " percent above 2018-19. Over about "
-    line = line + format(years_between, ".1f") + " years that is roughly "
-    line = line + str(round(yearly * 100)) + " percent per year in nominal PKR."
+    line = line + format_half_up((typical - 1) * 100, 0) + " percent above 2018-19. Over about "
+    line = line + format_half_up(years_between, 1) + " years that is roughly "
+    line = line + format_half_up(yearly * 100, 0) + " percent per year in nominal PKR."
     lines.append(line)
 
     if len(solid) >= 3:
@@ -342,7 +344,7 @@ if len(paired) >= MIN_PAIRS:
     line = "- **Rent compared with price.** In " + str(len(paired))
     line = line + " place and type pairs with both ratios, the rent ratio is larger than the sale ratio in "
     line = line + str(faster) + ". The median of rent ratio divided by sale ratio is "
-    line = line + format(relative, ".2f") + ". "
+    line = line + format_half_up(relative, 2) + ". "
     if relative > 1.05:
         line = line + "Rents rose more than prices, which means gross yields rose (if the rent period is the same in both files)."
     elif relative < 0.95:
