@@ -15,6 +15,7 @@
 # percent of the ratio, and medium otherwise.
 
 # %%
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -32,10 +33,6 @@ while not (ROOT / "pytest.ini").exists():
     ROOT = ROOT.parent
 
 TABLE_FILE = ROOT / "data" / "processed" / "growth_by_place.csv"
-NAME_FILES = [
-    ROOT / "data" / "processed" / "area_price_stats_2026.csv",
-    ROOT / "data" / "processed" / "area_yield_2026.csv",
-]
 FIGURE_FOLDER = ROOT / "reports" / "figures"
 EXISTING_CHARTS = ["growth_sale_by_place.png", "growth_rent_by_place.png"]
 MIN_ROWS = 30
@@ -94,25 +91,17 @@ print("Confidence labels:", table["confidence"].value_counts().to_dict())
 print("vs_typical labels:", table["vs_typical"].value_counts().to_dict())
 
 # %%
-# Build readable place names (for example DHA instead of Dha) from the other committed tables.
-name_by_key = {}
-for name_file in NAME_FILES:
-    names = pd.read_csv(name_file, keep_default_na=False)["area"]
-    for name in names:
-        if name.lower() not in name_by_key:
-            name_by_key[name.lower()] = name
+# Readable place names use the same rule as the charts (src/growth_utils.py).
+sys.path.insert(0, str(ROOT / "src"))
+from growth_utils import display_place
 
 
 def place_name(key):
-    # Use the known spelling of a place, or capitalise each word.
-    if key in name_by_key:
-        return name_by_key[key]
-    return key.title()
+    # Same rule as the charts: acronyms like DHA stay in capitals.
+    return display_place(key)
 
 
 table["place"] = [place_name(key) for key in table["place_key"]]
-known = sum(1 for key in table["place_key"] if key in name_by_key)
-print(str(known) + " of " + str(len(table)) + " place names found in the other tables")
 
 # %% [markdown]
 # ## Overview
