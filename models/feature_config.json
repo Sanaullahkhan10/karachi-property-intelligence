@@ -1,0 +1,50 @@
+{
+  "target": "log_price",
+  "centre_latitude": 24.920965,
+  "centre_longitude": 67.089765,
+  "features": {
+    "sale_home": [
+      "log_area_sq_yd",
+      "latitude",
+      "longitude",
+      "dist_centre_km",
+      "type_group",
+      "bedrooms",
+      "bathrooms",
+      "floor_num",
+      "age_known",
+      "property_age",
+      "off_plan",
+      "years_to_completion",
+      "furnished_tag",
+      "parking_mentioned",
+      "parking_clean",
+      "commercial_title"
+    ],
+    "rent_home": [
+      "log_area_sq_yd",
+      "latitude",
+      "longitude",
+      "dist_centre_km",
+      "type_group",
+      "bedrooms",
+      "bathrooms",
+      "floor_num",
+      "age_known",
+      "property_age",
+      "off_plan",
+      "years_to_completion",
+      "furnished_tag",
+      "parking_mentioned",
+      "parking_clean",
+      "commercial_title"
+    ],
+    "sale_plot": [
+      "log_area_sq_yd",
+      "latitude",
+      "longitude",
+      "dist_centre_km",
+      "is_commercial"
+    ]
+  }
+}
