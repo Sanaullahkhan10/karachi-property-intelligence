@@ -93,7 +93,7 @@ Each script checks its result against pandas or against the data before it saves
 
 ### Area price table
 
-Median price per sq yd for 220 groups of purpose, property type and area. Sale and rent are never mixed. Together the groups cover 15,066 of 24,113 usable listings (62 percent):
+Median price per sq yd for 210 groups of purpose, property type and area. Sale and rent are never mixed. Together the groups cover 14,321 of 24,113 usable listings (59 percent):
 
 | Purpose | Type | Usable listings | Area groups | Listings covered | Covered |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -105,7 +105,7 @@ Median price per sq yd for 220 groups of purpose, property type and area. Sale a
 | sale | flat | 3,443 | 31 | 1,920 | 56% |
 | sale | house | 3,490 | 27 | 1,973 | 57% |
 | sale | other | 848 | 1 | 37 | 4% |
-| sale | plot | 7,919 | 99 | 6,488 | 82% |
+| sale | plot | 7,919 | 89 | 5,743 | 73% |
 | sale | portion | 276 | 1 | 66 | 24% |
 
 ### Area yield table

@@ -19,7 +19,9 @@ SELECT
     area_quality
 FROM listings
 WHERE model_ready = 1
-  AND area_quality <> 'wide';
+  AND area_quality <> 'wide'
+  -- commercial plots cost about 4.7 times more per sq yd, so they stay out of plot stats
+  AND (type_group <> 'plot' OR is_commercial IS NULL OR is_commercial = 0);
 
 -- v_area_price_stats: price per sq yd by purpose, property type and area.
 -- Sale and rent are never mixed. Plots are their own type group.

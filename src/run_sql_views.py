@@ -36,6 +36,9 @@ for sql_file in sorted(SQL_FOLDER.glob("*.sql")):
 # 2. Rebuild the expected rows in pandas from the stage 4 file
 stage4 = pd.read_csv(STAGE4_FILE, low_memory=False)
 usable = stage4[(stage4["model_ready"] == 1) & (stage4["area_quality"] != "wide")]
+# Commercial plots are not in the view (step 3.31), so they are not expected here
+is_commercial_flag = usable["is_commercial"].fillna(False).astype(bool)
+usable = usable[~((usable["type_group"] == "plot") & is_commercial_flag)]
 
 # 3. Row checks on v_price_listings
 view_rows = con.execute("SELECT COUNT(*) FROM v_price_listings").fetchone()[0]
