@@ -223,6 +223,14 @@ SHAP splits each estimate into pushes from the features. The table adds the push
 
 Together, location and area size make up 70 to 93 percent of the importance. Shares are rounded.
 
+A positive push raises the estimated price and a negative push lowers it. The table shows the average push of the smallest and the largest area band.
+
+| Model family | Smallest area band | Largest area band |
+|---|---|---|
+| Homes for sale | -50.8 percent | +136.6 percent |
+| Homes for rent | -44.4 percent | +100.3 percent |
+| Plots for sale | -49.8 percent | +237.9 percent |
+
 ![Feature importance](reports/figures/shap_importance.png)
 
 ### Limits
