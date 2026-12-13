@@ -1,0 +1,145 @@
+{
+  "note": "No listing data. Rebuild the input with the matrix_columns of the family.",
+  "versions": {
+    "python": "3.12.6",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "random_state": 42,
+  "centre_latitude": 24.920965,
+  "centre_longitude": 67.089765,
+  "families": {
+    "sale_home": {
+      "file": "sale_home_forest.joblib",
+      "bytes": 13453324,
+      "sha256": "78f3edce284d196073c3a45f3889c998c04936de4fba16d98e15423c828d85c0",
+      "compression": "xz level 3",
+      "fit_rows": 8149,
+      "n_trees": 300,
+      "target": "log_price (the price in PKR is exp of the forest output)",
+      "feature_names": [
+        "log_area_sq_yd",
+        "latitude",
+        "longitude",
+        "dist_centre_km",
+        "type_group",
+        "bedrooms",
+        "bathrooms",
+        "floor_num",
+        "age_known",
+        "property_age",
+        "off_plan",
+        "years_to_completion",
+        "furnished_tag",
+        "parking_mentioned",
+        "parking_clean"
+      ],
+      "matrix_columns": [
+        "log_area_sq_yd",
+        "latitude",
+        "longitude",
+        "dist_centre_km",
+        "bedrooms",
+        "bathrooms",
+        "floor_num",
+        "age_known",
+        "property_age",
+        "off_plan",
+        "years_to_completion",
+        "furnished_tag",
+        "parking_mentioned",
+        "parking_clean",
+        "type_group_flat",
+        "type_group_house",
+        "type_group_other",
+        "type_group_portion"
+      ],
+      "category_values": {
+        "type_group": [
+          "flat",
+          "house",
+          "other",
+          "portion"
+        ]
+      }
+    },
+    "rent_home": {
+      "file": "rent_home_forest.joblib",
+      "bytes": 13045992,
+      "sha256": "6105b2cc00ea4cf33ff43eb68ab1fab62db46c804f8b4a24b5da6e650c3aa2b6",
+      "compression": "xz level 3",
+      "fit_rows": 8181,
+      "n_trees": 300,
+      "target": "log_price (the price in PKR is exp of the forest output)",
+      "feature_names": [
+        "log_area_sq_yd",
+        "latitude",
+        "longitude",
+        "dist_centre_km",
+        "type_group",
+        "bedrooms",
+        "bathrooms",
+        "floor_num",
+        "age_known",
+        "property_age",
+        "off_plan",
+        "furnished_tag",
+        "parking_mentioned",
+        "parking_clean"
+      ],
+      "matrix_columns": [
+        "log_area_sq_yd",
+        "latitude",
+        "longitude",
+        "dist_centre_km",
+        "bedrooms",
+        "bathrooms",
+        "floor_num",
+        "age_known",
+        "property_age",
+        "off_plan",
+        "furnished_tag",
+        "parking_mentioned",
+        "parking_clean",
+        "type_group_flat",
+        "type_group_house",
+        "type_group_other",
+        "type_group_portion"
+      ],
+      "category_values": {
+        "type_group": [
+          "flat",
+          "house",
+          "other",
+          "portion"
+        ]
+      }
+    },
+    "sale_plot": {
+      "file": "sale_plot_forest.joblib",
+      "bytes": 7384844,
+      "sha256": "6d6fe033593ea59225287e6ac7af2db866159827ae08ef4aef30fa239e4ebbf8",
+      "compression": "xz level 3",
+      "fit_rows": 8115,
+      "n_trees": 300,
+      "target": "log_price (the price in PKR is exp of the forest output)",
+      "feature_names": [
+        "log_area_sq_yd",
+        "latitude",
+        "longitude",
+        "dist_centre_km",
+        "is_commercial"
+      ],
+      "matrix_columns": [
+        "log_area_sq_yd",
+        "latitude",
+        "longitude",
+        "dist_centre_km",
+        "is_commercial"
+      ],
+      "category_values": {}
+    }
+  }
+}
