@@ -180,13 +180,13 @@ Median error is the median absolute percentage error between the estimate and th
 
 | Model family | Listings tested | Baseline | Random forest | Boosting | Forest within 20 percent | Forest, random split |
 |---|---|---|---|---|---|---|
-| Homes for sale | 7,240 | 37.7 | 17.2 | 16.7 | 56.7 | 10.3 |
-| Homes for rent | 7,389 | 30.4 | 14.6 | 15.8 | 63.0 | 11.6 |
+| Homes for sale | 7,240 | 37.7 | 17.1 | 16.7 | 56.7 | 10.3 |
+| Homes for rent | 7,389 | 30.4 | 14.6 | 16.0 | 62.7 | 11.7 |
 | Plots for sale | 6,728 | 66.7 | 22.4 | 24.2 | 44.7 | 9.8 |
 
 Median error in percent on listings from areas the model never saw. The column 'Forest within 20 percent' is the share of listings (in percent) whose estimate is within 20 percent of the asking price. The last column shows the same forest on a random split, where areas are shared between training and test.
 
-Against the baseline, the random forest cuts the median error for homes for sale from 37.7 to 17.2 percent, homes for rent from 30.4 to 14.6 percent and plots for sale from 66.7 to 22.4 percent. Listings that are not checked are harder: the forest has a median error of 21.5, 20.1 and 36.8 percent for the same three families.
+Against the baseline, the random forest cuts the median error for homes for sale from 37.7 to 17.1 percent, homes for rent from 30.4 to 14.6 percent and plots for sale from 66.7 to 22.4 percent. Listings that are not checked are harder: the forest has a median error of 21.4, 20.4 and 36.8 percent for the same three families.
 
 The random split looks better than the new-area result because listings from the same area are in both the training and the test data. The new-area numbers are the honest test and the headline.
 
@@ -200,14 +200,14 @@ Each estimate comes with an 80 percent and a 90 percent range. The ranges are bu
 
 | Model family | Listings | Group | 80 percent range covers | 90 percent range covers |
 |---|---|---|---|---|
-| Homes for sale | 7,240 | Checked | 79.3 | 89.4 |
-| Homes for sale | 909 | Not checked | 79.6 | 88.7 |
+| Homes for sale | 7,240 | Checked | 79.3 | 89.1 |
+| Homes for sale | 909 | Not checked | 80.1 | 88.0 |
 | Homes for rent | 7,389 | Checked | 79.7 | 89.3 |
-| Homes for rent | 792 | Not checked | 77.0 | 88.1 |
+| Homes for rent | 792 | Not checked | 77.0 | 87.6 |
 | Plots for sale | 6,728 | Checked | 78.7 | 89.4 |
 | Plots for sale | 1,387 | Not checked | 77.6 | 88.8 |
 
-Coverage is in percent of listings. The 80 percent range covered 77.0 to 79.7 percent of the listings and the 90 percent range 88.1 to 89.4 percent: a little under the target, so read the ranges as about 80 and about 90 percent. Ranges for listings that are not checked are 1.4 to 2.4 times wider than for checked listings. The grouping of the ranges was chosen on the same out-of-fold data, so the measured coverage is slightly optimistic.
+Coverage is in percent of listings. The 80 percent range covered 77.0 to 80.1 percent of the listings and the 90 percent range 87.6 to 89.4 percent: close to the target. Ranges for listings that are not checked are 1.4 to 2.4 times wider than for checked listings. The grouping of the ranges was chosen on the same out-of-fold data, so the measured coverage is slightly optimistic.
 
 ![Range coverage](reports/figures/interval_coverage.png)
 
@@ -217,8 +217,8 @@ SHAP splits each estimate into pushes from the features. The table adds the push
 
 | Model family | Location (latitude, longitude, distance to the centre) | Area size | Bedrooms and bathrooms | All other features |
 |---|---|---|---|---|
-| Homes for sale | 33 | 38 | 21 | 8 |
-| Homes for rent | 38 | 32 | 22 | 9 |
+| Homes for sale | 33 | 38 | 21 | 9 |
+| Homes for rent | 38 | 32 | 21 | 9 |
 | Plots for sale | 60 | 33 | - | 7 |
 
 Together, location and area size make up 70 to 93 percent of the importance. Shares are rounded.
@@ -227,8 +227,8 @@ A positive push raises the estimated price and a negative push lowers it. The ta
 
 | Model family | Smallest area band | Largest area band |
 |---|---|---|
-| Homes for sale | -50.8 percent | +136.6 percent |
-| Homes for rent | -44.4 percent | +100.3 percent |
+| Homes for sale | -51.0 percent | +136.4 percent |
+| Homes for rent | -44.3 percent | +101.0 percent |
 | Plots for sale | -49.8 percent | +237.9 percent |
 
 ![Feature importance](reports/figures/shap_importance.png)
