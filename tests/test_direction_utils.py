@@ -139,3 +139,10 @@ def test_missing_value_is_reported():
 def test_empty_table_is_reported():
     table = good_table().iloc[0:0]
     assert "table is empty" in direction_utils.direction_problems(table)
+
+
+def test_non_whole_values_under_100_use_two_digits():
+    values = pd.Series([i / 10 for i in range(1, 101)])
+    labels, order = direction_utils.band_labels(values)
+    assert list(order)[:2] == ["0.10 to 2.00", "2.10 to 4.00"]
+    assert len(labels) == 100

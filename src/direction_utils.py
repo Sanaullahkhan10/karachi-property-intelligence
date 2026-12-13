@@ -64,7 +64,7 @@ def band_labels(values):
                 # Many values: quantile bands, named by the lowest and highest value inside
                 bands = pd.qcut(values, BAND_COUNT, duplicates="drop")
                 codes = bands.cat.codes.to_numpy()
-                digits = 0 if (whole or known.max() >= 100) else 1
+                digits = 0 if (whole or known.max() >= 100) else 2
                 for code in sorted(set(codes[codes >= 0])):
                     mask = codes == code
                     low = format_half_up(float(numbers[mask].min()), digits)

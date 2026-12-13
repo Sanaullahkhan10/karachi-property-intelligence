@@ -4,11 +4,11 @@ sale_home,area_sq_yd,121 to 178,1,287,1500,-31.8,100.0
 sale_home,area_sq_yd,180 to 240,2,309,1500,-6.0,100.0
 sale_home,area_sq_yd,243 to 375,3,288,1500,39.2,100.0
 sale_home,area_sq_yd,378 to 3000,4,289,1500,136.6,100.0
-sale_home,dist_centre_km,0.2 to 4.8,0,300,1500,1.3,100.0
-sale_home,dist_centre_km,4.9 to 7.8,1,300,1500,-1.8,100.0
-sale_home,dist_centre_km,7.9 to 12.1,2,304,1500,-2.7,100.0
-sale_home,dist_centre_km,12.2 to 16.5,3,326,1500,-0.2,100.0
-sale_home,dist_centre_km,16.7 to 39.5,4,270,1500,-0.9,100.0
+sale_home,dist_centre_km,0.16 to 4.82,0,300,1500,1.3,100.0
+sale_home,dist_centre_km,4.87 to 7.84,1,300,1500,-1.8,100.0
+sale_home,dist_centre_km,7.87 to 12.15,2,304,1500,-2.7,100.0
+sale_home,dist_centre_km,12.18 to 16.55,3,326,1500,-0.2,100.0
+sale_home,dist_centre_km,16.73 to 39.48,4,270,1500,-0.9,100.0
 sale_home,type_group,flat,0,654,1500,-7.1,100.0
 sale_home,type_group,house,1,638,1500,10.7,100.0
 sale_home,type_group,other,2,160,1500,-2.3,100.0
@@ -60,11 +60,11 @@ rent_home,area_sq_yd,134 to 200,1,306,1500,-22.9,100.0
 rent_home,area_sq_yd,201 to 289,2,296,1500,0.0,100.0
 rent_home,area_sq_yd,292 to 500,3,436,1500,31.0,100.0
 rent_home,area_sq_yd,510 to 3000,4,156,1500,100.3,100.0
-rent_home,dist_centre_km,0.2 to 5.3,0,317,1500,-1.2,99.9
-rent_home,dist_centre_km,5.4 to 10.2,1,289,1500,-4.8,99.9
-rent_home,dist_centre_km,10.3 to 13.1,2,349,1500,-3.1,99.9
-rent_home,dist_centre_km,13.1 to 16.2,3,267,1500,-0.8,99.9
-rent_home,dist_centre_km,16.5 to 36.5,4,277,1500,6.0,99.9
+rent_home,dist_centre_km,0.16 to 5.31,0,317,1500,-1.2,99.9
+rent_home,dist_centre_km,5.36 to 10.24,1,289,1500,-4.8,99.9
+rent_home,dist_centre_km,10.27 to 13.14,2,349,1500,-3.1,99.9
+rent_home,dist_centre_km,13.14 to 16.17,3,267,1500,-0.8,99.9
+rent_home,dist_centre_km,16.54 to 36.51,4,277,1500,6.0,99.9
 rent_home,type_group,flat,0,622,1500,-2.2,100.0
 rent_home,type_group,house,1,424,1500,13.2,100.0
 rent_home,type_group,other,2,146,1500,-1.5,100.0
@@ -113,10 +113,10 @@ sale_plot,area_sq_yd,125 to 200,1,245,1500,-32.1,100.0
 sale_plot,area_sq_yd,205 to 300,2,271,1500,-3.1,100.0
 sale_plot,area_sq_yd,325 to 500,3,335,1500,35.4,100.0
 sale_plot,area_sq_yd,510 to 4900,4,258,1500,237.9,100.0
-sale_plot,dist_centre_km,0.7 to 8.4,0,304,1500,40.8,99.8
-sale_plot,dist_centre_km,8.4 to 11.0,1,307,1500,22.3,99.8
-sale_plot,dist_centre_km,11.0 to 14.9,2,293,1500,-8.1,99.8
-sale_plot,dist_centre_km,15.0 to 26.8,3,294,1500,-19.9,99.8
-sale_plot,dist_centre_km,27.0 to 45.7,4,299,1500,-40.2,99.8
+sale_plot,dist_centre_km,0.65 to 8.40,0,304,1500,40.8,99.8
+sale_plot,dist_centre_km,8.44 to 11.01,1,307,1500,22.3,99.8
+sale_plot,dist_centre_km,11.03 to 14.94,2,293,1500,-8.1,99.8
+sale_plot,dist_centre_km,15.02 to 26.85,3,294,1500,-19.9,99.8
+sale_plot,dist_centre_km,27.04 to 45.73,4,299,1500,-40.2,99.8
 sale_plot,is_commercial,0,0,1361,1500,-5.7,100.0
 sale_plot,is_commercial,1,1,139,1500,77.5,100.0
