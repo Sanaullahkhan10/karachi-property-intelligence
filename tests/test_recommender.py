@@ -203,3 +203,9 @@ def test_bad_inputs_are_rejected():
         recommend_areas(profiles, "sale", "flat", 100000, weights={"fun": 1})
     with pytest.raises(ValueError):
         recommend_areas(profiles, "sale", "flat", 100000, weights={"yield": -1})
+
+
+def test_rent_results_do_not_show_yield():
+    result = recommend_areas(rent_profiles(), "rent", "flat", 100000)
+    assert result["gross_yield_percent"].isna().all()
+    assert result["yield_quality"].isna().all()

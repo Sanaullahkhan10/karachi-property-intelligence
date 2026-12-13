@@ -218,4 +218,8 @@ def recommend_areas(
     candidates["score"] = [round_half_up(value * 100, 1) for value in candidates["score_raw"]]
     for name in ["price_low_pkr", "price_mid_pkr", "price_high_pkr"]:
         candidates[name] = [int(round_half_up(value, 0)) for value in candidates[name]]
+    if purpose == "rent":
+        # Yield is a buyer measure: it is not used for rent, so it is not shown.
+        candidates["gross_yield_percent"] = float("nan")
+        candidates["yield_quality"] = None
     return candidates[RESULT_COLUMNS]
