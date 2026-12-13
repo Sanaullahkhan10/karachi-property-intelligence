@@ -208,8 +208,13 @@ def final_scores(candidates, weights, purpose):
         totals.append(weighted / weight_sum if weight_sum > 0 else NEUTRAL_SCORE)
         if strengths:
             reasons.append("Strong on: " + ", ".join(strengths))
+        elif len(candidates) == 1:
+            # With one area there is nothing to compare it with
+            reasons.append("Only searched area within your budget")
         elif used_needs:
             reasons.append("Balanced across the chosen needs")
+        elif row["near_budget_estimate"] == 0:
+            reasons.append("No listings estimated close to your budget")
         else:
             reasons.append("Ordered by listings close to your budget")
         missing.append(", ".join(gaps))

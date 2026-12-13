@@ -120,3 +120,14 @@ def test_parser_names_the_whole_unknown_place_phrase():
 def test_query_without_a_place_has_no_place_problem():
     parsed = parse_query("flat for sale under 2 crore", AREA_ROOTS)
     assert parsed.place_problems == []
+
+
+def test_note_counts_the_areas_left_out():
+    result = search_areas("flat for sale under 1 crore", make_profiles())
+    assert result.status == "ok"
+    assert "the budget fits 1 of 2 areas (at typical area sizes)" in result.notes
+
+
+def test_note_when_no_listing_is_near_the_budget():
+    result = search_areas("flat for sale under 90 crore", make_profiles())
+    assert result.notes == ["no listings are estimated close to this budget: check the amount"]

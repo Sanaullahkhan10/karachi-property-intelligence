@@ -118,6 +118,20 @@ def no_match_message(parsed, label, searched, group):
     )
 
 
+def result_notes(parsed, ranked_all, total):
+    """Say when the budget leaves areas out or is close to no listings."""
+    notes = []
+    fits = len(ranked_all)
+    if fits < total:
+        size = "typical area sizes" if parsed.size_sq_yd is None else "your size"
+        notes.append(
+            "the budget fits " + str(fits) + " of " + str(total) + " areas (at " + size + ")"
+        )
+    if (ranked_all["near_budget_estimate"] == 0).all():
+        notes.append("no listings are estimated close to this budget: check the amount")
+    return notes
+
+
 def search_areas(text, profiles, top_n=10):
     """Parse one search text and rank the areas that fit it. Returns a SearchResult."""
     area_roots = dict(zip(profiles["area"], profiles["area_root"]))
@@ -150,18 +164,21 @@ def search_areas(text, profiles, top_n=10):
         return no_result(NO_DATA, message, parsed, searched)
 
     # 4. Rank. Stated needs get a higher weight (see ParsedQuery.weights).
-    ranked = recommend_areas(
+    # Rank every area of the group first, so the notes can count how many fit
+    ranked_all = recommend_areas(
         pool,
         parsed.purpose,
         parsed.type_group,
         parsed.budget_pkr,
         size_sq_yd=parsed.size_sq_yd,
         weights=parsed.weights() or None,
-        top_n=top_n,
+        top_n=len(group),
     )
+    ranked = ranked_all.head(top_n)
     if ranked.empty:
         message = no_match_message(parsed, label, searched, group)
         return no_result(NO_MATCH, message, parsed, searched)
 
     message = "Top areas (" + label + "; searched: " + searched + ")."
-    return SearchResult(OK, message, parsed, searched, ranked, list(parsed.warnings))
+    notes = list(parsed.warnings) + result_notes(parsed, ranked_all, len(group))
+    return SearchResult(OK, message, parsed, searched, ranked, notes)

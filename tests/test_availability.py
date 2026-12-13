@@ -59,3 +59,17 @@ def test_adoption_rule():
     assert adopt_matching(2.0, 0)
     assert not adopt_matching(1.9, 0)
     assert not adopt_matching(10.0, 1)
+
+
+def test_estimate_below_half_a_listing_counts_as_zero():
+    profiles = pd.DataFrame(
+        {
+            "area": ["Far"],
+            "listings": [100],
+            "median_area_sq_yd": [100.0],
+            "p25_price_per_sq_yd": [80.0],
+            "median_price_per_sq_yd": [100.0],
+            "p75_price_per_sq_yd": [125.0],
+        }
+    )
+    assert matching_listings(profiles, 100000)["Far"] == 0.0

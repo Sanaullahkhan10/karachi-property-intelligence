@@ -240,7 +240,7 @@ def test_default_order_is_listings_near_the_budget():
     assert list(result["area"]) == ["Near", "Cheap"]
     assert result.iloc[0]["near_budget_estimate"] > result.iloc[1]["near_budget_estimate"]
     assert result.iloc[0]["reason"] == "Strong on: many listings close to your budget"
-    assert result.iloc[1]["reason"] == "Ordered by listings close to your budget"
+    assert result.iloc[1]["reason"] == "No listings estimated close to your budget"
 
 
 def test_a_named_need_is_added_to_availability():
@@ -254,3 +254,15 @@ def test_all_weights_zero_are_rejected():
     zero = dict(NO_NEEDS, budget_fit=0)
     with pytest.raises(ValueError):
         recommend_areas(sale_profiles(), "sale", "flat", 100000, weights=zero)
+
+
+def test_budget_far_above_every_area_orders_by_listings():
+    result = recommend_areas(sale_profiles(), "sale", "flat", 10_000_000)
+    assert list(result["area"]) == ["Area A", "Area B", "Area D", "Area C"]
+    assert set(result["score"]) == {50.0}
+    assert set(result["reason"]) == {"No listings estimated close to your budget"}
+
+
+def test_a_single_area_says_it_is_the_only_one():
+    result = recommend_areas(sale_profiles().head(1), "sale", "flat", 11000)
+    assert result.iloc[0]["reason"] == "Only searched area within your budget"

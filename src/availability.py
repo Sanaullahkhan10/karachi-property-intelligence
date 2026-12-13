@@ -9,6 +9,8 @@ import math
 LOWER_SHARE = 0.7
 # Distance from p25 to p75 of a normal curve, in standard deviations
 IQR_IN_SIGMAS = 1.349
+# Below half a listing the estimate is only the tail of the curve: it is counted as zero
+MIN_NEAR_LISTINGS = 0.5
 # Smallest spread used, so that an area with identical prices does not break the formula
 MIN_SIGMA = 0.05
 
@@ -44,5 +46,6 @@ def matching_listings(profiles, budget_pkr, size_sq_yd=None):
             row.median_price_per_sq_yd,
             row.p75_price_per_sq_yd,
         )
-        result[row.area] = row.listings * share
+        estimate = row.listings * share
+        result[row.area] = estimate if estimate >= MIN_NEAR_LISTINGS else 0.0
     return result
