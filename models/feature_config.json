@@ -18,8 +18,7 @@
       "years_to_completion",
       "furnished_tag",
       "parking_mentioned",
-      "parking_clean",
-      "commercial_title"
+      "parking_clean"
     ],
     "rent_home": [
       "log_area_sq_yd",
@@ -35,8 +34,7 @@
       "off_plan",
       "furnished_tag",
       "parking_mentioned",
-      "parking_clean",
-      "commercial_title"
+      "parking_clean"
     ],
     "sale_plot": [
       "log_area_sq_yd",

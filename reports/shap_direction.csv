@@ -1,113 +1,110 @@
 family,feature,band,band_order,rows,sample_rows,mean_push_percent,feature_rows_shown_percent
-sale_home,area_sq_yd,40 to 120,0,327,1500,-50.8,100.0
-sale_home,area_sq_yd,121 to 178,1,287,1500,-31.8,100.0
-sale_home,area_sq_yd,180 to 240,2,309,1500,-6.0,100.0
-sale_home,area_sq_yd,243 to 375,3,288,1500,39.2,100.0
-sale_home,area_sq_yd,378 to 3000,4,289,1500,136.6,100.0
-sale_home,dist_centre_km,0.16 to 4.82,0,300,1500,1.3,100.0
-sale_home,dist_centre_km,4.87 to 7.84,1,300,1500,-1.8,100.0
-sale_home,dist_centre_km,7.87 to 12.15,2,304,1500,-2.7,100.0
-sale_home,dist_centre_km,12.18 to 16.55,3,326,1500,-0.2,100.0
-sale_home,dist_centre_km,16.73 to 39.48,4,270,1500,-0.9,100.0
-sale_home,type_group,flat,0,654,1500,-7.1,100.0
-sale_home,type_group,house,1,638,1500,10.7,100.0
-sale_home,type_group,other,2,160,1500,-2.3,100.0
-sale_home,type_group,portion,3,48,1500,-10.6,100.0
-sale_home,bedrooms,1,0,39,1500,-15.2,97.1
-sale_home,bedrooms,2,1,323,1500,-12.8,97.1
+sale_home,area_sq_yd,40 to 120,0,327,1500,-51.0,100.0
+sale_home,area_sq_yd,121 to 178,1,287,1500,-31.6,100.0
+sale_home,area_sq_yd,180 to 240,2,309,1500,-5.9,100.0
+sale_home,area_sq_yd,243 to 375,3,288,1500,39.1,100.0
+sale_home,area_sq_yd,378 to 3000,4,289,1500,136.4,100.0
+sale_home,dist_centre_km,0.16 to 4.82,0,300,1500,1.5,100.0
+sale_home,dist_centre_km,4.87 to 7.84,1,300,1500,-2.0,100.0
+sale_home,dist_centre_km,7.87 to 12.15,2,304,1500,-3.0,100.0
+sale_home,dist_centre_km,12.18 to 16.55,3,326,1500,-0.6,100.0
+sale_home,dist_centre_km,16.73 to 39.48,4,270,1500,-1.0,100.0
+sale_home,type_group,flat,0,654,1500,-7.5,100.0
+sale_home,type_group,house,1,638,1500,11.1,100.0
+sale_home,type_group,other,2,160,1500,-3.2,100.0
+sale_home,type_group,portion,3,48,1500,-11.6,100.0
+sale_home,bedrooms,1,0,39,1500,-14.2,97.1
+sale_home,bedrooms,2,1,323,1500,-11.7,97.1
 sale_home,bedrooms,3,2,436,1500,-7.8,97.1
-sale_home,bedrooms,4,3,274,1500,2.6,97.1
-sale_home,bedrooms,5,4,165,1500,15.0,97.1
-sale_home,bedrooms,6,5,153,1500,19.5,97.1
-sale_home,bedrooms,7,6,33,1500,22.9,97.1
-sale_home,bedrooms,8,7,34,1500,21.0,97.1
-sale_home,bathrooms,1,0,32,1500,-26.1,100.0
-sale_home,bathrooms,2,1,251,1500,-19.1,100.0
-sale_home,bathrooms,3,2,383,1500,-11.1,100.0
-sale_home,bathrooms,4,3,286,1500,9.4,100.0
-sale_home,bathrooms,5,4,208,1500,15.8,100.0
-sale_home,bathrooms,6,5,233,1500,22.6,100.0
-sale_home,bathrooms,7,6,68,1500,24.2,100.0
-sale_home,bathrooms,missing,7,39,1500,8.8,100.0
+sale_home,bedrooms,4,3,274,1500,2.2,97.1
+sale_home,bedrooms,5,4,165,1500,14.0,97.1
+sale_home,bedrooms,6,5,153,1500,18.9,97.1
+sale_home,bedrooms,7,6,33,1500,22.2,97.1
+sale_home,bedrooms,8,7,34,1500,20.6,97.1
+sale_home,bathrooms,1,0,32,1500,-27.1,100.0
+sale_home,bathrooms,2,1,251,1500,-19.9,100.0
+sale_home,bathrooms,3,2,383,1500,-11.8,100.0
+sale_home,bathrooms,4,3,286,1500,10.7,100.0
+sale_home,bathrooms,5,4,208,1500,16.6,100.0
+sale_home,bathrooms,6,5,233,1500,23.5,100.0
+sale_home,bathrooms,7,6,68,1500,25.4,100.0
+sale_home,bathrooms,missing,7,39,1500,10.4,100.0
 sale_home,floor_num,1 to 2,0,62,1500,-0.6,100.0
 sale_home,floor_num,3 to 3,1,30,1500,-0.6,100.0
-sale_home,floor_num,4 to 5,2,36,1500,-0.8,100.0
+sale_home,floor_num,4 to 5,2,36,1500,-0.7,100.0
 sale_home,floor_num,6 to 10,3,42,1500,-0.1,100.0
-sale_home,floor_num,11 to 33,4,42,1500,-0.2,100.0
+sale_home,floor_num,11 to 33,4,42,1500,0.0,100.0
 sale_home,floor_num,missing,5,1288,1500,0.1,100.0
 sale_home,age_known,0,0,1002,1500,-0.1,100.0
-sale_home,age_known,1,1,498,1500,0.1,100.0
+sale_home,age_known,1,1,498,1500,0.2,100.0
 sale_home,property_age,0 to 1,0,220,1500,2.8,100.0
 sale_home,property_age,2 to 3,1,87,1500,0.6,100.0
 sale_home,property_age,4 to 10,2,102,1500,-0.8,100.0
-sale_home,property_age,11 to 36,3,89,1500,-2.1,100.0
+sale_home,property_age,11 to 36,3,89,1500,-2.0,100.0
 sale_home,property_age,missing,4,1002,1500,-0.3,100.0
 sale_home,off_plan,0,0,1458,1500,0.0,100.0
 sale_home,off_plan,1,1,42,1500,-0.1,100.0
 sale_home,years_to_completion,missing,6,1458,1500,0.0,97.2
 sale_home,furnished_tag,0,0,1073,1500,-0.1,100.0
-sale_home,furnished_tag,1,1,427,1500,0.2,100.0
-sale_home,parking_mentioned,0,0,711,1500,0.1,100.0
-sale_home,parking_mentioned,1,1,789,1500,0.0,100.0
+sale_home,furnished_tag,1,1,427,1500,0.1,100.0
+sale_home,parking_mentioned,0,0,711,1500,0.2,100.0
+sale_home,parking_mentioned,1,1,789,1500,-0.1,100.0
 sale_home,parking_clean,1,1,273,1500,-0.4,98.1
-sale_home,parking_clean,2,2,183,1500,0.2,98.1
-sale_home,parking_clean,3,3,66,1500,0.1,98.1
-sale_home,parking_clean,4,4,41,1500,0.9,98.1
+sale_home,parking_clean,2,2,183,1500,0.0,98.1
+sale_home,parking_clean,3,3,66,1500,0.0,98.1
+sale_home,parking_clean,4,4,41,1500,1.0,98.1
 sale_home,parking_clean,missing,10,909,1500,-0.1,98.1
-sale_home,commercial_title,0,0,1486,1500,0.0,99.1
-rent_home,area_sq_yd,33 to 133,0,306,1500,-44.4,100.0
-rent_home,area_sq_yd,134 to 200,1,306,1500,-22.9,100.0
-rent_home,area_sq_yd,201 to 289,2,296,1500,0.0,100.0
-rent_home,area_sq_yd,292 to 500,3,436,1500,31.0,100.0
-rent_home,area_sq_yd,510 to 3000,4,156,1500,100.3,100.0
-rent_home,dist_centre_km,0.16 to 5.31,0,317,1500,-1.2,99.9
+rent_home,area_sq_yd,33 to 133,0,306,1500,-44.3,100.0
+rent_home,area_sq_yd,134 to 200,1,306,1500,-23.2,100.0
+rent_home,area_sq_yd,201 to 289,2,296,1500,0.3,100.0
+rent_home,area_sq_yd,292 to 500,3,436,1500,31.3,100.0
+rent_home,area_sq_yd,510 to 3000,4,156,1500,101.0,100.0
+rent_home,dist_centre_km,0.16 to 5.31,0,317,1500,-1.8,99.9
 rent_home,dist_centre_km,5.36 to 10.24,1,289,1500,-4.8,99.9
-rent_home,dist_centre_km,10.27 to 13.14,2,349,1500,-3.1,99.9
-rent_home,dist_centre_km,13.14 to 16.17,3,267,1500,-0.8,99.9
-rent_home,dist_centre_km,16.54 to 36.51,4,277,1500,6.0,99.9
-rent_home,type_group,flat,0,622,1500,-2.2,100.0
+rent_home,dist_centre_km,10.27 to 13.14,2,349,1500,-2.6,99.9
+rent_home,dist_centre_km,13.14 to 16.17,3,267,1500,-0.4,99.9
+rent_home,dist_centre_km,16.54 to 36.51,4,277,1500,6.5,99.9
+rent_home,type_group,flat,0,622,1500,-2.3,100.0
 rent_home,type_group,house,1,424,1500,13.2,100.0
-rent_home,type_group,other,2,146,1500,-1.5,100.0
-rent_home,type_group,portion,3,308,1500,-8.4,100.0
-rent_home,bedrooms,2,1,276,1500,-13.0,94.2
-rent_home,bedrooms,3,2,631,1500,-5.8,94.2
-rent_home,bedrooms,4,3,242,1500,-1.2,94.2
-rent_home,bedrooms,5,4,130,1500,12.5,94.2
-rent_home,bedrooms,6,5,89,1500,32.5,94.2
-rent_home,bedrooms,missing,11,45,1500,15.9,94.2
-rent_home,bathrooms,2,1,218,1500,-18.4,98.1
-rent_home,bathrooms,3,2,440,1500,-6.9,98.1
+rent_home,type_group,other,2,146,1500,-1.4,100.0
+rent_home,type_group,portion,3,308,1500,-8.5,100.0
+rent_home,bedrooms,2,1,276,1500,-12.2,94.2
+rent_home,bedrooms,3,2,631,1500,-5.5,94.2
+rent_home,bedrooms,4,3,242,1500,-1.3,94.2
+rent_home,bedrooms,5,4,130,1500,11.6,94.2
+rent_home,bedrooms,6,5,89,1500,29.5,94.2
+rent_home,bedrooms,missing,11,45,1500,14.9,94.2
+rent_home,bathrooms,2,1,218,1500,-19.2,98.1
+rent_home,bathrooms,3,2,440,1500,-7.0,98.1
 rent_home,bathrooms,4,3,354,1500,1.5,98.1
-rent_home,bathrooms,5,4,203,1500,17.5,98.1
-rent_home,bathrooms,6,5,174,1500,28.6,98.1
-rent_home,bathrooms,7,6,41,1500,32.9,98.1
-rent_home,bathrooms,missing,7,41,1500,24.2,98.1
-rent_home,floor_num,1 to 2,0,69,1500,-0.6,100.0
-rent_home,floor_num,3 to 4,1,62,1500,-1.1,100.0
-rent_home,floor_num,5 to 6,2,39,1500,-0.8,100.0
+rent_home,bathrooms,5,4,203,1500,16.9,98.1
+rent_home,bathrooms,6,5,174,1500,30.0,98.1
+rent_home,bathrooms,7,6,41,1500,35.0,98.1
+rent_home,bathrooms,missing,7,41,1500,24.4,98.1
+rent_home,floor_num,1 to 2,0,69,1500,-0.7,100.0
+rent_home,floor_num,3 to 4,1,62,1500,-1.2,100.0
+rent_home,floor_num,5 to 6,2,39,1500,-0.7,100.0
 rent_home,floor_num,7 to 9,3,35,1500,-0.2,100.0
-rent_home,floor_num,10 to 32,4,52,1500,0.2,100.0
+rent_home,floor_num,10 to 32,4,52,1500,0.3,100.0
 rent_home,floor_num,missing,5,1243,1500,0.2,100.0
 rent_home,age_known,0,0,922,1500,-0.1,100.0
 rent_home,age_known,1,1,578,1500,0.1,100.0
 rent_home,property_age,0 to 1,0,164,1500,2.4,100.0
 rent_home,property_age,2 to 3,1,107,1500,0.8,100.0
-rent_home,property_age,4 to 5,2,79,1500,0.4,100.0
-rent_home,property_age,6 to 10,3,115,1500,-0.1,100.0
-rent_home,property_age,11 to 41,4,113,1500,-1.0,100.0
-rent_home,property_age,missing,5,922,1500,-0.3,100.0
+rent_home,property_age,4 to 5,2,79,1500,0.5,100.0
+rent_home,property_age,6 to 10,3,115,1500,0.0,100.0
+rent_home,property_age,11 to 41,4,113,1500,-0.9,100.0
+rent_home,property_age,missing,5,922,1500,-0.4,100.0
 rent_home,off_plan,0,0,1498,1500,0.0,99.9
 rent_home,furnished_tag,0,0,1070,1500,-0.5,100.0
-rent_home,furnished_tag,1,1,430,1500,1.3,100.0
+rent_home,furnished_tag,1,1,430,1500,1.2,100.0
 rent_home,parking_mentioned,0,0,691,1500,-0.1,100.0
 rent_home,parking_mentioned,1,1,809,1500,0.1,100.0
-rent_home,parking_clean,1,1,299,1500,-0.1,96.8
-rent_home,parking_clean,2,2,190,1500,0.0,96.8
-rent_home,parking_clean,3,3,61,1500,0.5,96.8
-rent_home,parking_clean,4,4,49,1500,0.2,96.8
-rent_home,parking_clean,missing,10,853,1500,-0.2,96.8
-rent_home,commercial_title,0,0,1422,1500,-0.1,100.0
-rent_home,commercial_title,1,1,78,1500,2.0,100.0
+rent_home,parking_clean,1,1,299,1500,-0.2,96.8
+rent_home,parking_clean,2,2,190,1500,-0.1,96.8
+rent_home,parking_clean,3,3,61,1500,0.8,96.8
+rent_home,parking_clean,4,4,49,1500,0.7,96.8
+rent_home,parking_clean,missing,10,853,1500,-0.3,96.8
 sale_plot,area_sq_yd,30 to 120,0,391,1500,-49.8,100.0
 sale_plot,area_sq_yd,125 to 200,1,245,1500,-32.1,100.0
 sale_plot,area_sq_yd,205 to 300,2,271,1500,-3.1,100.0

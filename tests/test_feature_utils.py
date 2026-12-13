@@ -99,5 +99,4 @@ def test_build_feature_table():
     assert table["dist_centre_km"].iloc[1] > 0
     assert table["off_plan"].tolist() == [0, 0, 1]
     assert table["parking_clean"].isna().tolist() == [False, True, True]
-    # Row 1 is commercial only by place name, row 2 by title wording
-    assert table["commercial_title"].tolist() == [0, 1, 0]
+    assert "commercial_title" not in table.columns

@@ -52,7 +52,6 @@ HOME_FEATURES = [
     "furnished_tag",
     "parking_mentioned",
     "parking_clean",
-    "commercial_title",
 ]
 PLOT_FEATURES = [
     "log_area_sq_yd",
@@ -144,12 +143,9 @@ def build_feature_table(frame, centre_lat, centre_lon):
     table["log_area_sq_yd"] = np.log(table["area_sq_yd"])
     table["dist_centre_km"] = distance_km(table["latitude"], table["longitude"], centre_lat, centre_lon)
 
-    # Age, parking and commercial wording features
+    # Age and parking features
     table["off_plan"] = table["years_to_completion"].notna().astype(int)
     table["parking_clean"] = clean_parking(table["parking_spaces"])
-    # Commercial wording that does not come from the place name (the area already covers that)
-    from_title = (table["is_commercial"] == 1) & (place_has_commercial(table) == 0)
-    table["commercial_title"] = from_title.astype(int)
 
     columns = list(ID_COLUMNS)
     for name in all_feature_names():
