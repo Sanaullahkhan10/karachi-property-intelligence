@@ -1,0 +1,151 @@
+setting,purpose,type_group,ranker,queries,mean_candidates,coverage_pct,hit_at_1_pct,hit_at_3_pct,hit_at_10_pct,mrr
+"size given, budget 1.2 x price",rent,flat,random,381,21.8,95.0,6.1,18.1,47.0,0.187
+"size given, budget 1.2 x price",rent,flat,popularity,381,21.8,95.0,11.5,36.7,74.0,0.299
+"size given, budget 1.2 x price",rent,flat,cheapest,381,21.8,95.0,3.4,7.9,20.7,0.114
+"size given, budget 1.2 x price",rent,flat,budget_only,381,21.8,95.0,12.3,29.4,58.5,0.269
+"size given, budget 1.2 x price",rent,flat,recommender,381,21.8,95.0,3.4,12.1,33.6,0.131
+"size given, budget 1.2 x price",rent,house,random,254,6.4,90.2,19.8,45.1,90.2,0.389
+"size given, budget 1.2 x price",rent,house,popularity,254,6.4,90.2,34.3,77.2,90.2,0.57
+"size given, budget 1.2 x price",rent,house,cheapest,254,6.4,90.2,5.5,24.4,90.2,0.246
+"size given, budget 1.2 x price",rent,house,budget_only,254,6.4,90.2,24.8,49.6,90.2,0.433
+"size given, budget 1.2 x price",rent,house,recommender,254,6.4,90.2,5.5,48.0,90.2,0.311
+"size given, budget 1.2 x price",rent,other,random,9,0.7,66.7,66.7,66.7,66.7,0.667
+"size given, budget 1.2 x price",rent,other,popularity,9,0.7,66.7,66.7,66.7,66.7,0.667
+"size given, budget 1.2 x price",rent,other,cheapest,9,0.7,66.7,66.7,66.7,66.7,0.667
+"size given, budget 1.2 x price",rent,other,budget_only,9,0.7,66.7,66.7,66.7,66.7,0.667
+"size given, budget 1.2 x price",rent,other,recommender,9,0.7,66.7,66.7,66.7,66.7,0.667
+"size given, budget 1.2 x price",rent,portion,random,165,6.6,90.3,13.8,40.5,90.3,0.343
+"size given, budget 1.2 x price",rent,portion,popularity,165,6.6,90.3,27.3,65.5,90.3,0.483
+"size given, budget 1.2 x price",rent,portion,cheapest,165,6.6,90.3,1.8,28.5,90.3,0.227
+"size given, budget 1.2 x price",rent,portion,budget_only,165,6.6,90.3,21.8,55.8,90.3,0.437
+"size given, budget 1.2 x price",rent,portion,recommender,165,6.6,90.3,19.4,37.6,90.3,0.356
+"size given, budget 1.2 x price",sale,flat,random,316,14.3,93.7,8.7,23.8,67.4,0.24
+"size given, budget 1.2 x price",sale,flat,popularity,316,14.3,93.7,20.3,44.3,73.4,0.355
+"size given, budget 1.2 x price",sale,flat,cheapest,316,14.3,93.7,2.5,8.9,40.8,0.141
+"size given, budget 1.2 x price",sale,flat,budget_only,316,14.3,93.7,15.2,42.7,67.7,0.319
+"size given, budget 1.2 x price",sale,flat,recommender,316,14.3,93.7,11.4,18.0,52.8,0.231
+"size given, budget 1.2 x price",sale,house,random,325,14.7,93.8,8.6,23.6,63.1,0.236
+"size given, budget 1.2 x price",sale,house,popularity,325,14.7,93.8,29.8,58.2,84.9,0.484
+"size given, budget 1.2 x price",sale,house,cheapest,325,14.7,93.8,1.8,6.8,34.5,0.121
+"size given, budget 1.2 x price",sale,house,budget_only,325,14.7,93.8,30.5,44.3,64.6,0.421
+"size given, budget 1.2 x price",sale,house,recommender,325,14.7,93.8,5.8,19.7,44.9,0.193
+"size given, budget 1.2 x price",sale,other,random,7,1.0,100.0,100.0,100.0,100.0,1.0
+"size given, budget 1.2 x price",sale,other,popularity,7,1.0,100.0,100.0,100.0,100.0,1.0
+"size given, budget 1.2 x price",sale,other,cheapest,7,1.0,100.0,100.0,100.0,100.0,1.0
+"size given, budget 1.2 x price",sale,other,budget_only,7,1.0,100.0,100.0,100.0,100.0,1.0
+"size given, budget 1.2 x price",sale,other,recommender,7,1.0,100.0,100.0,100.0,100.0,1.0
+"size given, budget 1.2 x price",sale,plot,random,400,41.3,89.3,3.2,9.0,27.6,0.112
+"size given, budget 1.2 x price",sale,plot,popularity,400,41.3,89.3,16.0,23.5,43.3,0.247
+"size given, budget 1.2 x price",sale,plot,cheapest,400,41.3,89.3,3.3,4.5,13.8,0.075
+"size given, budget 1.2 x price",sale,plot,budget_only,400,41.3,89.3,10.3,18.0,32.5,0.184
+"size given, budget 1.2 x price",sale,plot,recommender,400,41.3,89.3,3.5,7.8,27.0,0.106
+"size given, budget 1.2 x price",sale,portion,random,14,1.0,100.0,100.0,100.0,100.0,1.0
+"size given, budget 1.2 x price",sale,portion,popularity,14,1.0,100.0,100.0,100.0,100.0,1.0
+"size given, budget 1.2 x price",sale,portion,cheapest,14,1.0,100.0,100.0,100.0,100.0,1.0
+"size given, budget 1.2 x price",sale,portion,budget_only,14,1.0,100.0,100.0,100.0,100.0,1.0
+"size given, budget 1.2 x price",sale,portion,recommender,14,1.0,100.0,100.0,100.0,100.0,1.0
+"size given, budget 1.2 x price",all,macro average,random,1841,17.5,92.0,10.0,26.7,64.3,0.251
+"size given, budget 1.2 x price",all,macro average,popularity,1841,17.5,92.0,23.2,50.9,76.0,0.406
+"size given, budget 1.2 x price",all,macro average,cheapest,1841,17.5,92.0,3.1,13.5,48.4,0.154
+"size given, budget 1.2 x price",all,macro average,budget_only,1841,17.5,92.0,19.1,40.0,67.3,0.344
+"size given, budget 1.2 x price",all,macro average,recommender,1841,17.5,92.0,8.2,23.9,56.5,0.221
+"size given, budget 1.0 x price",rent,flat,random,381,18.7,75.3,5.8,15.8,39.2,0.161
+"size given, budget 1.0 x price",rent,flat,popularity,381,18.7,75.3,10.8,33.9,62.5,0.264
+"size given, budget 1.0 x price",rent,flat,cheapest,381,18.7,75.3,2.9,5.8,15.5,0.089
+"size given, budget 1.0 x price",rent,flat,budget_only,381,18.7,75.3,5.0,14.7,28.3,0.14
+"size given, budget 1.0 x price",rent,flat,recommender,381,18.7,75.3,2.9,6.8,22.0,0.095
+"size given, budget 1.0 x price",rent,house,random,254,5.5,72.4,17.4,39.4,72.4,0.33
+"size given, budget 1.0 x price",rent,house,popularity,254,5.5,72.4,29.9,63.0,72.4,0.477
+"size given, budget 1.0 x price",rent,house,cheapest,254,5.5,72.4,4.3,21.3,72.4,0.201
+"size given, budget 1.0 x price",rent,house,budget_only,254,5.5,72.4,13.0,34.3,72.4,0.292
+"size given, budget 1.0 x price",rent,house,recommender,254,5.5,72.4,4.3,33.9,72.4,0.239
+"size given, budget 1.0 x price",rent,other,random,9,0.7,66.7,66.7,66.7,66.7,0.667
+"size given, budget 1.0 x price",rent,other,popularity,9,0.7,66.7,66.7,66.7,66.7,0.667
+"size given, budget 1.0 x price",rent,other,cheapest,9,0.7,66.7,66.7,66.7,66.7,0.667
+"size given, budget 1.0 x price",rent,other,budget_only,9,0.7,66.7,66.7,66.7,66.7,0.667
+"size given, budget 1.0 x price",rent,other,recommender,9,0.7,66.7,66.7,66.7,66.7,0.667
+"size given, budget 1.0 x price",rent,portion,random,165,5.5,77.0,14.4,39.3,77.0,0.321
+"size given, budget 1.0 x price",rent,portion,popularity,165,5.5,77.0,24.2,59.4,77.0,0.433
+"size given, budget 1.0 x price",rent,portion,cheapest,165,5.5,77.0,1.8,25.5,77.0,0.195
+"size given, budget 1.0 x price",rent,portion,budget_only,165,5.5,77.0,10.9,37.6,77.0,0.295
+"size given, budget 1.0 x price",rent,portion,recommender,165,5.5,77.0,12.7,28.5,77.0,0.273
+"size given, budget 1.0 x price",sale,flat,random,316,12.6,70.6,7.7,20.5,54.0,0.197
+"size given, budget 1.0 x price",sale,flat,popularity,316,12.6,70.6,18.0,37.7,57.9,0.299
+"size given, budget 1.0 x price",sale,flat,cheapest,316,12.6,70.6,1.9,7.9,34.2,0.111
+"size given, budget 1.0 x price",sale,flat,budget_only,316,12.6,70.6,7.3,21.5,42.7,0.183
+"size given, budget 1.0 x price",sale,flat,recommender,316,12.6,70.6,6.6,11.7,41.8,0.16
+"size given, budget 1.0 x price",sale,house,random,325,12.8,75.7,8.9,22.3,55.5,0.215
+"size given, budget 1.0 x price",sale,house,popularity,325,12.8,75.7,34.8,53.2,69.8,0.464
+"size given, budget 1.0 x price",sale,house,cheapest,325,12.8,75.7,1.8,6.5,30.2,0.104
+"size given, budget 1.0 x price",sale,house,budget_only,325,12.8,75.7,12.3,18.5,41.8,0.211
+"size given, budget 1.0 x price",sale,house,recommender,325,12.8,75.7,5.5,16.6,34.2,0.158
+"size given, budget 1.0 x price",sale,other,random,7,0.7,71.4,71.4,71.4,71.4,0.714
+"size given, budget 1.0 x price",sale,other,popularity,7,0.7,71.4,71.4,71.4,71.4,0.714
+"size given, budget 1.0 x price",sale,other,cheapest,7,0.7,71.4,71.4,71.4,71.4,0.714
+"size given, budget 1.0 x price",sale,other,budget_only,7,0.7,71.4,71.4,71.4,71.4,0.714
+"size given, budget 1.0 x price",sale,other,recommender,7,0.7,71.4,71.4,71.4,71.4,0.714
+"size given, budget 1.0 x price",sale,plot,random,400,37.7,71.8,3.1,9.0,25.3,0.103
+"size given, budget 1.0 x price",sale,plot,popularity,400,37.7,71.8,14.5,23.5,38.8,0.226
+"size given, budget 1.0 x price",sale,plot,cheapest,400,37.7,71.8,3.0,4.3,12.5,0.065
+"size given, budget 1.0 x price",sale,plot,budget_only,400,37.7,71.8,6.5,10.3,19.5,0.115
+"size given, budget 1.0 x price",sale,plot,recommender,400,37.7,71.8,3.0,6.5,18.3,0.082
+"size given, budget 1.0 x price",sale,portion,random,14,0.7,71.4,71.4,71.4,71.4,0.714
+"size given, budget 1.0 x price",sale,portion,popularity,14,0.7,71.4,71.4,71.4,71.4,0.714
+"size given, budget 1.0 x price",sale,portion,cheapest,14,0.7,71.4,71.4,71.4,71.4,0.714
+"size given, budget 1.0 x price",sale,portion,budget_only,14,0.7,71.4,71.4,71.4,71.4,0.714
+"size given, budget 1.0 x price",sale,portion,recommender,14,0.7,71.4,71.4,71.4,71.4,0.714
+"size given, budget 1.0 x price",all,macro average,random,1841,15.4,73.8,9.5,24.4,53.9,0.221
+"size given, budget 1.0 x price",all,macro average,popularity,1841,15.4,73.8,22.0,45.1,63.1,0.361
+"size given, budget 1.0 x price",all,macro average,cheapest,1841,15.4,73.8,2.6,11.9,40.3,0.127
+"size given, budget 1.0 x price",all,macro average,budget_only,1841,15.4,73.8,9.2,22.8,47.0,0.206
+"size given, budget 1.0 x price",all,macro average,recommender,1841,15.4,73.8,5.9,17.3,44.3,0.168
+"no size, budget 1.2 x price",rent,flat,random,381,19.7,83.5,4.8,14.4,44.2,0.159
+"no size, budget 1.2 x price",rent,flat,popularity,381,19.7,83.5,7.1,29.9,68.5,0.25
+"no size, budget 1.2 x price",rent,flat,cheapest,381,19.7,83.5,4.7,6.8,23.1,0.114
+"no size, budget 1.2 x price",rent,flat,budget_only,381,19.7,83.5,5.5,21.3,51.7,0.195
+"no size, budget 1.2 x price",rent,flat,recommender,381,19.7,83.5,0.8,6.8,33.3,0.103
+"no size, budget 1.2 x price",rent,house,random,254,5.9,82.3,18.4,43.9,82.3,0.361
+"no size, budget 1.2 x price",rent,house,popularity,254,5.9,82.3,31.9,73.6,82.3,0.526
+"no size, budget 1.2 x price",rent,house,cheapest,254,5.9,82.3,5.5,29.1,82.3,0.248
+"no size, budget 1.2 x price",rent,house,budget_only,254,5.9,82.3,23.2,48.8,82.3,0.408
+"no size, budget 1.2 x price",rent,house,recommender,254,5.9,82.3,5.5,47.6,82.3,0.284
+"no size, budget 1.2 x price",rent,other,random,9,0.8,77.8,77.8,77.8,77.8,0.778
+"no size, budget 1.2 x price",rent,other,popularity,9,0.8,77.8,77.8,77.8,77.8,0.778
+"no size, budget 1.2 x price",rent,other,cheapest,9,0.8,77.8,77.8,77.8,77.8,0.778
+"no size, budget 1.2 x price",rent,other,budget_only,9,0.8,77.8,77.8,77.8,77.8,0.778
+"no size, budget 1.2 x price",rent,other,recommender,9,0.8,77.8,77.8,77.8,77.8,0.778
+"no size, budget 1.2 x price",rent,portion,random,165,6.7,87.9,13.9,40.5,87.9,0.335
+"no size, budget 1.2 x price",rent,portion,popularity,165,6.7,87.9,30.3,75.2,87.9,0.511
+"no size, budget 1.2 x price",rent,portion,cheapest,165,6.7,87.9,1.8,33.9,87.9,0.233
+"no size, budget 1.2 x price",rent,portion,budget_only,165,6.7,87.9,28.5,67.9,87.9,0.487
+"no size, budget 1.2 x price",rent,portion,recommender,165,6.7,87.9,21.2,33.9,87.9,0.371
+"no size, budget 1.2 x price",sale,flat,random,316,13.1,82.9,8.7,22.9,61.2,0.225
+"no size, budget 1.2 x price",sale,flat,popularity,316,13.1,82.9,18.4,38.3,63.3,0.318
+"no size, budget 1.2 x price",sale,flat,cheapest,316,13.1,82.9,2.2,9.8,44.6,0.133
+"no size, budget 1.2 x price",sale,flat,budget_only,316,13.1,82.9,12.7,31.3,58.9,0.265
+"no size, budget 1.2 x price",sale,flat,recommender,316,13.1,82.9,10.4,16.1,41.8,0.205
+"no size, budget 1.2 x price",sale,house,random,325,14.2,85.8,7.3,21.9,60.0,0.215
+"no size, budget 1.2 x price",sale,house,popularity,325,14.2,85.8,29.5,55.7,81.2,0.464
+"no size, budget 1.2 x price",sale,house,cheapest,325,14.2,85.8,2.5,7.1,36.3,0.122
+"no size, budget 1.2 x price",sale,house,budget_only,325,14.2,85.8,30.2,48.3,68.6,0.427
+"no size, budget 1.2 x price",sale,house,recommender,325,14.2,85.8,5.5,17.5,40.3,0.174
+"no size, budget 1.2 x price",sale,other,random,7,0.7,71.4,71.4,71.4,71.4,0.714
+"no size, budget 1.2 x price",sale,other,popularity,7,0.7,71.4,71.4,71.4,71.4,0.714
+"no size, budget 1.2 x price",sale,other,cheapest,7,0.7,71.4,71.4,71.4,71.4,0.714
+"no size, budget 1.2 x price",sale,other,budget_only,7,0.7,71.4,71.4,71.4,71.4,0.714
+"no size, budget 1.2 x price",sale,other,recommender,7,0.7,71.4,71.4,71.4,71.4,0.714
+"no size, budget 1.2 x price",sale,plot,random,400,39.5,81.3,3.0,9.0,26.3,0.107
+"no size, budget 1.2 x price",sale,plot,popularity,400,39.5,81.3,14.2,25.5,40.5,0.229
+"no size, budget 1.2 x price",sale,plot,cheapest,400,39.5,81.3,4.3,7.0,16.3,0.089
+"no size, budget 1.2 x price",sale,plot,budget_only,400,39.5,81.3,11.3,20.5,34.3,0.189
+"no size, budget 1.2 x price",sale,plot,recommender,400,39.5,81.3,4.3,9.8,26.3,0.109
+"no size, budget 1.2 x price",sale,portion,random,14,0.9,85.7,85.7,85.7,85.7,0.857
+"no size, budget 1.2 x price",sale,portion,popularity,14,0.9,85.7,85.7,85.7,85.7,0.857
+"no size, budget 1.2 x price",sale,portion,cheapest,14,0.9,85.7,85.7,85.7,85.7,0.857
+"no size, budget 1.2 x price",sale,portion,budget_only,14,0.9,85.7,85.7,85.7,85.7,0.857
+"no size, budget 1.2 x price",sale,portion,recommender,14,0.9,85.7,85.7,85.7,85.7,0.857
+"no size, budget 1.2 x price",all,macro average,random,1841,16.5,83.9,9.3,25.4,60.3,0.234
+"no size, budget 1.2 x price",all,macro average,popularity,1841,16.5,83.9,21.9,49.7,70.6,0.383
+"no size, budget 1.2 x price",all,macro average,cheapest,1841,16.5,83.9,3.5,15.6,48.4,0.157
+"no size, budget 1.2 x price",all,macro average,budget_only,1841,16.5,83.9,18.5,39.7,63.9,0.329
+"no size, budget 1.2 x price",all,macro average,recommender,1841,16.5,83.9,8.0,22.0,52.0,0.208

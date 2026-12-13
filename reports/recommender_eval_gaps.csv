@@ -1,0 +1,55 @@
+setting,purpose,type_group,baseline,queries,gap_hit_at_3_points,ci_low_points,ci_high_points,verdict
+"size given, budget 1.2 x price",rent,flat,popularity,381,-24.7,-29.9,-19.4,worse
+"size given, budget 1.2 x price",rent,flat,cheapest,381,4.2,2.4,6.3,better
+"size given, budget 1.2 x price",rent,flat,budget_only,381,-17.3,-21.3,-13.6,worse
+"size given, budget 1.2 x price",rent,house,popularity,254,-29.1,-35.8,-22.4,worse
+"size given, budget 1.2 x price",rent,house,cheapest,254,23.6,18.1,29.1,better
+"size given, budget 1.2 x price",rent,house,budget_only,254,-1.6,-6.7,3.5,no clear gap
+"size given, budget 1.2 x price",rent,portion,popularity,165,-27.9,-35.8,-19.4,worse
+"size given, budget 1.2 x price",rent,portion,cheapest,165,9.1,4.8,14.5,better
+"size given, budget 1.2 x price",rent,portion,budget_only,165,-18.2,-24.8,-12.1,worse
+"size given, budget 1.2 x price",sale,flat,popularity,316,-26.3,-31.3,-20.9,worse
+"size given, budget 1.2 x price",sale,flat,cheapest,316,9.2,5.4,13.0,better
+"size given, budget 1.2 x price",sale,flat,budget_only,316,-24.7,-30.4,-18.7,worse
+"size given, budget 1.2 x price",sale,house,popularity,325,-38.5,-46.2,-31.1,worse
+"size given, budget 1.2 x price",sale,house,cheapest,325,12.9,9.2,16.9,better
+"size given, budget 1.2 x price",sale,house,budget_only,325,-24.6,-30.8,-18.2,worse
+"size given, budget 1.2 x price",sale,plot,popularity,400,-15.8,-19.8,-11.8,worse
+"size given, budget 1.2 x price",sale,plot,cheapest,400,3.3,1.5,5.0,better
+"size given, budget 1.2 x price",sale,plot,budget_only,400,-10.3,-13.8,-6.8,worse
+"size given, budget 1.0 x price",rent,flat,popularity,381,-27.0,-31.8,-22.6,worse
+"size given, budget 1.0 x price",rent,flat,cheapest,381,1.0,0.3,2.1,better
+"size given, budget 1.0 x price",rent,flat,budget_only,381,-7.9,-10.8,-5.0,worse
+"size given, budget 1.0 x price",rent,house,popularity,254,-29.1,-35.0,-23.2,worse
+"size given, budget 1.0 x price",rent,house,cheapest,254,12.6,8.7,16.9,better
+"size given, budget 1.0 x price",rent,house,budget_only,254,-0.4,-4.3,3.9,no clear gap
+"size given, budget 1.0 x price",rent,portion,popularity,165,-30.9,-38.2,-23.6,worse
+"size given, budget 1.0 x price",rent,portion,cheapest,165,3.0,-0.6,6.7,no clear gap
+"size given, budget 1.0 x price",rent,portion,budget_only,165,-9.1,-13.3,-4.8,worse
+"size given, budget 1.0 x price",sale,flat,popularity,316,-25.9,-31.6,-19.9,worse
+"size given, budget 1.0 x price",sale,flat,cheapest,316,3.8,1.3,6.6,better
+"size given, budget 1.0 x price",sale,flat,budget_only,316,-9.8,-14.2,-5.4,worse
+"size given, budget 1.0 x price",sale,house,popularity,325,-36.6,-43.1,-29.8,worse
+"size given, budget 1.0 x price",sale,house,cheapest,325,10.2,6.8,13.5,better
+"size given, budget 1.0 x price",sale,house,budget_only,325,-1.8,-6.5,2.8,no clear gap
+"size given, budget 1.0 x price",sale,plot,popularity,400,-17.0,-20.8,-13.3,worse
+"size given, budget 1.0 x price",sale,plot,cheapest,400,2.3,1.0,3.8,better
+"size given, budget 1.0 x price",sale,plot,budget_only,400,-3.8,-6.3,-1.3,worse
+"no size, budget 1.2 x price",rent,flat,popularity,381,-23.1,-28.6,-17.6,worse
+"no size, budget 1.2 x price",rent,flat,cheapest,381,0.0,-2.9,2.6,no clear gap
+"no size, budget 1.2 x price",rent,flat,budget_only,381,-14.4,-18.9,-10.0,worse
+"no size, budget 1.2 x price",rent,house,popularity,254,-26.0,-32.3,-19.3,worse
+"no size, budget 1.2 x price",rent,house,cheapest,254,18.5,13.0,24.0,better
+"no size, budget 1.2 x price",rent,house,budget_only,254,-1.2,-6.3,3.9,no clear gap
+"no size, budget 1.2 x price",rent,portion,popularity,165,-41.2,-49.1,-33.3,worse
+"no size, budget 1.2 x price",rent,portion,cheapest,165,0.0,0.0,0.0,no clear gap
+"no size, budget 1.2 x price",rent,portion,budget_only,165,-33.9,-41.8,-25.5,worse
+"no size, budget 1.2 x price",sale,flat,popularity,316,-22.2,-27.8,-16.5,worse
+"no size, budget 1.2 x price",sale,flat,cheapest,316,6.3,2.8,9.8,better
+"no size, budget 1.2 x price",sale,flat,budget_only,316,-15.2,-20.3,-10.4,worse
+"no size, budget 1.2 x price",sale,house,popularity,325,-38.2,-44.6,-31.7,worse
+"no size, budget 1.2 x price",sale,house,cheapest,325,10.5,6.8,14.2,better
+"no size, budget 1.2 x price",sale,house,budget_only,325,-30.8,-36.3,-25.2,worse
+"no size, budget 1.2 x price",sale,plot,popularity,400,-15.8,-20.0,-11.5,worse
+"no size, budget 1.2 x price",sale,plot,cheapest,400,2.8,0.3,5.3,better
+"no size, budget 1.2 x price",sale,plot,budget_only,400,-10.8,-14.5,-7.0,worse
