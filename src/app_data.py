@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from format_utils import format_half_up
+from format_utils import format_half_up, round_half_up
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data" / "processed"
 SQ_FT_PER_SQ_YD = 9
@@ -22,12 +22,14 @@ def load_table(name):
 
 
 def format_pkr(value):
-    """Money as used in Karachi: PKR 2.85 Crore, PKR 2.10 Lakh, PKR 45,000."""
+    """Money as used in Karachi: PKR 2.85 Crore, PKR 2.10 Lakh, PKR 45,000, PKR 36.1."""
     if value >= 10_000_000:
         return f"PKR {format_half_up(value / 10_000_000, 2)} Crore"
     if value >= 100_000:
         return f"PKR {format_half_up(value / 100_000, 2)} Lakh"
-    return f"PKR {format_half_up(value, 0, thousands=True)}"
+    # Small values are rents per sq ft, where one decimal keeps close areas apart
+    digits = 1 if value < 100 else 0
+    return f"PKR {format_half_up(value, digits, thousands=True)}"
 
 
 def market_kpis(prices, yields, growth):
@@ -44,16 +46,40 @@ def market_kpis(prices, yields, growth):
     }
 
 
-def area_ranking(prices, purpose, type_group, unit="sq yd", highest=True, top=10):
-    """The areas with the highest or lowest median asking price per sq yd or sq ft."""
+def area_table(prices, purpose, type_group, unit="sq yd", highest=True):
+    """All areas for one purpose and property type, ordered by median price per unit."""
     rows = prices[(prices["purpose"] == purpose) & (prices["type_group"] == type_group)]
     divisor = SQ_FT_PER_SQ_YD if unit == "sq ft" else 1
     table = pd.DataFrame(
         {
             "area": rows["area"],
             "price": rows["median_price_per_sq_yd"] / divisor,
+            "low": rows["p25_price_per_sq_yd"] / divisor,
+            "high": rows["p75_price_per_sq_yd"] / divisor,
+            # A size in sq ft is 9 times the size in sq yd
+            "size": rows["median_area_sq_yd"] * divisor,
+            "asking_price": rows["median_price_pkr"],
             "listings": rows["listings"],
         }
     )
     table = table.sort_values(["price", "area"], ascending=[not highest, True])
-    return table.head(top).reset_index(drop=True)
+
+    # Text for the chart: full money text for the tooltip, without PKR at the bar end
+    table["price_label"] = [format_pkr(value) for value in table["price"]]
+    table["short_label"] = [text.removeprefix("PKR ") for text in table["price_label"]]
+    table["range_label"] = [
+        f"{format_pkr(low)} to {format_pkr(high)}"
+        for low, high in zip(table["low"], table["high"])
+    ]
+
+    # Numbers for the data table, rounded half up with the same decimals as the chart text
+    for column in ["price", "low", "high"]:
+        table[column] = [round_half_up(value, 1 if value < 100 else 0) for value in table[column]]
+    for column in ["size", "asking_price"]:
+        table[column] = [round_half_up(value, 0) for value in table[column]]
+    return table.reset_index(drop=True)
+
+
+def top_areas(table, count=10):
+    """The first areas of an ordered area table, for the chart."""
+    return table.head(count)
