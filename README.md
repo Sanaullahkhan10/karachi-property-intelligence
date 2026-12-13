@@ -1,11 +1,11 @@
 # Karachi Property Intelligence
 
 End-to-end data analytics and machine learning project on Karachi real estate listings:
-data cleaning, exploratory analysis, SQL insights, price prediction, a similar-property
+data cleaning, exploratory analysis, SQL insights, price prediction, an area
 recommender and a Streamlit web app.
 
 ## Status
-Work in progress. Done: project setup, data audit and cleaning of three listing snapshots (2018-19, 2023, 2026), a data quality report, a DuckDB SQL layer with aggregated area tables, feature engineering, price models with honest cross validation, prediction ranges and SHAP explanations, five analysis notebooks, unit tests and CI. Next: similar-property recommender, Streamlit app and deployment.
+Work in progress. Done: project setup, data audit and cleaning of three listing snapshots (2018-19, 2023, 2026), a data quality report, a DuckDB SQL layer with aggregated area tables, feature engineering, price models with honest cross validation, prediction ranges and SHAP explanations, five analysis notebooks, an area recommender with offline evaluation, unit tests and CI. Next: Streamlit app and deployment.
 
 ## Notebooks
 
@@ -57,7 +57,7 @@ How well the models price a listing in an area they have never seen, how reliabl
 - [x] Feature engineering (allow list per model family, no price-based features)
 - [x] Price prediction models (grouped cross validation on unseen areas, honest error metrics, prediction ranges with measured coverage, SHAP explanations), notebook 05
 - [x] Unit tests, ruff and GitHub Actions CI
-- [ ] Similar-property recommender
+- [x] Area recommender (budget and needs search, similar areas, offline evaluation)
 - [ ] Streamlit app
 - [ ] Deployment
 
@@ -242,3 +242,54 @@ A positive push raises the estimated price and a negative push lowers it. The ta
 
 Full tables: reports/model_metrics.csv, reports/tuned_metrics.csv, reports/interval_coverage.csv, reports/shap_importance.csv and reports/shap_direction.csv. Notebook: [05 Models and explanations](notebooks/05_model_results.ipynb).
 <!-- model:end -->
+
+<!-- recommender:start -->
+## Area recommender
+
+Give it a purpose, a property type and a budget, for example as one plain English sentence, and it returns areas of Karachi that fit. It works only on aggregated area statistics (areas with 30 or more listings), never on single listings.
+
+Try the example searches: `python src/run_search_demo.py`
+
+### How it works
+- A rule based parser reads money (lakh, crore), sizes (sq yd, sq ft), purpose, property type, area names and needs. An unclear place or a missing budget stops the search instead of being guessed.
+- Areas whose lower quartile price is above the budget are left out.
+- The default order is the estimated number of listings priced from 70 to 100 percent of the budget, worked out from each area's price quartiles and listing count.
+- A need named in the search (low price, rental yield, price growth, central location) is added to that order.
+- A separate function finds similar areas from price per sq yd, typical size and distance to the city centre.
+
+### Offline evaluation
+There is no user data, so the test is a proxy. A listing held out from the area table gives the budget and size, and each order is scored by where that listing's own area appears. Hit at 3 means it is in the first three. The table is the average of six purpose and property type groups, with the size given and a budget of 1.2 times the listing price.
+
+| Order | Hit at 1 | Hit at 3 | Hit at 10 | MRR |
+|---|---|---|---|---|
+| First design: weighted needs score | 7.7 | 20.1 | 58.1 | 0.209 |
+| Most listings (popularity) | 23.2 | 49.3 | 77.7 | 0.406 |
+| Listings near the budget (default) | 31.1 | 59.9 | 88.1 | 0.494 |
+
+The first design did worse than simply listing the areas with the most listings, so it was replaced. The new order was adopted only after passing a rule fixed before the run: at least 2 points better than that baseline on hit at 3, and clearly worse in no group.
+
+- With the budget equal to the listing price: hit at 3 is 47.0 for the default order and 42.7 for popularity (higher in 5 of 6 groups).
+- Without a size: hit at 3 is 54.8 for the default order and 47.9 for popularity (higher in 5 of 6 groups).
+
+### Variety of results
+Coverage is the share of areas that appear at least once across nine budgets. Parent mix is the share of different parent societies inside one list.
+
+| Order | Coverage, top 3 | Coverage, top 10 | Parent mix, top 3 | Parent mix, top 10 |
+|---|---|---|---|---|
+| Default | 51.2 | 90.0 | 71.0 | 54.8 |
+| Most listings (popularity) | 36.8 | 65.8 | 76.5 | 58.1 |
+
+The default order shows many more areas than the popularity order, but one list repeats blocks of the same society more often.
+
+### Limits
+- The test is built from listings, so an order that counts listings has an advantage. It does not show what a user would choose.
+- The new order was tested on a second random split of the same data, not on new data.
+- The 70 percent band and the weight of a named need are not tuned, and searches with named needs were not evaluated.
+- The score only ranks the areas of one search: a score of 0 does not mean an area is bad.
+- Price per sq yd usually falls as size grows, so estimates for unusual sizes are less reliable.
+- Similar areas use three numbers and have not been evaluated.
+- Listing titles are not used (no text similarity such as TF-IDF): the recommender works only on area aggregates.
+- Marla and kanal sizes in a search are not converted.
+
+Full tables: reports/availability_eval.csv, reports/diversity_eval.csv and reports/recommender_eval.csv (first design).
+<!-- recommender:end -->
