@@ -16,6 +16,7 @@ SHOW_COLUMNS = [
     "rank",
     "area",
     "score",
+    "near_budget_estimate",
     "budget_fit",
     "price_mid_pkr",
     "dist_centre_km",

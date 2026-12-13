@@ -9,7 +9,16 @@ from recommender import (
     recommend_areas,
 )
 
-NO_NEEDS = {"low_price": 0, "yield": 0, "growth": 0, "central": 0, "data": 0}
+# Budget fit only: the base for testing one need at a time
+NO_NEEDS = {
+    "availability": 0,
+    "budget_fit": 1,
+    "low_price": 0,
+    "yield": 0,
+    "growth": 0,
+    "central": 0,
+    "data": 0,
+}
 
 
 def profile_row(**changes):
@@ -209,3 +218,39 @@ def test_rent_results_do_not_show_yield():
     result = recommend_areas(rent_profiles(), "rent", "flat", 100000)
     assert result["gross_yield_percent"].isna().all()
     assert result["yield_quality"].isna().all()
+
+
+def near_and_cheap_profiles():
+    """Two areas with equal listings: one priced near a 11,000 budget, one far below it."""
+    return pd.DataFrame(
+        [
+            profile_row(area="Near"),
+            profile_row(
+                area="Cheap",
+                median_price_per_sq_yd=40.0,
+                p25_price_per_sq_yd=36.0,
+                p75_price_per_sq_yd=44.0,
+            ),
+        ]
+    )
+
+
+def test_default_order_is_listings_near_the_budget():
+    result = recommend_areas(near_and_cheap_profiles(), "sale", "flat", 11000)
+    assert list(result["area"]) == ["Near", "Cheap"]
+    assert result.iloc[0]["near_budget_estimate"] > result.iloc[1]["near_budget_estimate"]
+    assert result.iloc[0]["reason"] == "Strong on: many listings close to your budget"
+    assert result.iloc[1]["reason"] == "Ordered by listings close to your budget"
+
+
+def test_a_named_need_is_added_to_availability():
+    weights = {"low_price": 2.0}
+    result = recommend_areas(near_and_cheap_profiles(), "sale", "flat", 11000, weights=weights)
+    assert list(result["area"]) == ["Cheap", "Near"]
+    assert list(result["score"]) == [66.7, 33.3]
+
+
+def test_all_weights_zero_are_rejected():
+    zero = dict(NO_NEEDS, budget_fit=0)
+    with pytest.raises(ValueError):
+        recommend_areas(sale_profiles(), "sale", "flat", 100000, weights=zero)

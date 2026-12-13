@@ -10,7 +10,7 @@ from area_search import search_areas
 
 PROFILE_FILE = "data/processed/area_profiles_2026.csv"
 TOP_SHOWN = 2
-SHOW_COLUMNS = ["rank", "area", "price_mid_pkr", "score"]
+SHOW_COLUMNS = ["rank", "area", "price_mid_pkr", "near_budget_estimate", "score"]
 
 QUERIES = [
     "3 bed flat for sale in Gulshan-e-Iqbal under 2.5 crore",

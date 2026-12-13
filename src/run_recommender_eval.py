@@ -8,6 +8,8 @@ fit the budget: most listings first (popularity) and lowest price per sq yd firs
 
 This is a proxy. It tests whether budgets, sizes and the area price table agree with each
 other. It does not measure what a person likes.
+The ranker called recommender here is the ranking of step 6.5b (OLD_WEIGHTS), so that
+these tables can be produced again after the default changed in step 6.6b.
 """
 
 import json
@@ -17,7 +19,7 @@ import pandas as pd
 
 from area_profile_utils import build_area_profiles, profile_problems
 from format_utils import round_half_up
-from recommender import recommend_areas
+from recommender import OLD_WEIGHTS, recommend_areas
 from recommender_eval_utils import (
     bootstrap_gap,
     compare_price_stats,
@@ -53,11 +55,17 @@ SETTINGS = [
     {"name": "no size, budget 1.2 x price", "use_size": False, "slack": 1.2},
 ]
 HEADLINE = SETTINGS[0]["name"]
-# Budget and size only: all stated needs get weight 0. If the recommender refuses a weight
-# set that sums to 0, a tiny weight on data (listing count) is used instead.
+# Budget and size only: the budget fit alone (ties are broken by listing count)
 BUDGET_ONLY_CHOICES = [
-    {"low_price": 0.0, "yield": 0.0, "growth": 0.0, "central": 0.0, "data": 0.0},
-    {"low_price": 0.0, "yield": 0.0, "growth": 0.0, "central": 0.0, "data": 1e-6},
+    {
+        "availability": 0.0,
+        "budget_fit": 1.0,
+        "low_price": 0.0,
+        "yield": 0.0,
+        "growth": 0.0,
+        "central": 0.0,
+        "data": 0.0,
+    },
 ]
 RANKERS = ["random", "popularity", "cheapest", "budget_only", "recommender"]
 BASELINES = ["popularity", "cheapest", "budget_only"]
@@ -147,7 +155,7 @@ def run_setting(setting, queries, profiles, budget_only_weights):
             cache[key] = group_lookup(profiles, row.purpose, row.type_group)
         group_profile, listings_by_area, price_by_area = cache[key]
         try:
-            recommended = ask(setting, row, group_profile)
+            recommended = ask(setting, row, group_profile, OLD_WEIGHTS)
             budget_only = ask(setting, row, group_profile, budget_only_weights)
         except ValueError:
             skipped += 1

@@ -11,6 +11,7 @@ import pandas as pd
 
 from area_profile_utils import build_area_profiles
 from availability import matching_listings
+from recommender import OLD_WEIGHTS
 from recommender_eval_utils import (
     bootstrap_gap,
     compare_price_stats,
@@ -68,8 +69,9 @@ def run_setting(setting, queries, profiles):
         if key not in cache:
             cache[key] = group_lookup(profiles, row.purpose, row.type_group)
         group_profile, listings_by_area, _ = cache[key]
-        current = ask(setting, row, group_profile)
-        no_low_price = ask(setting, row, group_profile, {"low_price": 0.0})
+        current = ask(setting, row, group_profile, OLD_WEIGHTS)
+        no_low_price = ask(setting, row, group_profile, dict(OLD_WEIGHTS, low_price=0.0))
+        shipped = ask(setting, row, group_profile)
         size = float(row.area_sq_yd) if setting["use_size"] else None
         budget = float(row.price_pkr) * setting["slack"]
         matching = matching_listings(group_profile, budget, size)
@@ -79,6 +81,9 @@ def run_setting(setting, queries, profiles):
             "popularity": sort_areas(current, listings_by_area, True),
             "matching": order_by_matching(current, matching, listings_by_area),
         }
+        # The default ranking in use must be the order that was tested
+        if shipped != orders["matching"]:
+            raise SystemExit("STOP: the default ranking differs from the tested order")
         record = {"purpose": row.purpose, "type_group": row.type_group}
         for ranker in RANKERS:
             record["rank_" + ranker] = rank_of(orders[ranker], row.area)
@@ -169,6 +174,7 @@ def main():
             )
     print()
     lines += ["", decision, "Limit: new split of the same data, not an independent test."]
+    lines.append("Check passed: default ranking equals the tested order in every search.")
 
     Path("reports").mkdir(exist_ok=True)
     out = pd.concat(tables, ignore_index=True)

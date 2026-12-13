@@ -1,17 +1,37 @@
 ﻿"""Area recommender: rank areas for a budget and a set of needs.
 
 It works on the area profile table (aggregates only): no listing rows, no listing text.
-Each area gets a score from 0 to 100: a weighted mean of the budget fit and one rank score
-per need. Every rank score runs from 0 (worst) to 1 (best) among the areas inside the budget.
+Areas whose low price is above the budget are left out. By default the rest are ranked by
+the estimated number of listings close to the budget (availability). A need the user names
+is added to that order. The score (0 to 100) is a weighted mean of rank scores, each from
+0 (worst) to 1 (best) among the areas inside the budget.
 """
 import pandas as pd
 
+from availability import matching_listings
 from format_utils import round_half_up
 
-# Starting weights, not tuned. A weight of 0 switches a need off.
-DEFAULT_WEIGHTS = {"low_price": 1.0, "yield": 1.0, "growth": 1.0, "central": 1.0, "data": 0.5}
-# The budget fit always counts, with this weight.
-BUDGET_WEIGHT = 1.0
+# A weight of 0 switches a signal off. Availability is the default order (chosen in step 6.6a,
+# see reports/availability_eval.csv). Needs count only when the user names them (not tuned).
+DEFAULT_WEIGHTS = {
+    "availability": 1.0,
+    "budget_fit": 0.0,
+    "low_price": 0.0,
+    "yield": 0.0,
+    "growth": 0.0,
+    "central": 0.0,
+    "data": 0.0,
+}
+# The default ranking of steps 6.3 to 6.5, kept so that its evaluation can be run again
+OLD_WEIGHTS = {
+    "availability": 0.0,
+    "budget_fit": 1.0,
+    "low_price": 1.0,
+    "yield": 1.0,
+    "growth": 1.0,
+    "central": 1.0,
+    "data": 0.5,
+}
 # A row with no data for a signal gets this neutral score (not a reward, not a punishment).
 NEUTRAL_SCORE = 0.5
 # A need counts as a strength of an area when its rank score is at least this.
@@ -27,6 +47,7 @@ RESULT_COLUMNS = [
     "price_high_pkr",
     "budget_fit",
     "score",
+    "near_budget_estimate",
     "reason",
     "missing_signals",
     "listings",
@@ -80,6 +101,8 @@ def check_inputs(purpose, budget_pkr, size_sq_yd, weights, top_n):
             raise ValueError("unknown weight: " + name)
         if weight < 0:
             raise ValueError("weights cannot be negative: " + name)
+    if not any(weight > 0 for weight in weights.values()):
+        raise ValueError("at least one weight must be above 0")
 
 
 def add_budget_columns(group, budget_pkr, size_sq_yd):
@@ -109,6 +132,8 @@ def add_budget_columns(group, budget_pkr, size_sq_yd):
     result["price_high_pkr"] = highs
     result["budget_fit"] = labels
     result["budget_score"] = scores
+    near = matching_listings(group, budget_pkr, size_sq_yd)
+    result["near_budget_estimate"] = [near[area] for area in result["area"]]
     return result
 
 
@@ -118,6 +143,7 @@ def add_need_scores(candidates, purpose):
     result["low_price_score"] = rank_score(result["median_price_per_sq_yd"], False)
     result["central_score"] = rank_score(result["dist_centre_km"], False)
     result["data_score"] = rank_score(result["listings"], True)
+    result["availability_score"] = rank_score(result["near_budget_estimate"], True)
 
     # Yield matters to buyers only, and only when both sides have 20+ listings.
     if purpose == "sale":
@@ -137,6 +163,7 @@ def strength_text(need, purpose):
     if need == "growth" and purpose == "rent":
         return "slower past rent growth"
     phrases = {
+        "availability": "many listings close to your budget",
         "low_price": "lower price per sq yd than most areas",
         "yield": "higher rental yield",
         "growth": "stronger past price growth",
@@ -159,10 +186,14 @@ def final_scores(candidates, weights, purpose):
     reasons = []
     missing = []
     for _, row in candidates.iterrows():
-        weight_sum = BUDGET_WEIGHT
-        weighted = BUDGET_WEIGHT * row["budget_score"]
+        weight_sum = weights["budget_fit"]
+        weighted = weights["budget_fit"] * row["budget_score"]
         strengths = []
         gaps = []
+        # It is a strength only when at least about one listing is near the budget
+        is_high = row["availability_score"] >= STRONG_SCORE
+        if weights["availability"] > 0 and is_high and row["near_budget_estimate"] >= 1:
+            strengths.append(strength_text("availability", purpose))
         for need in used_needs:
             score = row[need + "_score"]
             if pd.isna(score):
@@ -172,11 +203,15 @@ def final_scores(candidates, weights, purpose):
                 strengths.append(strength_text(need, purpose))
             weight_sum += weights[need]
             weighted += weights[need] * score
-        totals.append(weighted / weight_sum)
+        weight_sum += weights["availability"]
+        weighted += weights["availability"] * row["availability_score"]
+        totals.append(weighted / weight_sum if weight_sum > 0 else NEUTRAL_SCORE)
         if strengths:
             reasons.append("Strong on: " + ", ".join(strengths))
-        else:
+        elif used_needs:
             reasons.append("Balanced across the chosen needs")
+        else:
+            reasons.append("Ordered by listings close to your budget")
         missing.append(", ".join(gaps))
     return totals, reasons, missing
 
@@ -188,7 +223,7 @@ def recommend_areas(
 
     size_sq_yd is the size you want in square yards (flats: square feet divided by 9).
     Without it each area uses its own typical size.
-    weights can change any of DEFAULT_WEIGHTS (for example {"yield": 0}).
+    weights can change any of DEFAULT_WEIGHTS (for example {"yield": 2}).
     """
     used_weights = dict(DEFAULT_WEIGHTS)
     if weights:
@@ -216,7 +251,7 @@ def recommend_areas(
     candidates = candidates.reset_index(drop=True)
     candidates["rank"] = range(1, len(candidates) + 1)
     candidates["score"] = [round_half_up(value * 100, 1) for value in candidates["score_raw"]]
-    for name in ["price_low_pkr", "price_mid_pkr", "price_high_pkr"]:
+    for name in ["price_low_pkr", "price_mid_pkr", "price_high_pkr", "near_budget_estimate"]:
         candidates[name] = [int(round_half_up(value, 0)) for value in candidates[name]]
     if purpose == "rent":
         # Yield is a buyer measure: it is not used for rent, so it is not shown.
