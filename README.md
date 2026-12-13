@@ -5,12 +5,12 @@ data cleaning, exploratory analysis, SQL insights, price prediction, a similar-p
 recommender and a Streamlit web app.
 
 ## Status
-Work in progress. Done: project setup, data audit and cleaning of three listing snapshots (2018-19, 2023, 2026), a data quality report, a DuckDB SQL layer with aggregated area tables, four analysis notebooks, unit tests and CI. Next: feature engineering, price prediction model, similar-property recommender, Streamlit app and deployment.
+Work in progress. Done: project setup, data audit and cleaning of three listing snapshots (2018-19, 2023, 2026), a data quality report, a DuckDB SQL layer with aggregated area tables, feature engineering, price models with honest cross validation, prediction ranges and SHAP explanations, five analysis notebooks, unit tests and CI. Next: similar-property recommender, Streamlit app and deployment.
 
 ## Notebooks
 
 <!-- notebooks:start -->
-Four executed notebooks read only the committed aggregate tables (no listing rows). Each one has a jupytext .py source and an executed .ipynb with the outputs.
+Five executed notebooks read only the committed aggregate tables (no listing rows). Each one has a jupytext .py source and an executed .ipynb with the outputs.
 
 ### 01 Market overview
 The 2026 asking market on one page: what is listed, price levels by property type, rental yield and growth headlines.
@@ -40,6 +40,13 @@ How asking prices and rents per sq yd changed since 2018-19, place by place, wit
 
 ![Preview: 04 Growth story](reports/figures/growth_sale_by_place.png)
 
+### 05 Models and explanations
+How well the models price a listing in an area they have never seen, how reliable the price ranges are, and what the models use (SHAP).
+
+[Open the notebook](notebooks/05_model_results.ipynb)
+
+![Preview: 05 Models and explanations](reports/figures/model_accuracy_unseen.png)
+
 <!-- notebooks:end -->
 
 ## Planned contents
@@ -47,16 +54,16 @@ How asking prices and rents per sq yd changed since 2018-19, place by place, wit
 - [x] Data quality report (reports/data_quality_report.md)
 - [x] SQL layer (DuckDB views) and aggregated area tables
 - [x] Exploratory analysis notebooks 01 to 04
+- [x] Feature engineering (allow list per model family, no price-based features)
+- [x] Price prediction models (grouped cross validation on unseen areas, honest error metrics, prediction ranges with measured coverage, SHAP explanations), notebook 05
 - [x] Unit tests, ruff and GitHub Actions CI
-- [ ] Feature engineering
-- [ ] Price prediction model (grouped cross validation, honest error metrics, prediction intervals, SHAP)
 - [ ] Similar-property recommender
 - [ ] Streamlit app
 - [ ] Deployment
 
 ## Tech stack
-- Used now: Python, pandas, NumPy, DuckDB (SQL), matplotlib, seaborn, Jupyter notebooks (jupytext), pytest, ruff, GitHub Actions
-- Planned for modeling and the app: scikit-learn, SHAP, Streamlit
+- Used now: Python, pandas, NumPy, DuckDB (SQL), scikit-learn (random forest, gradient boosting), SHAP, matplotlib, seaborn, Jupyter notebooks (jupytext), pytest, ruff, GitHub Actions
+- Planned for the app: Streamlit
 
 ## Setup
 
@@ -161,3 +168,69 @@ Limits:
 - 62 of 118 yield groups have only 10 to 19 sale or rent listings and are noisy. Read them together with the listing counts in the table.
 - Flagged rows and wide areas are left out. An area name can combine several smaller societies with different price levels, so the median describes the area name, not each society.
 <!-- sql:end -->
+
+<!-- model:start -->
+## Price models and explanations (2026)
+
+The models learn from the 2026 snapshot only (listings collected on 2026-12-08). Homes for sale, homes for rent and plots for sale each have their own model. Every family is tested on areas the model has never seen: each area is held out once (grouped cross validation), so the numbers show how well a model prices a listing in a new part of Karachi. All prices are asking prices, not sale prices.
+
+### Accuracy on new areas
+
+Median error is the median absolute percentage error between the estimate and the asking price: half of the listings are closer than this number. The baseline is the median price per sq yd of the same area and property type. Listings without a price reference in their area (too few similar listings, or a very wide area) are reported separately as not checked. The table shows checked listings.
+
+| Model family | Listings tested | Baseline | Random forest | Boosting | Forest within 20 percent | Forest, random split |
+|---|---|---|---|---|---|---|
+| Homes for sale | 7,240 | 37.7 | 17.2 | 16.7 | 56.7 | 10.3 |
+| Homes for rent | 7,389 | 30.4 | 14.6 | 15.8 | 63.0 | 11.6 |
+| Plots for sale | 6,728 | 66.7 | 22.4 | 24.2 | 44.7 | 9.8 |
+
+Median error in percent on listings from areas the model never saw. The column 'Forest within 20 percent' is the share of listings (in percent) whose estimate is within 20 percent of the asking price. The last column shows the same forest on a random split, where areas are shared between training and test.
+
+Against the baseline, the random forest cuts the median error for homes for sale from 37.7 to 17.2 percent, homes for rent from 30.4 to 14.6 percent and plots for sale from 66.7 to 22.4 percent. Listings that are not checked are harder: the forest has a median error of 21.5, 20.1 and 36.8 percent for the same three families.
+
+The random split looks better than the new-area result because listings from the same area are in both the training and the test data. The new-area numbers are the honest test and the headline.
+
+Boosting is within 1.8 points of the forest in every family. Tuning the boosting model (reports/tuned_metrics.csv) changed its median error by -0.2 to +0.5 points, so tuning gave no reliable gain. A random forest with fixed settings is used for all three families.
+
+![Median error on new areas](reports/figures/model_accuracy_unseen.png)
+
+### Price ranges
+
+Each estimate comes with an 80 percent and a 90 percent range. The ranges are built from the errors the model made on unseen areas, by property segment and by whether the listing is checked. Coverage is how often the asking price fell inside the range, measured on listings from areas the model never saw.
+
+| Model family | Listings | Group | 80 percent range covers | 90 percent range covers |
+|---|---|---|---|---|
+| Homes for sale | 7,240 | Checked | 79.3 | 89.4 |
+| Homes for sale | 909 | Not checked | 79.6 | 88.7 |
+| Homes for rent | 7,389 | Checked | 79.7 | 89.3 |
+| Homes for rent | 792 | Not checked | 77.0 | 88.1 |
+| Plots for sale | 6,728 | Checked | 78.7 | 89.4 |
+| Plots for sale | 1,387 | Not checked | 77.6 | 88.8 |
+
+Coverage is in percent of listings. The 80 percent range covered 77.0 to 79.7 percent of the listings and the 90 percent range 88.1 to 89.4 percent: a little under the target, so read the ranges as about 80 and about 90 percent. Ranges for listings that are not checked are 1.4 to 2.4 times wider than for checked listings. The grouping of the ranges was chosen on the same out-of-fold data, so the measured coverage is slightly optimistic.
+
+![Range coverage](reports/figures/interval_coverage.png)
+
+### What the models use
+
+SHAP splits each estimate into pushes from the features. The table adds the pushes up by feature group (mean absolute push as a share of the total, in percent) on a fixed random sample of up to 1,500 listings per family. SHAP shows how the models use their inputs. It does not show what causes prices.
+
+| Model family | Location (latitude, longitude, distance to the centre) | Area size | Bedrooms and bathrooms | All other features |
+|---|---|---|---|---|
+| Homes for sale | 33 | 38 | 21 | 8 |
+| Homes for rent | 38 | 32 | 22 | 9 |
+| Plots for sale | 60 | 33 | - | 7 |
+
+Together, location and area size make up 70 to 93 percent of the importance. Shares are rounded.
+
+![Feature importance](reports/figures/shap_importance.png)
+
+### Limits
+- The models describe one asking-price snapshot. They do not give valuations or sale prices.
+- Estimates for listings without a price reference in their area are less accurate and their ranges are wider.
+- Coordinates are area-level pins, so effects of single streets are not captured.
+- tuned_metrics.csv rows for homes for rent were computed before one feature was dropped, so they use an earlier feature list.
+- No model is deployed yet. The saved models and the Streamlit app come later.
+
+Full tables: reports/model_metrics.csv, reports/tuned_metrics.csv, reports/interval_coverage.csv, reports/shap_importance.csv and reports/shap_direction.csv. Notebook: [05 Models and explanations](notebooks/05_model_results.ipynb).
+<!-- model:end -->
