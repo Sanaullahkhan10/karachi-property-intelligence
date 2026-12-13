@@ -108,6 +108,7 @@ class ParsedQuery:
     areas: list = field(default_factory=list)
     needs: list = field(default_factory=list)
     warnings: list = field(default_factory=list)
+    place_problems: list = field(default_factory=list)
 
     def missing_fields(self):
         """Names of the fields the recommender needs that were not found."""
@@ -246,9 +247,9 @@ def match_places(text, area_roots, parsed):
                 "not",
                 "in",
             ]:
-                parsed.warnings.append("leaving out an area is not supported: " + options[0])
+                flag_place(parsed, "leaving out an area is not supported: " + options[0])
             elif len(options) > 1:
-                parsed.warnings.append(key + " could mean: " + ", ".join(options))
+                flag_place(parsed, key + " could mean: " + ", ".join(options))
             elif options[0] not in parsed.places:
                 parsed.places.append(options[0])
 
@@ -364,11 +365,40 @@ def read_purpose_type_needs(text, parsed):
     return text
 
 
+# Words that end a place phrase such as "in tariq road for sale"
+PLACE_STOP_WORDS = {
+    "above",
+    "and",
+    "around",
+    "below",
+    "budget",
+    "buy",
+    "for",
+    "max",
+    "on",
+    "only",
+    "or",
+    "per",
+    "rent",
+    "sale",
+    "to",
+    "under",
+    "with",
+    "within",
+}
+
+
+def flag_place(parsed, message):
+    """Record a problem with a place the person named. The search must not run on it."""
+    parsed.warnings.append(message)
+    parsed.place_problems.append(message)
+
+
 def add_name_hints(text, area_roots, parsed):
-    """Warn about words that look like part of an area name or a typing mistake."""
+    """Flag words that look like part of an area name, a typing mistake or an unknown place."""
     unmatched = re.findall(r"\b(?:phase|block|sector|precinct|zone) [a-z0-9]+\b", text)
     for label in unmatched:
-        parsed.warnings.append("not matched to an area: " + label)
+        flag_place(parsed, "not matched to an area: " + label)
 
     word_names = {}
     for name in place_names(area_roots):
@@ -388,14 +418,19 @@ def add_name_hints(text, area_roots, parsed):
             key = close[0]
         # Short names first, so parent areas come before their blocks
         names = sorted(word_names[key], key=lambda name: (len(name), name))[:4]
-        parsed.warnings.append(word + ": did you mean " + ", ".join(names) + "?")
+        flag_place(parsed, word + ": did you mean " + ", ".join(names) + "?")
         hinted = True
 
     # A place we have no numbers for must not be dropped silently
     if not parsed.places and not hinted:
-        for word in re.findall(r"\b(?:in|near) ([a-z]{3,})\b", text):
-            if word not in NOT_PLACES | COMMON_WORDS:
-                parsed.warnings.append("no area stats found for: " + word)
+        for found in re.finditer(r"\b(?:in|near) ([a-z]{3,}(?: [a-z]{3,}){0,2})\b", text):
+            phrase = []
+            for word in found.group(1).split():
+                if word in PLACE_STOP_WORDS:
+                    break
+                phrase.append(word)
+            if phrase and phrase[0] not in NOT_PLACES | COMMON_WORDS:
+                flag_place(parsed, "no area stats found for: " + " ".join(phrase))
 
 
 def parse_query(text, area_roots):
