@@ -9,7 +9,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 st.set_page_config(page_title="KHI Atlas", page_icon=":material/map:", layout="wide")
 
 page = st.navigation(
-    [st.Page("views/overview.py", title="Overview", icon=":material/dashboard:", default=True)]
+    [
+        st.Page("views/overview.py", title="Overview", icon=":material/dashboard:", default=True),
+        st.Page("views/estimator.py", title="Price estimator", icon=":material/calculate:"),
+    ]
 )
 
 st.sidebar.markdown("### KHI Atlas")

@@ -44,12 +44,13 @@ with st.container(horizontal=True, key="headlines"):
     )
     st.metric(
         "Areas covered", kpis["areas"], border=True,
-        help="Areas with at least one published group.",
+        help="Areas with enough listings to show.",
     )
     st.metric(
-        "Rental yield", f"{format_half_up(kpis['gross_yield'], 1)}%", border=True,
-        help="Gross yield: middle value of area and type groups with 20 or more sale and 20 or more rent "
-        "listings. Before costs and vacancy.",
+        "Yearly rent as share of price", f"{format_half_up(kpis['gross_yield'], 1)}%", border=True,
+        help="Typical yearly rent as a share of the price (gross rental yield), from area and "
+        "property groups with 20 or more sale and 20 or more rent listings. Before costs and "
+        "empty months.",
     )
     st.metric(
         "Sale price growth", f"{format_half_up(kpis['sale_growth'], 2)}x", border=True,
@@ -88,7 +89,7 @@ shown = top_areas(table)
 kind = f"{TYPE_LABELS[type_group].lower()} listings for {purpose}"
 measure = "monthly rent" if purpose == "rent" else "price"
 
-st.markdown(f"**Median asking {measure} per {unit}**")
+st.markdown(f"**Typical asking {measure} per {unit}**")
 if len(table) == 1:
     st.caption(f"Only one area has 30 or more {kind}.")
 elif len(table) == len(shown):
@@ -108,7 +109,7 @@ base = alt.Chart(shown).encode(
     ),
     tooltip=[
         alt.Tooltip("area:N", title="Area"),
-        alt.Tooltip("price_label:N", title=f"Median per {unit}"),
+        alt.Tooltip("price_label:N", title=f"Typical per {unit}"),
         alt.Tooltip("range_label:N", title="Middle half of listings"),
         alt.Tooltip("listings:Q", title="Listings"),
     ],
@@ -125,13 +126,13 @@ chart = (
 st.altair_chart(chart, width="stretch")
 
 with st.expander("Table of all areas for this selection"):
-    money = "Median rent (PKR)" if purpose == "rent" else "Median price (PKR)"
+    money = "Typical rent (PKR)" if purpose == "rent" else "Typical price (PKR)"
     headings = {
         "area": "Area",
         "listings": "Listings",
         "price": f"Per {unit} (PKR)",
-        "low": "25th percentile",
-        "high": "75th percentile",
+        "low": "Low end",
+        "high": "High end",
         "size": f"Size ({unit})",
         "asking_price": money,
     }
@@ -140,6 +141,7 @@ with st.expander("Table of all areas for this selection"):
         for name, label in headings.items()
     }
     columns["area"] = st.column_config.TextColumn("Area", width="medium")
+    st.caption("Low end: a quarter of listings ask less. High end: a quarter ask more.")
     st.dataframe(table[list(headings)], hide_index=True, column_config=columns)
 
 st.caption(
