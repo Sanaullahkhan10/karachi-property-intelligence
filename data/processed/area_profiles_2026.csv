@@ -1,0 +1,211 @@
+purpose,type_group,area,area_root,listings,median_price_per_sq_yd,p25_price_per_sq_yd,p75_price_per_sq_yd,median_price_pkr,median_area_sq_yd,dist_centre_km,gross_yield_percent,yield_sale_listings,yield_rent_listings,yield_quality,growth_place,growth_scope,growth_ratio,growth_ci_low,growth_ci_high,growth_confidence
+rent,flat,Askari 6,Cantt,62,350.61,339.15,375.38,120000.0,333.0,16.17,3.26,66,62,ok,Cantt,parent area,1.78,1.71,1.85,high
+rent,flat,Badar Commercial Area,DHA Defence,37,769.23,700.0,900.0,80000.0,106.0,14.33,6.62,29,37,ok,DHA Defence,parent area,3.0,2.92,3.1,high
+rent,flat,Bahadurabad,Gulshan-e-Iqbal Town,37,900.0,793.65,959.3,165000.0,200.0,4.87,5.31,24,37,ok,Gulshan-e-Iqbal Town,parent area,2.35,2.17,2.54,medium
+rent,flat,Bahria Apartments,Bahria Town Karachi,36,325.09,279.2,358.49,55000.0,106.0,25.84,4.81,32,36,ok,Bahria Town Karachi,parent area,1.89,1.72,1.93,high
+rent,flat,Bath Island,Bath Island,87,1045.08,901.13,1140.44,250000.0,244.0,11.32,3.81,33,87,ok,Bath Island,area,2.16,1.99,2.32,medium
+rent,flat,Bukhari Commercial Area,DHA Defence,98,1159.79,943.4,1396.5,115000.0,106.0,14.56,5.35,49,98,ok,DHA Defence,parent area,3.0,2.92,3.1,high
+rent,flat,Burj-Ul-Harmain,University Road,52,406.02,380.95,450.54,72000.0,189.0,7.63,4.38,24,52,ok,,,,,,
+rent,flat,Civil Lines,Civil Lines,83,1074.22,900.9,1161.48,275000.0,259.0,10.31,3.2,22,83,ok,Civil Lines,area,2.3,2.17,2.58,medium
+rent,flat,Clifton,Clifton,39,819.67,758.59,864.41,200000.0,233.0,12.18,,,,,Clifton,area,2.59,2.51,2.71,high
+rent,flat,Clifton - Block 1,Clifton,39,902.26,822.42,1126.13,150000.0,140.0,14.78,5.39,20,39,ok,Clifton,parent area,2.59,2.51,2.71,high
+rent,flat,Clifton - Block 2,Clifton,61,900.9,737.33,1050.0,200000.0,200.0,14.22,5.46,42,61,ok,Clifton,parent area,2.59,2.51,2.71,high
+rent,flat,Clifton - Block 7,Clifton,31,900.9,842.31,971.04,210000.0,243.0,11.84,,,,,Clifton,parent area,2.59,2.51,2.71,high
+rent,flat,Clifton - Block 8,Clifton,94,1005.62,852.09,1203.01,200000.0,216.5,11.23,3.71,29,94,ok,Clifton,parent area,2.59,2.51,2.71,high
+rent,flat,Clifton - Block 9,Clifton,80,1083.57,945.95,1218.68,245000.0,222.0,11.72,4.57,31,80,ok,Clifton,parent area,2.59,2.51,2.71,high
+rent,flat,Creek Vista,DHA Defence,112,1012.52,956.94,1076.56,400000.0,417.0,16.0,3.76,41,112,ok,DHA Defence,parent area,3.0,2.92,3.1,high
+rent,flat,DHA Phase 2 Extension,DHA Defence,42,734.87,661.3,854.39,85000.0,111.0,10.22,6.23,28,42,ok,DHA Defence,parent area,3.0,2.92,3.1,high
+rent,flat,DHA Phase 5,DHA Defence,67,735.85,660.38,813.95,85000.0,111.0,13.16,5.97,47,67,ok,DHA Defence,parent area,3.0,2.92,3.1,high
+rent,flat,DHA Phase 6,DHA Defence,139,1041.67,874.36,1396.72,100000.0,106.0,13.14,5.52,59,139,ok,DHA Defence,parent area,3.0,2.92,3.1,high
+rent,flat,DHA Phase 7,DHA Defence,32,801.89,695.75,948.23,90000.0,116.5,11.19,5.12,18,32,noisy,DHA Defence,parent area,3.0,2.92,3.1,high
+rent,flat,DHA Phase 7 Extension,DHA Defence,55,1100.0,919.29,1319.64,100000.0,100.0,11.33,,,,,DHA Defence,parent area,3.0,2.92,3.1,high
+rent,flat,DHA Phase 8,DHA Defence,67,1311.48,1179.25,1535.9,230000.0,183.0,16.55,4.19,63,67,ok,DHA Defence,parent area,3.0,2.92,3.1,high
+rent,flat,Emaar Coral Towers,DHA Defence,84,1242.26,1092.9,1439.19,270000.0,240.0,18.92,5.12,29,84,ok,DHA Defence,parent area,3.0,2.92,3.1,high
+rent,flat,Emaar Crescent Bay,DHA Defence,129,1456.04,1300.0,1762.11,350000.0,222.0,18.8,4.71,58,129,ok,DHA Defence,parent area,3.0,2.92,3.1,high
+rent,flat,Emaar Pearl Towers,DHA Defence,108,1447.04,1311.76,1733.8,360000.0,244.0,19.16,4.41,47,108,ok,DHA Defence,parent area,3.0,2.92,3.1,high
+rent,flat,Emaar Reef Towers,DHA Defence,61,1433.82,1286.76,1726.62,350000.0,272.0,19.06,4.47,27,61,ok,DHA Defence,parent area,3.0,2.92,3.1,high
+rent,flat,Emaar The Views,DHA Defence,133,1442.79,1333.33,1640.63,300000.0,205.0,18.38,3.83,70,133,ok,DHA Defence,parent area,3.0,2.92,3.1,high
+rent,flat,Frere Town,Frere Town,43,961.54,845.85,1024.59,170000.0,194.0,10.33,4.89,15,43,noisy,Frere Town,area,2.43,2.28,2.56,medium
+rent,flat,Gulistan-e-Jauhar,Gulistan-e-Jauhar,39,485.44,339.35,568.02,65000.0,161.0,4.34,5.41,69,39,ok,Gulistan-e-Jauhar,area,2.45,2.31,2.59,high
+rent,flat,Gulshan-e-Iqbal,Gulshan-e-Iqbal Town,43,486.11,421.1,578.72,65000.0,133.0,1.32,4.0,92,43,ok,Gulshan-e-Iqbal Town,parent area,2.35,2.17,2.54,medium
+rent,flat,Khalid Bin Walid Road,Khalid Bin Walid Road,51,901.64,846.35,1007.52,180000.0,200.0,6.08,3.91,24,51,ok,Khalid Bin Walid Road,area,2.25,2.14,2.45,medium
+rent,flat,Muslim Commercial Area,DHA Defence,44,1325.38,1156.89,1700.0,70000.0,50.0,16.06,7.83,10,44,noisy,DHA Defence,parent area,3.0,2.92,3.1,high
+rent,flat,Nishat Commercial Area,DHA Defence,33,925.0,788.29,1203.01,150000.0,150.0,13.73,5.36,11,33,noisy,DHA Defence,parent area,3.0,2.92,3.1,high
+rent,flat,Scheme 33,Scheme 33,45,429.69,391.3,480.77,63000.0,134.0,6.83,4.58,171,45,ok,Scheme 33,area,2.06,1.95,2.29,medium
+rent,flat,Shaheed Millat Road,Shaheed Millat Road,97,952.38,863.31,1038.06,200000.0,211.0,5.31,3.72,44,97,ok,Shaheed Millat Road,area,2.32,2.14,2.7,medium
+rent,house,Askari 6,Cantt,92,445.0,426.67,480.0,155000.0,375.0,16.17,2.02,131,92,ok,Cantt,parent area,1.85,1.79,1.94,high
+rent,house,Bahria Town - Ali Block,Bahria Town Karachi,30,480.0,440.0,597.06,60000.0,125.0,28.09,4.38,40,30,ok,Bahria Town Karachi,parent area,1.56,1.48,1.71,high
+rent,house,Bahria Town - Precinct 10-A,Bahria Town Karachi,33,325.0,325.0,350.0,65000.0,200.0,26.69,3.59,38,33,ok,Bahria Town Karachi,parent area,1.56,1.48,1.71,high
+rent,house,Clifton - Block 5,Clifton,36,1331.82,1200.0,1500.0,700000.0,500.0,12.73,,,,,Clifton,parent area,1.75,1.67,1.99,medium
+rent,house,DHA Phase 2,DHA Defence,30,1100.0,904.17,1393.75,600000.0,600.0,10.24,3.61,16,30,noisy,DHA Defence,parent area,2.18,2.18,2.32,high
+rent,house,DHA Phase 5,DHA Defence,170,1000.0,853.34,1200.0,550000.0,500.0,13.16,3.87,115,170,ok,DHA Defence,parent area,2.18,2.18,2.32,high
+rent,house,DHA Phase 6,DHA Defence,312,1166.67,995.83,1350.34,550000.0,500.0,13.14,3.79,250,312,ok,DHA Defence,parent area,2.18,2.18,2.32,high
+rent,house,DHA Phase 7,DHA Defence,57,1040.0,928.57,1180.0,500000.0,500.0,11.19,3.52,78,57,ok,DHA Defence,parent area,2.18,2.18,2.32,high
+rent,house,DHA Phase 7 Extension,DHA Defence,66,2091.67,1900.0,2250.0,227500.0,100.0,11.33,4.37,40,66,ok,DHA Defence,parent area,2.18,2.18,2.32,high
+rent,house,DHA Phase 8,DHA Defence,252,1500.0,1250.0,2293.75,650000.0,500.0,16.55,3.27,312,252,ok,DHA Defence,parent area,2.18,2.18,2.32,high
+rent,house,Falcon Complex New Malir,Malir,104,641.43,600.0,685.71,280000.0,500.0,13.65,2.69,141,104,ok,Malir,parent area,2.78,2.63,2.84,high
+rent,house,KDA Scheme 1,KDA Scheme 1,31,1250.0,1154.76,1354.17,850000.0,650.0,4.57,3.0,16,31,noisy,,,,,,
+rent,house,PECHS,Jamshed Town,40,1316.67,1160.0,1590.91,525000.0,375.0,6.46,3.0,11,40,noisy,Jamshed Town,parent area,2.12,1.9,2.35,medium
+rent,house,PECHS Block 2,Jamshed Town,37,1400.0,1241.38,1600.0,450000.0,300.0,6.34,3.4,14,37,noisy,Jamshed Town,parent area,2.12,1.9,2.35,medium
+rent,house,PECHS Block 6,Jamshed Town,63,1600.0,1207.14,1958.33,750000.0,600.0,6.71,5.05,21,63,ok,Jamshed Town,parent area,2.12,1.9,2.35,medium
+rent,house,Saadi Town,Scheme 33,30,329.17,276.04,625.0,72500.0,120.0,9.47,2.13,56,30,ok,Scheme 33,parent area,2.67,1.9,3.43,low
+rent,house,Shahra-e-Faisal,Shahra-e-Faisal,46,1470.07,1084.82,1675.0,987500.0,875.0,6.51,,,,,,,,,,
+rent,other,DHA Phase 6,DHA Defence,50,1005.62,850.13,1435.25,285000.0,300.0,13.14,3.49,37,50,ok,,,,,,
+rent,portion,DHA Phase 5,DHA Defence,61,540.0,500.0,600.0,300000.0,500.0,13.16,,,,,DHA Defence,parent area,2.24,2.2,2.3,high
+rent,portion,DHA Phase 6,DHA Defence,218,550.0,500.0,633.33,275000.0,500.0,13.14,,,,,DHA Defence,parent area,2.24,2.2,2.3,high
+rent,portion,DHA Phase 7,DHA Defence,141,500.0,450.45,560.0,275000.0,500.0,11.19,,,,,DHA Defence,parent area,2.24,2.2,2.3,high
+rent,portion,DHA Phase 7 Extension,DHA Defence,53,590.0,540.0,700.0,270000.0,500.0,11.33,,,,,DHA Defence,parent area,2.24,2.2,2.3,high
+rent,portion,DHA Phase 8,DHA Defence,166,600.0,532.5,650.0,300000.0,500.0,16.55,,,,,DHA Defence,parent area,2.24,2.2,2.3,high
+rent,portion,Gulshan-e-Iqbal,Gulshan-e-Iqbal Town,46,428.57,380.21,494.79,132500.0,285.0,1.32,3.98,10,46,noisy,Gulshan-e-Iqbal Town,parent area,2.5,2.29,2.57,high
+rent,portion,North Nazimabad,North Nazimabad,47,383.33,318.75,435.12,160000.0,400.0,5.34,,,,,North Nazimabad,area,2.32,2.13,2.55,medium
+rent,portion,PECHS Block 2,Jamshed Town,77,900.0,788.29,1000.0,175000.0,200.0,6.34,5.89,66,77,ok,Jamshed Town,parent area,2.88,2.7,3.19,medium
+rent,portion,Scheme 33,Scheme 33,34,350.69,315.63,375.0,75000.0,220.0,6.83,,,,,Scheme 33,area,2.0,1.85,2.14,high
+sale,flat,Askari 5,Cantt,33,150150.15,147058.82,155709.34,44000000.0,289.0,9.85,3.6,33,20,ok,Cantt,parent area,1.34,1.26,1.37,high
+sale,flat,Askari 5 - Sector J,Cantt,39,166666.67,161666.67,168539.33,45000000.0,276.0,9.66,,,,,Cantt,parent area,1.34,1.26,1.37,high
+sale,flat,Askari 6,Cantt,66,129129.13,122742.63,135135.14,43250000.0,333.0,16.17,3.26,66,62,ok,Cantt,parent area,1.34,1.26,1.37,high
+sale,flat,Bahria Apartments,Bahria Town Karachi,32,81094.34,67452.83,86792.45,9200000.0,106.0,25.84,4.81,32,36,ok,Bahria Town Karachi,parent area,1.36,1.21,1.44,medium
+sale,flat,Bath Island,Bath Island,33,329341.32,295744.68,360501.57,85000000.0,250.0,11.32,3.81,33,87,ok,Bath Island,area,1.78,1.54,1.96,medium
+sale,flat,Bukhari Commercial Area,DHA Defence,49,260000.0,225000.0,290000.0,31500000.0,116.0,14.56,5.35,49,98,ok,DHA Defence,parent area,3.26,3.11,3.42,high
+sale,flat,Callachi Cooperative Housing Society,Gulshan-e-Iqbal Town,174,172998.08,156421.08,192382.41,35000000.0,197.5,2.5,5.58,174,20,ok,Gulshan-e-Iqbal Town,parent area,2.21,2.14,2.28,high
+sale,flat,Clifton - Block 2,Clifton,42,197834.74,146171.92,252636.31,53500000.0,230.5,14.22,5.46,42,61,ok,Clifton,parent area,1.86,1.7,1.95,high
+sale,flat,Clifton - Block 9,Clifton,31,284360.19,253036.44,343347.64,62500000.0,244.0,11.72,4.57,31,80,ok,Clifton,parent area,1.86,1.7,1.95,high
+sale,flat,Creek Vista,DHA Defence,41,323204.42,305023.92,337016.57,127500000.0,417.0,16.0,3.76,41,112,ok,DHA Defence,parent area,3.26,3.11,3.42,high
+sale,flat,DHA Phase 5,DHA Defence,47,148000.0,127819.55,170491.25,17500000.0,111.0,13.16,5.97,47,67,ok,DHA Defence,parent area,3.26,3.11,3.42,high
+sale,flat,DHA Phase 6,DHA Defence,59,226415.09,195000.0,257702.36,27000000.0,111.0,13.14,5.52,59,139,ok,DHA Defence,parent area,3.26,3.11,3.42,high
+sale,flat,DHA Phase 8,DHA Defence,63,376000.0,312668.21,439698.49,81000000.0,200.0,16.55,4.19,63,67,ok,DHA Defence,parent area,3.26,3.11,3.42,high
+sale,flat,Emaar Crescent Bay,DHA Defence,58,370769.37,320152.58,419428.23,75000000.0,201.0,18.8,4.71,58,129,ok,DHA Defence,parent area,3.26,3.11,3.42,high
+sale,flat,Emaar Panorama,DHA Defence,75,404530.74,388232.56,459502.34,82500000.0,206.0,18.88,,,,,DHA Defence,parent area,3.26,3.11,3.42,high
+sale,flat,Emaar Pearl Towers,DHA Defence,47,393835.62,370879.12,413948.07,99000000.0,272.0,19.16,4.41,47,108,ok,DHA Defence,parent area,3.26,3.11,3.42,high
+sale,flat,Emaar The Views,DHA Defence,70,451755.55,410991.16,486651.92,93600000.0,206.0,18.38,3.83,70,133,ok,DHA Defence,parent area,3.26,3.11,3.42,high
+sale,flat,Gulistan-e-Jauhar,Gulistan-e-Jauhar,69,107638.89,89820.36,143442.62,16000000.0,156.0,4.34,5.41,69,39,ok,Gulistan-e-Jauhar,area,1.85,1.78,1.98,high
+sale,flat,Gulshan-e-Iqbal,Gulshan-e-Iqbal Town,92,145904.26,117385.42,165336.88,20900000.0,150.0,1.32,4.0,92,43,ok,Gulshan-e-Iqbal Town,parent area,2.21,2.14,2.28,high
+sale,flat,Gulshan-e-Iqbal - Block 13-D2,Gulshan-e-Iqbal Town,32,114450.45,98685.9,124166.76,16000000.0,156.0,1.79,,,,,Gulshan-e-Iqbal Town,parent area,2.21,2.14,2.28,high
+sale,flat,Gulshan-e-Iqbal Town,Gulshan-e-Iqbal Town,35,135135.14,115600.33,156026.65,14800000.0,121.0,2.86,5.6,35,19,noisy,Gulshan-e-Iqbal Town,area,2.21,2.14,2.28,high
+sale,flat,Gulzar-e-Hijri,Scheme 33,52,110384.05,99590.16,131164.89,13000000.0,122.0,5.6,5.18,52,19,noisy,Scheme 33,parent area,2.12,2.03,2.22,high
+sale,flat,HMR Waterfront,DHA Defence,163,377528.09,363947.32,397078.94,62000000.0,160.0,18.98,,,,,DHA Defence,parent area,3.26,3.11,3.42,high
+sale,flat,Ittehad Commercial Area,DHA Defence,32,271907.22,243264.99,293887.05,32500000.0,114.0,13.37,5.02,32,19,noisy,DHA Defence,parent area,3.26,3.11,3.42,high
+sale,flat,Jinnah Avenue,Jinnah Avenue,35,130331.75,118434.68,147242.27,26500000.0,200.0,8.97,4.33,35,12,noisy,Jinnah Avenue,area,2.09,1.88,2.22,medium
+sale,flat,Naya Nazimabad,Naya Nazimabad,99,139175.26,129496.4,152198.47,21600000.0,140.0,7.36,5.58,99,15,noisy,,,,,,
+sale,flat,North Karachi,North Karachi,51,74358.97,67314.42,83489.36,6500000.0,83.0,6.41,,,,,North Karachi,area,1.66,1.6,1.76,high
+sale,flat,North Nazimabad,North Nazimabad,56,118503.12,92684.51,150150.6,13500000.0,111.0,5.34,5.25,56,19,noisy,North Nazimabad,area,2.35,2.22,2.45,high
+sale,flat,North Nazimabad - Block F,North Nazimabad,30,179977.73,157657.66,198564.35,32500000.0,183.5,4.59,4.65,30,19,noisy,North Nazimabad,parent area,2.35,2.22,2.45,high
+sale,flat,Scheme 33,Scheme 33,171,112612.61,95156.25,133958.07,13000000.0,128.0,6.83,4.58,171,45,ok,Scheme 33,area,2.12,2.03,2.22,high
+sale,flat,Shaheed Millat Road,Shaheed Millat Road,44,307027.03,272691.47,337268.45,68450000.0,222.0,5.31,3.72,44,97,ok,Shaheed Millat Road,area,2.23,2.14,2.4,medium
+sale,house,Askari 6,Cantt,131,265000.0,248000.0,273333.33,83000000.0,300.0,16.17,2.02,131,92,ok,Cantt,parent area,1.83,1.78,1.86,high
+sale,house,Bahria Hills,Bahria Town Karachi,37,140000.0,120000.0,145000.0,70000000.0,500.0,26.01,,,,,Bahria Town Karachi,parent area,1.47,1.42,1.53,high
+sale,house,Bahria Sports City,Bahria Town Karachi,42,61857.14,54285.71,63642.86,21650000.0,350.0,36.51,3.05,42,26,ok,Bahria Town Karachi,parent area,1.47,1.42,1.53,high
+sale,house,Bahria Town - Ali Block,Bahria Town Karachi,40,131600.0,120000.0,141000.0,17000000.0,125.0,28.09,4.38,40,30,ok,Bahria Town Karachi,parent area,1.47,1.42,1.53,high
+sale,house,Bahria Town - Precinct 1,Bahria Town Karachi,36,145220.59,119944.85,163702.21,39000000.0,272.0,23.86,4.25,36,24,ok,Bahria Town Karachi,parent area,1.47,1.42,1.53,high
+sale,house,Bahria Town - Precinct 10-A,Bahria Town Karachi,38,108500.0,105000.0,110750.0,21700000.0,200.0,26.69,3.59,38,33,ok,Bahria Town Karachi,parent area,1.47,1.42,1.53,high
+sale,house,Bahria Town - Precinct 11-A,Bahria Town Karachi,33,105263.16,100000.0,125000.0,20500000.0,200.0,27.51,3.73,33,12,noisy,Bahria Town Karachi,parent area,1.47,1.42,1.53,high
+sale,house,Bahria Town - Precinct 31,Bahria Town Karachi,40,70212.77,65425.53,74468.09,16000000.0,235.0,34.15,2.91,40,12,noisy,Bahria Town Karachi,parent area,1.47,1.42,1.53,high
+sale,house,Bahria Town - Precinct 8,Bahria Town Karachi,34,136933.82,123621.32,151683.82,37750000.0,272.0,26.6,4.03,34,15,noisy,Bahria Town Karachi,parent area,1.47,1.42,1.53,high
+sale,house,Capital Cooperative Housing Society,Scheme 33,61,250000.0,237083.33,295833.33,56900000.0,240.0,6.63,,,,,Scheme 33,parent area,2.09,1.97,2.18,high
+sale,house,DHA Phase 4,DHA Defence,54,412500.0,333333.33,483333.33,135000000.0,300.0,11.15,3.64,54,22,ok,DHA Defence,parent area,2.0,1.88,2.05,high
+sale,house,DHA Phase 5,DHA Defence,115,310000.0,269730.54,373168.32,180000000.0,515.0,13.16,3.87,115,170,ok,DHA Defence,parent area,2.0,1.88,2.05,high
+sale,house,DHA Phase 6,DHA Defence,250,368933.93,320000.0,432126.87,195000000.0,500.0,13.14,3.79,250,312,ok,DHA Defence,parent area,2.0,1.88,2.05,high
+sale,house,DHA Phase 7,DHA Defence,78,355000.0,320000.0,450000.0,165000000.0,500.0,11.19,3.52,78,57,ok,DHA Defence,parent area,2.0,1.88,2.05,high
+sale,house,DHA Phase 7 Extension,DHA Defence,40,575000.0,537500.0,625000.0,68250000.0,100.0,11.33,4.37,40,66,ok,DHA Defence,parent area,2.0,1.88,2.05,high
+sale,house,DHA Phase 8,DHA Defence,312,550000.0,464884.62,676250.0,270000000.0,500.0,16.55,3.27,312,252,ok,DHA Defence,parent area,2.0,1.88,2.05,high
+sale,house,Falcon Complex New Malir,Malir,141,285714.29,270000.0,308571.43,126000000.0,500.0,13.65,2.69,141,104,ok,Malir,parent area,2.57,2.42,2.64,high
+sale,house,Federal B Area,Federal B Area,60,308333.33,250000.0,355384.62,47000000.0,120.0,2.04,4.13,60,11,noisy,Federal B Area,area,2.23,2.09,2.4,high
+sale,house,Gulistan-e-Jauhar,Gulistan-e-Jauhar,41,233333.33,200000.0,270000.0,47500000.0,200.0,4.34,4.49,41,14,noisy,Gulistan-e-Jauhar,area,1.88,1.77,1.97,high
+sale,house,Gulshan-e-Maymar,Gadap Town,31,175000.0,134375.0,187500.0,38000000.0,240.0,11.76,,,,,,,,,,
+sale,house,Naya Nazimabad,Naya Nazimabad,49,329166.67,300751.88,366666.67,42500000.0,120.0,7.36,3.95,49,13,noisy,Naya Nazimabad,area,4.51,4.29,4.75,high
+sale,house,North Karachi,North Karachi,64,242708.33,223958.33,291041.67,30250000.0,120.0,6.41,,,,,North Karachi,area,2.01,1.95,2.16,high
+sale,house,North Nazimabad,North Nazimabad,63,229166.67,193366.59,275000.0,60000000.0,240.0,5.34,4.8,63,21,ok,North Nazimabad,area,1.92,1.74,2.06,medium
+sale,house,Saadi Garden,Scheme 33,30,169791.67,154166.67,207291.67,23000000.0,120.0,11.48,,,,,Scheme 33,parent area,2.09,1.97,2.18,high
+sale,house,Saadi Town,Scheme 33,56,185416.67,162500.0,204166.67,26750000.0,120.0,9.47,2.13,56,30,ok,Scheme 33,parent area,2.09,1.97,2.18,high
+sale,house,Saima Villas,Karachi Motorway,30,130625.0,125000.0,146875.0,20250000.0,160.0,11.62,,,,,,,,,,
+sale,house,Scheme 33,Scheme 33,67,195833.33,133333.33,227083.33,27000000.0,120.0,6.83,3.17,67,24,ok,Scheme 33,area,2.09,1.97,2.18,high
+sale,other,DHA Phase 6,DHA Defence,37,346153.85,262762.76,420000.0,155000000.0,500.0,13.14,3.49,37,50,ok,,,,,,
+sale,plot,Ali Garh Society,Scheme 33,46,70833.33,62500.0,97812.5,30950000.0,400.0,8.76,,,,,,,,,,
+sale,plot,Ali Garh Society - Sector 5A,Scheme 33,32,60000.0,51250.0,62812.5,24100000.0,400.0,7.06,,,,,,,,,,
+sale,plot,Andaleeb Cooperative Housing Society,Scheme 33,64,150000.0,137384.26,158333.33,19000000.0,120.0,9.2,,,,,,,,,,
+sale,plot,Bahria Golf City,Bahria Town Karachi,44,19500.0,14750.0,21508.93,12500000.0,500.0,24.86,,,,,,,,,,
+sale,plot,Bahria Hills,Bahria Town Karachi,33,33000.0,29400.0,36000.0,17000000.0,500.0,26.01,,,,,,,,,,
+sale,plot,Bahria Paradise,Bahria Town Karachi,37,18000.0,16800.0,21400.0,6500000.0,272.0,30.31,,,,,,,,,,
+sale,plot,Bahria Town - Ali Block,Bahria Town Karachi,63,44000.0,38400.0,48000.0,5500000.0,125.0,28.09,,,,,,,,,,
+sale,plot,Bahria Town - Precinct 1,Bahria Town Karachi,35,53308.82,47794.12,55941.18,14000000.0,272.0,23.86,,,,,,,,,,
+sale,plot,Bahria Town - Precinct 15,Bahria Town Karachi,49,28787.88,20000.0,34400.0,3700000.0,125.0,29.15,,,,,,,,,,
+sale,plot,Bahria Town - Precinct 16,Bahria Town Karachi,40,23713.24,22000.0,25735.29,6400000.0,272.0,27.77,,,,,,,,,,
+sale,plot,Bahria Town - Precinct 17,Bahria Town Karachi,32,30000.0,27900.0,34150.0,15450000.0,500.0,26.6,,,,,,,,,,
+sale,plot,Bahria Town - Precinct 6,Bahria Town Karachi,35,31250.0,27786.76,33911.76,8500000.0,272.0,25.39,,,,,,,,,,
+sale,plot,Bahria Town - Precinct 8,Bahria Town Karachi,46,37213.52,31250.0,42279.41,10000000.0,272.0,26.6,,,,,,,,,,
+sale,plot,Bahria Town Karachi,Bahria Town Karachi,185,19000.0,14400.0,24000.0,6700000.0,500.0,29.75,,,,,,,,,,
+sale,plot,DHA City - Sector 10,Karachi Motorway,37,23000.0,21000.0,26000.0,12000000.0,500.0,36.51,,,,,,,,,,
+sale,plot,DHA City - Sector 11,Karachi Motorway,43,21000.0,18000.0,27000.0,10000000.0,500.0,36.71,,,,,,,,,,
+sale,plot,DHA City - Sector 12,Karachi Motorway,90,20000.0,19200.0,23000.0,8500000.0,500.0,39.76,,,,,,,,,,
+sale,plot,DHA City - Sector 13,Karachi Motorway,75,21600.0,19200.0,24000.0,4400000.0,200.0,37.9,,,,,,,,,,
+sale,plot,DHA City - Sector 14,Karachi Motorway,65,25000.0,22000.0,28800.0,3500000.0,125.0,39.05,,,,,,,,,,
+sale,plot,DHA City - Sector 15,Karachi Motorway,31,22400.0,18000.0,29500.0,10500000.0,500.0,40.35,,,,,,,,,,
+sale,plot,DHA City - Sector 16,Karachi Motorway,39,32500.0,26000.0,38125.0,27500000.0,1000.0,42.06,,,,,,,,,,
+sale,plot,DHA City - Sector 2,Karachi Motorway,49,35000.0,31666.67,37333.33,10500000.0,300.0,37.41,,,,,,,,,,
+sale,plot,DHA City - Sector 3,Karachi Motorway,48,42000.0,35375.0,45000.0,18550000.0,500.0,38.87,,,,,,,,,,
+sale,plot,DHA City - Sector 3C,Karachi Motorway,37,38000.0,36750.0,40000.0,7400000.0,200.0,40.21,,,,,,,,,,
+sale,plot,DHA City - Sector 3D,Karachi Motorway,30,44000.0,40000.0,45400.0,5500000.0,125.0,39.79,,,,,,,,,,
+sale,plot,DHA City - Sector 3E,Karachi Motorway,33,33600.0,32000.0,35200.0,4200000.0,125.0,40.74,,,,,,,,,,
+sale,plot,DHA City - Sector 4,Karachi Motorway,58,31666.67,28750.0,35000.0,10000000.0,300.0,36.03,,,,,,,,,,
+sale,plot,DHA City - Sector 5,Karachi Motorway,50,29000.0,27250.0,38875.0,14500000.0,500.0,37.25,,,,,,,,,,
+sale,plot,DHA City - Sector 6,Karachi Motorway,140,27200.0,25600.0,29000.0,4000000.0,125.0,40.03,,,,,,,,,,
+sale,plot,DHA City - Sector 7,Karachi Motorway,91,29500.0,27000.0,32500.0,15000000.0,500.0,36.51,,,,,,,,,,
+sale,plot,DHA City - Sector 9,Karachi Motorway,77,24000.0,22000.0,25600.0,6000000.0,300.0,40.01,,,,,,,,,,
+sale,plot,DHA City Karachi,Karachi Motorway,100,30000.0,23000.0,38187.5,11500000.0,500.0,32.62,,,,,,,,,,
+sale,plot,DHA Phase 5,DHA Defence,45,250000.0,220000.0,275000.0,140000000.0,500.0,13.16,,,,,,,,,,
+sale,plot,DHA Phase 6,DHA Defence,111,260000.0,225000.0,308903.9,220000000.0,1000.0,13.14,,,,,,,,,,
+sale,plot,DHA Phase 7 Extension,DHA Defence,57,383333.33,190000.0,435000.0,55000000.0,150.0,11.33,,,,,,,,,,
+sale,plot,DHA Phase 8,DHA Defence,395,250000.0,210105.11,300000.0,145000000.0,500.0,16.55,,,,,,,,,,
+sale,plot,DHA Phase 8 - Zone A,DHA Defence,72,312500.0,275000.0,350000.0,300000000.0,1000.0,15.18,,,,,,,,,,
+sale,plot,DHA Phase 8 - Zone B,DHA Defence,67,300000.0,270000.0,340000.0,150000000.0,500.0,14.94,,,,,,,,,,
+sale,plot,DHA Phase 8 - Zone C,DHA Defence,60,199500.0,185000.0,220000.0,131250000.0,500.0,17.75,,,,,,,,,,
+sale,plot,DHA Phase 8 - Zone D,DHA Defence,62,205000.0,180000.0,228750.0,112500000.0,500.0,18.13,,,,,,,,,,
+sale,plot,DHA Phase 8 - Zone E,DHA Defence,91,250000.0,239000.0,280000.0,210000000.0,1000.0,17.03,,,,,,,,,,
+sale,plot,DHA Phase 8 Extension,DHA Defence,66,216666.67,175250.0,228333.33,72250000.0,300.0,17.42,,,,,,,,,,
+sale,plot,Falaknaz Dreams,Malir,32,37916.67,35181.72,51250.0,6600000.0,120.0,15.02,,,,,,,,,,
+sale,plot,Faridi Niazi Society,Scheme 33 - Sector 20-A,38,92708.33,77604.17,111250.0,17350000.0,240.0,8.33,,,,,,,,,,
+sale,plot,Federal Government Employees Housing Foundation,Scheme 33,31,104166.67,74764.03,140250.81,20000000.0,201.0,6.85,,,,,,,,,,
+sale,plot,Gandhara Society,Scheme 33 - Sector 21-A,65,135416.67,106250.0,154166.67,28500000.0,240.0,8.47,,,,,,,,,,
+sale,plot,Garden City,Gadap Town,60,40000.0,34875.0,45000.0,10000000.0,240.0,14.13,,,,,,,,,,
+sale,plot,Gulshan-e-Maymar,Gadap Town,83,70000.0,54070.46,81875.0,19500000.0,400.0,11.76,,,,,,,,,,
+sale,plot,Gulshan-e-Maymar - Sector Q,Gadap Town,33,75000.0,70833.33,77500.0,10500000.0,120.0,13.43,,,,,,,,,,
+sale,plot,Gulshan-e-Maymar - Sector W,Gadap Town,30,65476.19,56785.71,78990.93,34500000.0,600.0,11.73,,,,,,,,,,
+sale,plot,Gulshan-e-Mehran,Gadap Town,130,28333.33,23750.0,36666.67,8500000.0,270.0,12.39,,,,,,,,,,
+sale,plot,Gulshan-e-Mehran - Block 1C,Gadap Town,43,39583.33,28916.67,47395.83,9500000.0,240.0,12.59,,,,,,,,,,
+sale,plot,Gulshan-e-Roomi,Faisal Cantonment,94,93984.96,87500.0,100000.0,13000000.0,127.0,8.4,,,,,,,,,,
+sale,plot,Hansa Society,Scheme 33,37,150000.0,133333.33,162500.0,20000000.0,120.0,8.38,,,,,,,,,,
+sale,plot,Malir Town Residency,Malir,42,40000.0,33437.5,47500.0,3925000.0,92.0,14.58,,,,,,,,,,
+sale,plot,Meerut Society,Scheme 33,100,97500.0,87875.0,116666.67,35850000.0,400.0,8.86,,,,,,,,,,
+sale,plot,Naya Nazimabad,Naya Nazimabad,179,195833.33,133333.33,227395.83,27500000.0,120.0,7.36,,,,,,,,,,
+sale,plot,Naya Nazimabad - Block A,Naya Nazimabad,35,258333.33,233333.33,270833.33,40000000.0,160.0,7.84,,,,,,,,,,
+sale,plot,Naya Nazimabad - Block C,Naya Nazimabad,67,241875.0,217708.33,254166.67,35000000.0,160.0,8.99,,,,,,,,,,
+sale,plot,Naya Nazimabad - Block D,Naya Nazimabad,92,231250.0,225000.0,237656.25,37000000.0,160.0,9.37,,,,,,,,,,
+sale,plot,Naya Nazimabad - Block M,Naya Nazimabad,78,141666.67,125000.0,154166.67,17000000.0,120.0,8.82,,,,,,,,,,
+sale,plot,North Town Residency,Gadap Town,117,60000.0,52500.0,68750.0,5800000.0,120.0,11.01,,,,,,,,,,
+sale,plot,PIA Society,Scheme 33,48,94791.67,91250.0,116666.67,22500000.0,240.0,8.82,,,,,,,,,,
+sale,plot,Pak Ideal Cooperative Housing Society,Pak Ideal Cooperative Housing Society,40,111250.0,98958.33,150000.0,48000000.0,516.5,7.59,,,,,,,,,,
+sale,plot,Pakistan Audit Department Society,Scheme 33,33,135000.0,125000.0,166666.67,32000000.0,240.0,5.36,,,,,,,,,,
+sale,plot,Pakistan Merchant Navy Society,Scheme 33,42,128125.0,106458.33,167625.0,60000000.0,600.0,5.01,,,,,,,,,,
+sale,plot,Pir Ahmed Zaman Town,Gadap Town,32,65000.0,47812.5,86250.0,10950000.0,120.0,11.26,,,,,,,,,,
+sale,plot,Pir Ahmed Zaman Town - Block 1,Gadap Town,37,89166.67,83333.33,94166.67,10800000.0,120.0,10.53,,,,,,,,,,
+sale,plot,Pir Ahmed Zaman Town - Block 2,Gadap Town,30,64583.33,50312.5,68750.0,18800000.0,240.0,10.89,,,,,,,,,,
+sale,plot,Pir Ahmed Zaman Town - Block 3,Gadap Town,58,58333.33,45833.33,62500.0,9500000.0,180.0,11.32,,,,,,,,,,
+sale,plot,Pir Ahmed Zaman Town - Block 4,Gadap Town,37,75000.0,48333.33,81666.67,11600000.0,143.0,10.76,,,,,,,,,,
+sale,plot,Pir Gul Hassan Town,Scheme 33,121,35000.0,25833.33,48333.33,6700000.0,120.0,10.16,,,,,,,,,,
+sale,plot,Radio Pakistan Employees Cooperative Society,Scheme 33,55,120833.33,106250.0,125000.0,15000000.0,120.0,9.24,,,,,,,,,,
+sale,plot,Saadi Garden,Scheme 33,73,70833.33,66666.67,86666.67,10500000.0,120.0,11.48,,,,,,,,,,
+sale,plot,Saadi Garden - Block 2,Scheme 33,45,73333.33,66666.67,80833.33,9500000.0,120.0,11.36,,,,,,,,,,
+sale,plot,Saadi Garden - Block 3,Scheme 33,35,75000.0,66666.67,82500.0,9500000.0,120.0,11.36,,,,,,,,,,
+sale,plot,Saadi Garden - Block 5,Scheme 33,30,87500.0,83333.33,91666.67,10700000.0,120.0,10.68,,,,,,,,,,
+sale,plot,Saadi Town,Scheme 33,35,89583.33,73958.33,100000.0,16500000.0,146.0,9.47,,,,,,,,,,
+sale,plot,Sachal Sarmast Society,Scheme 33,58,39375.0,35584.29,44312.34,5750000.0,120.0,6.2,,,,,,,,,,
+sale,plot,Sadaf Cooperative Housing Society,Scheme 33,30,109375.0,97500.0,137291.67,19500000.0,200.0,4.77,,,,,,,,,,
+sale,plot,Sahafee Society,Scheme 33,34,75000.0,64895.83,78125.0,10100000.0,120.0,6.53,,,,,,,,,,
+sale,plot,Scheme 33,Scheme 33,322,82500.0,65000.0,109739.71,16000000.0,200.0,6.83,,,,,,,,,,
+sale,plot,Scheme 33 - Sector 17-A,Scheme 33,30,150000.0,138750.0,182291.67,44500000.0,240.0,5.63,,,,,,,,,,
+sale,plot,Scheme 33 - Sector 27-A,Scheme 33,57,63333.33,58333.33,67500.0,13500000.0,120.0,8.6,,,,,,,,,,
+sale,plot,Scheme 33 - Sector 51-A,Scheme 33 - Sector 51-A,37,58333.33,54166.67,79166.67,7000000.0,120.0,9.96,,,,,,,,,,
+sale,plot,Scheme 33 - Sector 52-A,Scheme 33 - Sector 52-A,43,83333.33,67708.33,110416.67,16000000.0,200.0,10.23,,,,,,,,,,
+sale,plot,Sector 25-A - Karachi Bar Association Cooperative Housing Society,Scheme 33,43,110416.67,106250.0,114583.33,26500000.0,240.0,7.47,,,,,,,,,,
+sale,plot,Sector 31 - Punjabi Saudagar City Phase 2,Scheme 33,61,141666.67,137500.0,145833.33,17500000.0,120.0,8.28,,,,,,,,,,
+sale,plot,Sector 32 - Punjabi Saudagar City Phase 1,Scheme 33,31,137500.0,133750.0,145833.33,16500000.0,120.0,8.67,,,,,,,,,,
+sale,portion,PECHS Block 2,Jamshed Town,66,183333.33,149679.49,223269.23,42500000.0,200.0,6.34,5.89,66,77,ok,Jamshed Town,parent area,1.57,1.46,1.71,medium
