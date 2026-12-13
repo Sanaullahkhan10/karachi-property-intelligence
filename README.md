@@ -254,7 +254,7 @@ Try the example searches: `python src/run_search_demo.py`
 - A rule based parser reads money (lakh, crore), sizes (sq yd, sq ft), purpose, property type, area names and needs. An unclear place or a missing budget stops the search instead of being guessed.
 - Areas whose lower quartile price is above the budget are left out.
 - The default order is the estimated number of listings priced from 70 to 100 percent of the budget, worked out from each area's price quartiles and listing count.
-- A need named in the search (low price, rental yield, price growth, central location) is added to that order.
+- A need named in the search (low price, rental yield, price growth, central location) is combined with that order and gets twice its weight.
 - A separate function finds similar areas from price per sq yd, typical size and distance to the city centre.
 
 ### Offline evaluation
@@ -272,7 +272,7 @@ The first design did worse than simply listing the areas with the most listings,
 - Without a size: hit at 3 is 54.8 for the default order and 47.9 for popularity (higher in 5 of 6 groups).
 
 ### Variety of results
-Coverage is the share of areas that appear at least once across nine budgets. Parent mix is the share of different parent societies inside one list.
+Coverage is the share of areas that appear at least once across nine budgets. Parent mix is the share of different parent societies inside one list. Values are averages over the groups. Rent portion has only 9 areas, so the top 10 columns average five groups, not six.
 
 | Order | Coverage, top 3 | Coverage, top 10 | Parent mix, top 3 | Parent mix, top 10 |
 |---|---|---|---|---|
@@ -289,7 +289,7 @@ The default order shows many more areas than the popularity order, but one list 
 - Price per sq yd usually falls as size grows, so estimates for unusual sizes are less reliable.
 - Similar areas use three numbers and have not been evaluated.
 - Listing titles are not used (no text similarity such as TF-IDF): the recommender works only on area aggregates.
-- Marla and kanal sizes in a search are not converted.
+- Marla and kanal sizes in a search are not converted, and the number of bedrooms is not used.
 
-Full tables: reports/availability_eval.csv, reports/diversity_eval.csv and reports/recommender_eval.csv (first design).
+Full tables: reports/availability_eval.csv (in it, recommender means the first design and matching means the default), reports/diversity_eval.csv and reports/recommender_eval.csv (first design on an earlier split, so its numbers differ).
 <!-- recommender:end -->
