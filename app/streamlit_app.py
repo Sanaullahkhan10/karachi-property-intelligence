@@ -1,0 +1,22 @@
+"""KHI Atlas: entry point of the Streamlit app."""
+import sys
+from pathlib import Path
+
+import streamlit as st
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+st.set_page_config(page_title="KHI Atlas", page_icon=":material/map:", layout="wide")
+
+page = st.navigation(
+    [st.Page("views/overview.py", title="Overview", icon=":material/dashboard:", default=True)]
+)
+
+st.sidebar.markdown("### KHI Atlas")
+st.sidebar.caption("Real estate intelligence for Karachi")
+st.sidebar.caption(
+    "Asking prices from a listing snapshot of 2026-12-08, not sale prices. "
+    "The license of this snapshot is unverified. Rent is assumed to be monthly."
+)
+
+page.run()
