@@ -57,6 +57,67 @@ def no_result(status, message, parsed, searched="nothing searched"):
     return SearchResult(status, message, parsed, searched, notes=notes)
 
 
+def format_pkr(amount):
+    """Whole PKR with thousand separators, rounded half up."""
+    return "PKR " + format(int(amount + 0.5), ",")
+
+
+def closest_to_budget(group, size_sq_yd=None):
+    """Find the area with the lowest low-end price, or None when no numbers exist.
+
+    Low-end price = p25 price per sq yd x size (user size, else area typical size).
+    """
+    best = None
+    for _, row in group.iterrows():
+        per_yd = row["p25_price_per_sq_yd"]
+        size = size_sq_yd if size_sq_yd else row["median_area_sq_yd"]
+        # A missing number (NaN) is never above zero, so that area is skipped
+        if not (per_yd > 0 and size > 0):
+            continue
+        low_price = per_yd * size
+        if best is None or low_price < best["low_price"]:
+            best = {
+                "area": row["area"],
+                "low_price": low_price,
+                "size": size,
+                "per_yd": per_yd,
+            }
+    return best
+
+
+def no_match_message(parsed, label, searched, group):
+    """Explain a budget below every area and name the closest area when possible."""
+    message = (
+        "The budget is below the lowest typical price in the searched areas ("
+        + label
+        + "; searched: "
+        + searched
+        + ")."
+    )
+    best = closest_to_budget(group, parsed.size_sq_yd)
+    # Add detail only if the closest price is above budget, as the ranking says
+    if best is None or best["low_price"] <= parsed.budget_pkr:
+        return message
+    period = " per month" if parsed.purpose == "rent" else ""
+    sq_yd_affordable = parsed.budget_pkr / best["per_yd"]
+    return (
+        message
+        + " Closest: "
+        + best["area"]
+        + ", about "
+        + format_pkr(best["low_price"])
+        + period
+        + " for "
+        + str(int(best["size"] + 0.5))
+        + " sq yd. Your budget of "
+        + format_pkr(parsed.budget_pkr)
+        + period
+        + " buys about "
+        + str(int(sq_yd_affordable + 0.5))
+        + " sq yd there at its low-end price per sq yd."
+    )
+
+
 def search_areas(text, profiles, top_n=10):
     """Parse one search text and rank the areas that fit it. Returns a SearchResult."""
     area_roots = dict(zip(profiles["area"], profiles["area_root"]))
@@ -83,7 +144,8 @@ def search_areas(text, profiles, top_n=10):
 
     same_purpose = pool["purpose"] == parsed.purpose
     same_type = pool["type_group"] == parsed.type_group
-    if pool[same_purpose & same_type].empty:
+    group = pool[same_purpose & same_type]
+    if group.empty:
         message = "No area statistics for " + label + " (searched: " + searched + ")."
         return no_result(NO_DATA, message, parsed, searched)
 
@@ -98,13 +160,7 @@ def search_areas(text, profiles, top_n=10):
         top_n=top_n,
     )
     if ranked.empty:
-        message = (
-            "The budget is below the lower price range of every area ("
-            + label
-            + "; searched: "
-            + searched
-            + ")."
-        )
+        message = no_match_message(parsed, label, searched, group)
         return no_result(NO_MATCH, message, parsed, searched)
 
     message = "Top areas (" + label + "; searched: " + searched + ")."

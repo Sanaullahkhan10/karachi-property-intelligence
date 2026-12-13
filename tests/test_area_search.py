@@ -99,6 +99,8 @@ def test_budget_below_every_area_gives_no_match():
     result = search_areas("flat for sale in zorbia under 10 lakh", make_profiles())
     assert result.status == "no_match"
     assert result.results.empty
+    assert "searched areas" in result.message
+    assert "Closest:" in result.message
 
 
 def test_stated_needs_and_size_reach_the_recommender():
