@@ -515,6 +515,135 @@ a {
   color: #ffffff;
 }
 
+/* Site menu */
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.2rem;
+  margin-left: auto;
+}
+
+.site-nav a {
+  padding: 0.35rem 0;
+  color: #ffffff;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  border-bottom-color: #ffffff;
+}
+
+/* Budget explorer */
+
+.amount-row {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 24rem;
+}
+
+.amount-row .search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.amount-row select.search-input {
+  flex: 0 0 8.5rem;
+  width: auto;
+}
+
+.results {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: rank;
+}
+
+.result {
+  position: relative;
+  padding: 1rem 1rem 1.1rem 3.2rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--teal);
+  border-radius: 6px;
+  counter-increment: rank;
+}
+
+.result::before {
+  content: counter(rank);
+  position: absolute;
+  left: 0.9rem;
+  top: 0.95rem;
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--sea);
+}
+
+.result-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.result-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.fit {
+  padding: 0.1rem 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.fit-tight {
+  background: #fff4d6;
+  border-color: #e3c675;
+}
+
+.fit-fits {
+  background: #dff0f1;
+  border-color: #7fb7bb;
+}
+
+.fit-comfortable {
+  background: #e0f0e4;
+  border-color: #86b894;
+}
+
+.result-facts {
+  margin: 0;
+}
+
+.result-fact {
+  margin-bottom: 0.45rem;
+}
+
+.result-fact dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.result-fact dd {
+  margin: 0;
+}
+
+@media (min-width: 960px) {
+  .results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 /* Wider screens */
 
 @media (min-width: 960px) {

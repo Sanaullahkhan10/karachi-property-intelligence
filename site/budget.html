@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KHI Atlas: what can my budget buy in Karachi?</title>
+  <meta name="description" content="Enter a budget and see which Karachi areas fit it, how many square yards it buys and how many listings are close to it.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5f58'/%3E%3Ccircle cx='16' cy='13' r='6' fill='%23ffffff'/%3E%3Cpath d='M16 28 L9.5 18 H22.5 Z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#budget-tool">Skip to the budget tool</a>
+
+  <header class="site-header">
+    <p class="brand">KHI Atlas</p>
+    <p class="tagline">Real estate intelligence for Karachi</p>
+    <nav class="site-nav" aria-label="Pages">
+      <a href="index.html">Price map</a>
+      <a href="budget.html" aria-current="page">Budget explorer</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>What can my budget buy in Karachi?</h1>
+      <p class="intro-text">
+        Enter what you can pay. You will see the areas where your budget reaches the usual
+        price, and how much space it buys.
+      </p>
+    </section>
+
+    <section id="budget-tool" class="tool" aria-labelledby="budget-title">
+      <h2 id="budget-title" class="visually-hidden">Budget explorer</h2>
+
+      <noscript>
+        <p class="message">This tool needs JavaScript. Please turn it on and reload the page.</p>
+      </noscript>
+
+      <div class="controls">
+        <div class="control-group">
+          <p id="purpose-label" class="control-label">I want to</p>
+          <div id="purpose-buttons" class="segmented" role="group" aria-labelledby="purpose-label"></div>
+        </div>
+        <div class="control-group">
+          <p id="type-label" class="control-label">Type of property</p>
+          <div id="type-buttons" class="chips" role="group" aria-labelledby="type-label"></div>
+        </div>
+        <div class="control-group">
+          <label id="amount-label" for="amount" class="control-label">My budget</label>
+          <div class="amount-row">
+            <input id="amount" class="search-input" type="text" inputmode="decimal" autocomplete="off" aria-describedby="amount-note">
+            <select id="amount-unit" class="search-input" aria-label="Unit of the budget">
+              <option value="thousand">Thousand</option>
+              <option value="lakh">Lakh</option>
+              <option value="crore">Crore</option>
+            </select>
+          </div>
+          <p id="amount-note" class="search-note" role="status"></p>
+        </div>
+        <div class="control-group">
+          <label for="size" class="control-label">Size I want (optional)</label>
+          <div class="amount-row">
+            <input id="size" class="search-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Leave empty for typical size" aria-describedby="size-note">
+            <select id="size-unit" class="search-input" aria-label="Unit of the size">
+              <option value="sqyd">sq yd</option>
+              <option value="sqft">sq ft</option>
+            </select>
+          </div>
+          <p id="size-note" class="search-note" role="status"></p>
+        </div>
+      </div>
+
+      <p id="status" class="status" role="status">Loading the data.</p>
+
+      <ol id="results" class="results" aria-label="Areas that fit the budget, most listings close to the budget first"></ol>
+      <p><button id="more" class="link-button" type="button" hidden>Show more areas</button></p>
+    </section>
+
+    <section class="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">How to read the results</h2>
+      <ul>
+        <li>Areas are listed from the most listings close to your budget to the fewest. Close means priced from 70 to 100 percent of your budget.</li>
+        <li>The number of close listings is an estimate from the usual price range of the area. It is not a count of listings you can open today.</li>
+        <li>The usual price range runs from the lower quarter to the upper quarter of asking prices for the size used. Tight fit means your budget is below the middle price. Fits well means it is above the middle price but below the top of the range. Comfortable means it is above the top of the range.</li>
+        <li>Areas where your budget is below the bottom of the usual range are left out. Areas with fewer than 30 listings are never shown.</li>
+        <li>Without a size, each area uses its own typical size. With a size, every area uses your size, so it is a fair comparison.</li>
+        <li>These are asking prices, not the prices that buyers finally paid. Rent is read as rent for one month.</li>
+        <li>Your budget and size stay in your browser. Nothing is sent anywhere.</li>
+      </ul>
+      <p id="data-note" class="data-note"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>KHI Atlas is a portfolio project. Its code is on <a href="https://github.com/Sanaullahkhan10/karachi-property-intelligence">GitHub</a>.</p>
+  </footer>
+
+  <script src="js/khi_logic.js"></script>
+  <script src="js/budget_logic.js"></script>
+  <script src="js/budget_page.js"></script>
+</body>
+</html>
