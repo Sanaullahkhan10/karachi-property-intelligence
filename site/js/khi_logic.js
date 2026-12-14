@@ -141,6 +141,19 @@
     return COLORS[slot];
   }
 
+  // Two money amounts as one range. When both use the same unit, name it once:
+  // "1.1 to 1.85 Lakh" instead of "1.1 Lakh to 1.85 Lakh".
+  function moneyRange(low, high) {
+    var lowText = formatMoney(low);
+    var highText = formatMoney(high);
+    var lowParts = lowText.split(" ");
+    var highParts = highText.split(" ");
+    if (lowParts.length === 2 && highParts.length === 2 && lowParts[1] === highParts[1]) {
+      return lowParts[0] + " to " + highText;
+    }
+    return lowText + " to " + highText;
+  }
+
   function rangeLabel(entry) {
     if (entry.low === null && entry.high === null) {
       return "All areas in this view";
@@ -151,7 +164,7 @@
     if (entry.high === null) {
       return formatPkr(entry.low) + " and above";
     }
-    return formatPkr(entry.low) + " to " + formatPkr(entry.high);
+    return "PKR " + moneyRange(entry.low, entry.high);
   }
 
   // One entry per colour class, from the lowest to the highest price.

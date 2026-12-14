@@ -98,9 +98,18 @@ test("colour classes are in order and cover every value", function () {
   assert.strictEqual(total, 10);
   assert.strictEqual(entries[0].label, "Under PKR 3,000");
   assert.strictEqual(entries[4].label, "PKR 9,000 and above");
-  assert.strictEqual(entries[2].label, "PKR 5,000 to PKR 7,000");
+  assert.strictEqual(entries[2].label, "PKR 5,000 to 7,000");
   assert.strictEqual(entries[0].color, logic.COLORS[0]);
   assert.strictEqual(entries[4].color, logic.COLORS[4]);
+});
+
+test("legend ranges name the unit once", function () {
+  var lakh = logic.legendEntries([100000, 150000, 200000], [110000, 185000]);
+  assert.strictEqual(lakh[1].label, "PKR 1.1 to 1.85 Lakh");
+  var mixed = logic.legendEntries([80000, 100000, 150000], [85000, 120000]);
+  assert.strictEqual(mixed[1].label, "PKR 85,000 to 1.2 Lakh");
+  var crore = logic.legendEntries([1, 2, 3], [20000000, 35000000]);
+  assert.strictEqual(crore[1].label, "PKR 2 to 3.5 Crore");
 });
 
 test("ties and tiny lists give fewer classes", function () {

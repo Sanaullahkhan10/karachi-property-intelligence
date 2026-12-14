@@ -27,7 +27,7 @@ def test_page_links_point_to_files_that_exist():
     links = re.findall(r'(?:src|href)="([^"]+)"', html)
     assert links
     for link in links:
-        if link.startswith(("http://", "https://", "#")):
+        if link.startswith(("http://", "https://", "data:", "#")):
             continue
         assert (SITE / link).exists(), "Missing file for link: " + link
     assert (SITE / "data" / "map_data.json").exists()
