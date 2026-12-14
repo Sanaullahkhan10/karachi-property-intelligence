@@ -105,7 +105,9 @@ if search is None:
 if search.status != OK:
     st.warning(search.message)
 for note in search.notes:
-    st.caption(note[0].upper() + note[1:] + ".")
+    # Words we could not use must be easy to see, so they get a box
+    show = st.info if note in search.parsed.warnings else st.caption
+    show(note[0].upper() + note[1:] + ".")
 if search.status != OK:
     st.stop()
 
@@ -115,10 +117,14 @@ period = " a month" if parsed.purpose == "rent" else ""
 size_part = ""
 if parsed.size_sq_yd:
     size_part = ", size " + size_text(parsed.size_sq_yd, parsed.type_group)
+searched = search.searched
+if len(parsed.places) > 3:
+    # A long list of place names is hard to read on a phone
+    searched = f"{len(parsed.areas)} areas in {len(parsed.places)} chosen places"
 st.subheader("Areas that fit your budget")
 st.markdown(
-    f"{PURPOSE_LABELS[parsed.purpose]} a {TYPE_LABELS[parsed.type_group].lower()}, up to "
-    f"**{format_pkr(budget)}**{period}{size_part}. Searched {search.searched}."
+    f"{PURPOSE_LABELS[parsed.purpose]}: {TYPE_LABELS[parsed.type_group]}, up to "
+    f"**{format_pkr(budget)}**{period}{size_part}. Searched {searched}."
 )
 more = len(search.results) > 6 and st.toggle("Show more areas", key="finder_more")
 shown = search.results.head(15 if more else 6).merge(

@@ -70,3 +70,24 @@ def test_similar_cards_escape_names_and_mark_loose_matches():
     rows["similarity"] = 40.0
     text = similar_html(rows)
     assert "&lt;x&gt;" in text and "Loose match" in text and "12% more" in text
+
+
+def test_summary_line_reads_well_for_the_other_type():
+    app = start_page()
+    by_label(app.selectbox, "Property type").set_value("other").run()
+    by_label(app.number_input, "Most you can pay").set_value(100.0).run()
+    assert any(item.value.startswith("Buy: Other, up to") for item in app.markdown)
+
+
+def test_one_chosen_place_only():
+    app = start_page()
+    by_label(app.number_input, "Most you can pay").set_value(100.0).run()
+    app.multiselect[0].set_value(["Clifton"]).run()
+    assert any("under Clifton." in item.value for item in app.markdown)
+
+
+def test_ignored_marla_size_is_shown_clearly():
+    app = start_page()
+    by_label(app.segmented_control, "Search by").set_value("A sentence").run()
+    app.text_input[0].set_value("5 marla house for sale 2 crore").run()
+    assert any("Marla" in box.value for box in app.info)
