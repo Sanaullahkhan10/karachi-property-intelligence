@@ -644,6 +644,61 @@ a {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* Rent or buy */
+
+.unit-text {
+  flex: 0 0 auto;
+  align-self: center;
+  color: var(--muted);
+}
+
+.checks {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check-card {
+  padding: 1rem 1.1rem 1.1rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--teal);
+  border-radius: 6px;
+}
+
+.check-card h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+}
+
+.check-badge {
+  margin: 0 0 0.5rem;
+}
+
+.check-headline {
+  margin: 0 0 0.7rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.check-lines {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.check-lines li {
+  margin-bottom: 0.4rem;
+}
+
+@media (min-width: 960px) {
+  .checks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+}
 /* Wider screens */
 
 @media (min-width: 960px) {

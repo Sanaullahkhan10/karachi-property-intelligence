@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KHI Atlas: rent or buy in Karachi?</title>
+  <meta name="description" content="Pick a Karachi area and a type of property. See how many years of rent equal the price, and check rent and price against your salary.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5f58'/%3E%3Ccircle cx='16' cy='13' r='6' fill='%23ffffff'/%3E%3Cpath d='M16 28 L9.5 18 H22.5 Z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#rent-buy-tool">Skip to the rent or buy tool</a>
+
+  <header class="site-header">
+    <p class="brand">KHI Atlas</p>
+    <p class="tagline">Real estate intelligence for Karachi</p>
+    <nav class="site-nav" aria-label="Pages">
+      <a href="index.html">Price map</a>
+      <a href="budget.html">Budget explorer</a>
+      <a href="rent-or-buy.html" aria-current="page">Rent or buy</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Rent or buy: what do the numbers say?</h1>
+      <p class="intro-text">
+        Choose an area and a type of property. You will see how many years of rent
+        equal the price, and how rent and price compare with your salary.
+      </p>
+    </section>
+
+    <section id="rent-buy-tool" class="tool" aria-labelledby="rent-buy-title">
+      <h2 id="rent-buy-title" class="visually-hidden">Rent or buy tool</h2>
+
+      <noscript>
+        <p class="message">This tool needs JavaScript. Please turn it on and reload the page.</p>
+      </noscript>
+
+      <div class="controls">
+        <div class="control-group">
+          <p id="type-label" class="control-label">Type of property</p>
+          <div id="type-buttons" class="chips" role="group" aria-labelledby="type-label"></div>
+        </div>
+        <div class="control-group">
+          <label for="area" class="control-label">Area</label>
+          <select id="area" class="search-input"></select>
+        </div>
+        <div class="control-group">
+          <label for="salary" class="control-label">My monthly salary</label>
+          <div class="amount-row">
+            <input id="salary" class="search-input" type="text" inputmode="decimal" autocomplete="off" aria-describedby="salary-note">
+            <select id="salary-unit" class="search-input" aria-label="Unit of the salary">
+              <option value="thousand">Thousand</option>
+              <option value="lakh">Lakh</option>
+              <option value="crore">Crore</option>
+            </select>
+          </div>
+          <p id="salary-note" class="search-note" role="status"></p>
+        </div>
+        <div class="control-group">
+          <label for="limit" class="control-label">Most I want to pay for rent</label>
+          <div class="amount-row">
+            <input id="limit" class="search-input" type="text" inputmode="decimal" autocomplete="off" aria-describedby="limit-note">
+            <span class="unit-text">percent of my salary</span>
+          </div>
+          <p id="limit-note" class="search-note" role="status"></p>
+        </div>
+        <div class="control-group">
+          <label for="size" class="control-label">Size I want (optional)</label>
+          <div class="amount-row">
+            <input id="size" class="search-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Leave empty for typical size" aria-describedby="size-note">
+            <select id="size-unit" class="search-input" aria-label="Unit of the size">
+              <option value="sqyd">sq yd</option>
+              <option value="sqft">sq ft</option>
+            </select>
+          </div>
+          <p id="size-note" class="search-note" role="status"></p>
+        </div>
+      </div>
+
+      <p id="status" class="status" role="status">Loading the data.</p>
+
+      <ul id="checks" class="checks" aria-label="Rent or buy results"></ul>
+    </section>
+
+    <section class="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">How to read the results</h2>
+      <ul>
+        <li>Years of rent = the price for each sq yd divided by one year of rent for each sq yd, in the same area and for the same type. A bigger number means buying costs more compared with renting.</li>
+        <li>The rent check compares the typical monthly rent with the share of your salary you choose. You can change the share.</li>
+        <li>The buy check shows the typical price as years of your full salary.</li>
+        <li>These numbers do not include loans and interest, taxes and fees, repairs, rent increases or changes in prices. They are a guide, not advice.</li>
+        <li>These are asking prices and asking rents. Rent is read as rent for one month. The listings do not say so, so treat the numbers as a guide.</li>
+        <li>An area with fewer than 20 listings for sale or for rent is marked as having few listings. Its number is rough. Areas with fewer than 10 on either side are not shown. Plots are not shown because plots are not rented in this data.</li>
+        <li>The typical size is the median size of the listings for sale in that area. If you enter a size, it is used for rent and price.</li>
+        <li>Your salary and size stay in your browser. Nothing is sent anywhere.</li>
+      </ul>
+      <p id="data-note" class="data-note"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>KHI Atlas is a portfolio project. Its code is on <a href="https://github.com/Sanaullahkhan10/karachi-property-intelligence">GitHub</a>.</p>
+  </footer>
+
+  <script src="js/khi_logic.js"></script>
+  <script src="js/budget_logic.js"></script>
+  <script src="js/rent_buy_logic.js"></script>
+  <script src="js/rent_buy_page.js"></script>
+</body>
+</html>
