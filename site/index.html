@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KHI Atlas: Karachi property price map</title>
+  <meta name="description" content="A map of typical asking prices and rents in Karachi areas. Pick buy or rent, pick a type of property, and tap a circle.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#price-map">Skip to the map</a>
+
+  <header class="site-header">
+    <p class="brand">KHI Atlas</p>
+    <p class="tagline">Real estate intelligence for Karachi</p>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>What does a square yard cost in Karachi?</h1>
+      <p id="intro-text" class="intro-text">
+        Typical asking prices and rents for areas of Karachi. Choose buy or rent,
+        choose a type of property, then tap a circle to see the numbers.
+      </p>
+    </section>
+
+    <section id="price-map" class="tool" aria-labelledby="tool-title">
+      <h2 id="tool-title" class="visually-hidden">Karachi price map</h2>
+
+      <noscript>
+        <p class="message">This map needs JavaScript. Please turn it on and reload the page.</p>
+      </noscript>
+
+      <div class="controls">
+        <div class="control-group">
+          <p id="purpose-label" class="control-label">I want to</p>
+          <div id="purpose-buttons" class="segmented" role="group" aria-labelledby="purpose-label"></div>
+        </div>
+        <div class="control-group">
+          <p id="type-label" class="control-label">Type of property</p>
+          <div id="type-buttons" class="chips" role="group" aria-labelledby="type-label"></div>
+        </div>
+        <div class="control-group search-group">
+          <label for="area-search" class="control-label">Find an area</label>
+          <input id="area-search" class="search-input" type="text" list="area-options"
+                 autocomplete="off" placeholder="Start typing an area name">
+          <datalist id="area-options"></datalist>
+          <p id="search-note" class="search-note" role="status"></p>
+        </div>
+      </div>
+
+      <p id="status" class="status" role="status">Loading the map data.</p>
+
+      <div class="map-layout">
+        <div class="map-column">
+          <div class="map-frame">
+            <div id="map" class="map" aria-label="Map of Karachi areas. The same numbers are in the list below the map."></div>
+            <p id="map-message" class="map-message" hidden></p>
+          </div>
+          <div id="legend" class="legend"></div>
+        </div>
+
+        <aside id="details" class="details" aria-live="polite"></aside>
+      </div>
+
+      <details id="list-box" class="list-box">
+        <summary>See the same numbers as a list</summary>
+        <div class="table-wrap">
+          <table class="area-table">
+            <caption id="list-caption">Areas from the highest typical price to the lowest.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Area</th>
+                <th scope="col" id="list-price-heading">Typical price for each sq yd</th>
+                <th scope="col">Listings</th>
+              </tr>
+            </thead>
+            <tbody id="list-body"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section class="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">How to read this map</h2>
+      <ul>
+        <li>Each circle is one area. The colour shows the typical price for each square yard (sq yd). Each colour holds about one fifth of the circles you see, from the lowest prices to the highest.</li>
+        <li>A bigger circle means more listings, so the number is more reliable. Areas with fewer than 30 listings are not shown.</li>
+        <li>These are asking prices from property listings, not the prices that buyers finally paid. Rent is read as rent for one month.</li>
+        <li>Circles sit at an approximate point for each area, not at an exact address.</li>
+        <li>The comparison with 2018-19 uses asking prices and is not adjusted for inflation. It is shown only for areas where we have enough older listings.</li>
+        <li>Only summaries for each area are published here. Individual listings are never shown.</li>
+      </ul>
+      <p id="data-note" class="data-note">Listings were collected in December 2026.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>KHI Atlas is a portfolio project. Its code is on <a href="https://github.com/Sanaullahkhan10/karachi-property-intelligence">GitHub</a>.</p>
+    <p>Street map from <a href="https://openfreemap.org">OpenFreeMap</a>, with data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="js/khi_logic.js"></script>
+  <script src="js/map_page.js"></script>
+</body>
+</html>
