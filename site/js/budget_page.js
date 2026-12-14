@@ -167,12 +167,15 @@
     setMessage(
       "Your budget reaches the usual price in " + rows.length + " of " + groups.length +
       (groups.length === 1 ? " area" : " areas") + (left > 0 ? costText : "") +
-      ". Areas with the most listings close to your budget come first.",
+      ". Areas with the most listings close to your budget come first. " +
+      (sizeSqYd === null
+        ? "Each area uses its own typical size."
+        : "Every area uses your size: " + budgetLogic.sizeText(sizeSqYd) + "."),
       false
     );
     rows.slice(0, state.visible).forEach(function (row) {
       els.results.appendChild(
-        buildCard(budgetLogic.describeResult(row, budget, state.purpose, sizeSqYd !== null))
+        buildCard(budgetLogic.describeResult(row, budget, state.purpose))
       );
     });
     if (rows.length > state.visible) {

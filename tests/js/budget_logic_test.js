@@ -140,25 +140,26 @@ test("typical size is the median and the size warning is plain", function () {
 
 test("result wording for a sale and for a rent", function () {
   var rows = budget.matchAreas([AREA_A], 10000000, null);
-  var sale = budget.describeResult(rows[0], 10000000, "sale", false);
+  var sale = budget.describeResult(rows[0], 10000000, "sale");
   assert.strictEqual(sale.fitText, "Fits well");
+  assert.strictEqual(sale.facts.length, 3);
   assert.strictEqual(sale.facts[0].label, "Usual price for 100 sq yd (900 sq ft)");
   assert.strictEqual(sale.facts[0].value, "PKR 80 Lakh to 1.25 Crore (middle 1 Crore)");
   assert.strictEqual(sale.facts[1].label, "Your budget buys about");
   assert.strictEqual(sale.facts[1].value, "100 sq yd (900 sq ft), from 80 to 125 sq yd");
-  assert.strictEqual(sale.facts[2].value, "the typical size here");
-  assert.ok(sale.facts[3].value.indexOf("About 36 listings are priced from 70 to 100 percent") === 0);
-  assert.strictEqual(sale.facts[4].value, "100 listings");
-  var rent = budget.describeResult(rows[0], 10000000, "rent", true);
+  assert.strictEqual(
+    sale.facts[2].value,
+    "About 36 of its 100 listings are priced from 70 to 100 percent of your budget"
+  );
+  var rent = budget.describeResult(rows[0], 10000000, "rent");
   assert.ok(rent.facts[0].label.indexOf("Usual rent each month for") === 0);
   assert.strictEqual(rent.facts[1].label, "Your budget pays for about");
-  assert.strictEqual(rent.facts[2].value, "the size you entered");
 });
 
 test("wording when no listing is close to the budget", function () {
   var rows = budget.matchAreas([AREA_A], 90000000, null);
-  var info = budget.describeResult(rows[0], 90000000, "sale", false);
-  assert.strictEqual(info.facts[3].value, "No listings are estimated close to your budget");
+  var info = budget.describeResult(rows[0], 90000000, "sale");
+  assert.strictEqual(info.facts[2].value, "None of its 100 listings are estimated close to your budget");
 });
 
 if (process.exitCode) {

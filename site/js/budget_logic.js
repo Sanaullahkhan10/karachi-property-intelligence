@@ -243,14 +243,17 @@
   }
 
   // All wording for one result card.
-  function describeResult(row, budget, purpose, sizeGiven) {
+  function describeResult(row, budget, purpose) {
     var bought = sqYdBought(budget, row.group);
     var isRent = purpose === "rent";
+    var listings = row.group.listings;
     var nearCount = logic.roundHalfUp(row.nearEstimate, 0);
     var nearText = nearCount >= 1
-      ? "About " + logic.formatNumber(nearCount) + (nearCount === 1 ? " listing is" : " listings are") +
+      ? "About " + logic.formatNumber(nearCount) + " of its " + logic.formatNumber(listings) +
+        (nearCount === 1 ? " listings is" : " listings are") +
         " priced from 70 to 100 percent of your budget"
-      : "No listings are estimated close to your budget";
+      : "None of its " + logic.formatNumber(listings) +
+        " listings are estimated close to your budget";
     return {
       name: row.area,
       fit: row.fit,
@@ -265,9 +268,7 @@
           value: sizeText(bought.middle) + ", from " + logic.formatNumber(bought.fewest) +
             " to " + logic.formatNumber(bought.most) + " sq yd"
         },
-        { label: "Size used", value: sizeGiven ? "the size you entered" : "the typical size here" },
-        { label: "Close to your budget", value: nearText },
-        { label: "Numbers come from", value: logic.formatNumber(row.group.listings) + " listings" }
+        { label: "Close to your budget", value: nearText }
       ]
     };
   }
