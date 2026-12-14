@@ -142,7 +142,11 @@ def search_areas(text, profiles, top_n=10):
         problems = parsed.place_problems or ["no area found for: " + ", ".join(parsed.places)]
         message = "The place is not clear. " + "; ".join(problems)
         return no_result(PLACE_UNCLEAR, message, parsed)
+    return search_parsed(parsed, profiles, top_n)
 
+
+def search_parsed(parsed, profiles, top_n=10):
+    """Rank the areas for fields that are already known (typed text or page options)."""
     # 2. Purpose, type and budget are needed. They are never guessed.
     missing = parsed.missing_fields()
     if missing:

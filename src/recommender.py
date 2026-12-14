@@ -167,7 +167,7 @@ def strength_text(need, purpose):
         "low_price": "lower price per sq yd than most areas",
         "yield": "higher rental yield",
         "growth": "stronger past price growth",
-        "central": "closer to the city centre",
+        "central": "more central than most areas",
         "data": "more listings behind its numbers",
     }
     return phrases[need]
