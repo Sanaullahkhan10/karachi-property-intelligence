@@ -128,7 +128,8 @@
       salary: salary,
       limitPct: limit,
       sizeSqYd: sizeSqYd,
-      fewBelow: state.meta.few_below
+      fewBelow: state.meta.few_below,
+      fallbackSize: rentBuy.citySize(state.all, state.type)
     });
     setMessage(
       group.area + " (" + logic.typeLabel(group.type).toLowerCase() + "). " + result.sizeNote,

@@ -139,6 +139,36 @@ test("without any size the checks ask for a size", function () {
   assert.strictEqual(result.cards[2].headline, "Enter a size to see the typical price for it.");
 });
 
+test("the typical size of a type is the median of its area sizes", function () {
+  var groups = [
+    makeGroup({ area: "Area A", size_sq_yd: 100 }),
+    makeGroup({ area: "Area B", size_sq_yd: null }),
+    makeGroup({ area: "Area D", size_sq_yd: 300 }),
+    makeGroup({ area: "Area H", type: "house", size_sq_yd: 900 })
+  ];
+  assert.strictEqual(rentBuy.citySize(groups, "flat"), 200);
+  assert.strictEqual(rentBuy.citySize(groups, "house"), 900);
+  assert.strictEqual(rentBuy.citySize(groups, "portion"), null);
+  assert.strictEqual(rentBuy.citySize([], "flat"), null);
+});
+
+test("an area without a size uses the typical size of its type and says so", function () {
+  var group = makeGroup({ size_sq_yd: null });
+  var result = rentBuy.describe(group, withOptions({ fallbackSize: 150 }));
+  assert.ok(result.sizeNote.indexOf("No typical size is known for this area, so this uses") === 0);
+  assert.ok(result.sizeNote.indexOf("typical size for flats across Karachi: 150 sq yd (1,350 sq ft)") >= 0);
+  assert.ok(result.cards[1].headline.indexOf("PKR 75,000 each month, 37.5 percent") >= 0);
+  assert.strictEqual(result.cards[1].status.kind, "high");
+  assert.ok(result.cards[2].headline.indexOf("150 sq yd (1,350 sq ft)") >= 0);
+});
+
+test("the size of the person and of the area come before the typical size of the type", function () {
+  var own = rentBuy.describe(makeGroup({}), withOptions({ fallbackSize: 150 }));
+  assert.strictEqual(own.sizeNote, "Using the typical size here: 100 sq yd (900 sq ft).");
+  var given = rentBuy.describe(makeGroup({ size_sq_yd: null }), withOptions({ sizeSqYd: 80, fallbackSize: 150 }));
+  assert.strictEqual(given.sizeNote, "Using your size: 80 sq yd (720 sq ft).");
+});
+
 if (process.exitCode) {
   console.error("Some rent or buy JavaScript tests failed.");
 } else {

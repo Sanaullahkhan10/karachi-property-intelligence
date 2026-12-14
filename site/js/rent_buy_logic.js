@@ -73,6 +73,11 @@
     return best;
   }
 
+  // Typical size of a type over all its areas (median of the area sizes), or null.
+  function citySize(groups, type) {
+    return budget.typicalSize(areasFor(groups, type));
+  }
+
   function yearsOfRent(group) {
     return group.sale_per_sq_yd / (MONTHS * group.rent_per_sq_yd);
   }
@@ -173,25 +178,28 @@
     return card;
   }
 
-  // options: salary (PKR a month or null), limitPct, sizeSqYd (or null), fewBelow.
+  // options: salary (PKR a month or null), limitPct, sizeSqYd (or null), fewBelow,
+  // fallbackSize (typical size of the type over all areas, or null).
   function describe(group, options) {
     var salary = isPositive(options.salary) ? options.salary : null;
     var limitPct = isPositive(options.limitPct) ? options.limitPct : DEFAULT_LIMIT_PCT;
-    var given = isPositive(options.sizeSqYd);
+    // The size comes from the person, then from the area, then from the whole type.
     var size = null;
-    if (given) {
+    var sizeNote;
+    if (isPositive(options.sizeSqYd)) {
       size = options.sizeSqYd;
+      sizeNote = "Using your size: " + budget.sizeText(size) + ".";
     } else if (isPositive(group.size_sq_yd)) {
       size = group.size_sq_yd;
-    }
-    var sizeNote;
-    if (size === null) {
+      sizeNote = "Using the typical size here: " + budget.sizeText(size) + ".";
+    } else if (isPositive(options.fallbackSize)) {
+      size = options.fallbackSize;
+      sizeNote = "No typical size is known for this area, so this uses the typical size " +
+        "for " + logic.typeLabel(group.type).toLowerCase() + " across Karachi: " +
+        budget.sizeText(size) + ". Enter a size to use your own.";
+    } else {
       sizeNote = "No typical size is known for this area. Enter a size to compare " +
         "rent and price with your salary.";
-    } else if (given) {
-      sizeNote = "Using your size: " + budget.sizeText(size) + ".";
-    } else {
-      sizeNote = "Using the typical size here: " + budget.sizeText(size) + ".";
     }
     return {
       sizeNote: sizeNote,
@@ -210,6 +218,7 @@
     areasFor: areasFor,
     findGroup: findGroup,
     bestArea: bestArea,
+    citySize: citySize,
     yearsOfRent: yearsOfRent,
     isFew: isFew,
     parseLimit: parseLimit,
