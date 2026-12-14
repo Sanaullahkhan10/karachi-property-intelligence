@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KHI Atlas: compare two Karachi areas</title>
+  <meta name="description" content="Compare two Karachi areas side by side: typical price or rent for each sq yd, typical size, number of listings and the change since 2018-19. Share the result as a link or an image.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5f58'/%3E%3Ccircle cx='16' cy='13' r='6' fill='%23ffffff'/%3E%3Cpath d='M16 28 L9.5 18 H22.5 Z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#compare-tool">Skip to the compare tool</a>
+
+  <header class="site-header">
+    <p class="brand">KHI Atlas</p>
+    <p class="tagline">Real estate intelligence for Karachi</p>
+    <nav class="site-nav" aria-label="Pages">
+      <a href="index.html">Price map</a>
+      <a href="budget.html">Budget explorer</a>
+      <a href="rent-or-buy.html">Rent or buy</a>
+      <a href="compare.html" aria-current="page">Compare areas</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>How do two areas compare?</h1>
+      <p class="intro-text">
+        Choose buy or rent, a type of property and two areas. You will see them side by
+        side. You can share the result as a link or as an image.
+      </p>
+    </section>
+
+    <section id="compare-tool" class="tool" aria-labelledby="compare-title">
+      <h2 id="compare-title" class="visually-hidden">Compare two areas</h2>
+
+      <noscript>
+        <p class="message">This tool needs JavaScript. Please turn it on and reload the page.</p>
+      </noscript>
+
+      <div class="controls">
+        <div class="control-group">
+          <p id="purpose-label" class="control-label">I want to</p>
+          <div id="purpose-buttons" class="segmented" role="group" aria-labelledby="purpose-label"></div>
+        </div>
+        <div class="control-group">
+          <p id="type-label" class="control-label">Type of property</p>
+          <div id="type-buttons" class="chips" role="group" aria-labelledby="type-label"></div>
+        </div>
+        <div class="control-group">
+          <label for="area-a" class="control-label">First area</label>
+          <select id="area-a" class="search-input"></select>
+        </div>
+        <div class="control-group">
+          <label for="area-b" class="control-label">Second area</label>
+          <select id="area-b" class="search-input"></select>
+        </div>
+      </div>
+
+      <p id="status" class="status" role="status">Loading the data.</p>
+
+      <div id="summary" class="compare-summary" hidden></div>
+      <div id="compare-cards" class="compare-grid"></div>
+
+      <section id="share-box" class="share-box" aria-labelledby="share-title" hidden>
+        <h2 id="share-title">Share this comparison</h2>
+        <label for="share-link" class="control-label">Link that opens this same view</label>
+        <input id="share-link" class="search-input" type="text" readonly>
+        <div class="share-actions">
+          <button id="copy-link" class="action-button" type="button">Copy link</button>
+          <a id="whatsapp" class="action-link" href="https://wa.me/" target="_blank" rel="noopener">Share on WhatsApp</a>
+          <button id="download-card" class="action-button secondary" type="button">Download card image</button>
+          <button id="share-card" class="action-button secondary" type="button" hidden>Share card image</button>
+        </div>
+        <p id="share-note" class="search-note" role="status"></p>
+      </section>
+    </section>
+
+    <section class="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">How to read the comparison</h2>
+      <ul>
+        <li>Both areas have the same purpose and the same type, so the numbers can be compared. Compare the price for each sq yd first, because the typical sizes can be different.</li>
+        <li>These are asking prices and asking rents from listings, not the prices that buyers finally paid. Rent is read as rent for one month.</li>
+        <li>The comparison with 2018-19 uses asking prices and is not adjusted for inflation. It is shown only for areas with enough older listings.</li>
+        <li>Only areas with at least 30 listings are shown.</li>
+        <li>The link keeps your choices in the address, so the same view opens again when you or a friend open the link.</li>
+        <li>The card image is made in your browser and shows the date of the data. Nothing is sent anywhere.</li>
+      </ul>
+      <p id="data-note" class="data-note"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>KHI Atlas is a portfolio project. Its code is on <a href="https://github.com/Sanaullahkhan10/karachi-property-intelligence">GitHub</a>.</p>
+  </footer>
+
+  <script src="js/khi_logic.js"></script>
+  <script src="js/compare_logic.js"></script>
+  <script src="js/compare_page.js"></script>
+</body>
+</html>
