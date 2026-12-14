@@ -226,7 +226,7 @@ if not commercial:
     )
     st.markdown(
         f"In {area}, {TYPE_LABELS[type_group].lower()} listings for {purpose} usually ask "
-        f"about **{format_pkr(middle)} per {unit}** (most ask between {format_pkr(low_end)} "
+        f"about **{format_pkr(middle)} per {unit}** (the middle half ask between {format_pkr(low_end)} "
         f"and {format_pkr(high_end)}). This advert asks **{format_pkr(ask_per_unit)} per {unit}**, "
         f"which is {POSITION_TEXT[position]}"
     )

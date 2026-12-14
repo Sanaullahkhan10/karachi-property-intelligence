@@ -1,11 +1,18 @@
 """Run the deal checker page without a browser and check the main paths."""
 from pathlib import Path
 
+import pytest
 from streamlit.testing.v1 import AppTest
 
 from app_data import load_table
 
 PAGE = str(Path(__file__).resolve().parents[1] / "app" / "views" / "deal_checker.py")
+MODELS = Path(__file__).resolve().parents[1] / "models"
+
+# The page needs the three saved forests, which are not committed yet
+pytestmark = pytest.mark.skipif(
+    len(list(MODELS.glob("*_forest.joblib"))) < 3, reason="saved forests are missing"
+)
 
 
 def start_page():

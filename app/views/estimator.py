@@ -212,7 +212,7 @@ low_end = float(group["p25_price_per_sq_yd"]) / per_unit
 high_end = float(group["p75_price_per_sq_yd"]) / per_unit
 st.markdown(
     f"In {area}, {TYPE_LABELS[type_group].lower()} listings for {purpose} usually ask about "
-    f"**{format_pkr(middle)} per {unit}** (most ask between {format_pkr(low_end)} and "
+    f"**{format_pkr(middle)} per {unit}** (the middle half ask between {format_pkr(low_end)} and "
     f"{format_pkr(high_end)}). This estimate works out to "
     f"**{format_pkr(result['price'] / size)} per {unit}**."
 )
@@ -261,7 +261,7 @@ else:
                     domain=["Raises the estimate", "Lowers the estimate"],
                     range=["#0B5563", "#C2601A"],
                 ),
-                legend=alt.Legend(title=None, orient="bottom"),
+                legend=alt.Legend(title=None, orient="bottom", direction="vertical"),
             ),
             tooltip=[alt.Tooltip("name:N", title="Detail")],
         )
