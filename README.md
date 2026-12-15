@@ -1,11 +1,28 @@
-# Karachi Property Intelligence
+# KHI Atlas â€” Karachi Property Intelligence
 
-End-to-end data analytics and machine learning project on Karachi real estate listings:
-data cleaning, exploratory analysis, SQL insights, price prediction, an area
-recommender and a Streamlit web app.
+[![CI](https://github.com/Sanaullahkhan10/karachi-property-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/Sanaullahkhan10/karachi-property-intelligence/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-0f5f58.svg)
+
+End-to-end real estate analytics, price estimation, and area intelligence for Karachi: data cleaning across three listing snapshots, DuckDB SQL views, Random Forest and Ridge price models with grouped cross-validation, calibrated prediction intervals, SHAP explanations, regression-controlled feature premiums, an area recommender, a public static showcase (`site/`), and a 6-page Streamlit app (`app/`).
+
+## Live surfaces
+- **Public showcase (GitHub Pages):** [sanaullahkhan10.github.io/karachi-property-intelligence](https://sanaullahkhan10.github.io/karachi-property-intelligence/) â€” Price Map, Budget Explorer, Rent vs Buy & Salary Check, and Area Compare & Share Card.
+- **ML Workbench (Streamlit app):** `streamlit run app/streamlit_app.py` â€” Overview, Price Estimator (80%/90% ranges + SHAP), Deal Checker, Area Finder, Market Insights (scorecards, KMeans segments, controlled premiums, 2018-19 vs 2026 growth), and Methods & Model Card.
+
+## Architecture
+```mermaid
+flowchart LR
+    A["Raw Snapshots (2018-19, 2023, 2026)"] --> B["src/ Cleaning & Flags"]
+    B --> C["DuckDB SQL Views"]
+    C --> D["data/processed/ Aggregates"]
+    B --> E["ML Pipeline (RF, Ridge, Intervals, SHAP)"]
+    D --> F["Public Showcase (site/ on GitHub Pages)"]
+    D --> G["Streamlit App (app/ on Community Cloud)"]
+    E --> G
+```
 
 ## Status
-Work in progress. Done: project setup, data audit and cleaning of three listing snapshots (2018-19, 2023, 2026), a data quality report, a DuckDB SQL layer with aggregated area tables, feature engineering, price models with honest cross validation, prediction ranges and SHAP explanations, five analysis notebooks, an area recommender with offline evaluation, unit tests and CI. Next: Streamlit app and deployment.
+Complete (Phase 8). Implemented: cleaning pipeline for three snapshots (2018-19, 2023, 2026), data quality report, DuckDB SQL layer, 5 executed notebooks, Random Forest + Ridge comparison models with `GroupKFold` unseen-area validation, calibrated 80%/90% intervals, SHAP explanations, area scorecards, KMeans area segments, regression-controlled feature premiums, area recommender with offline evaluation, 4-page public showcase (`site/`), 6-page Streamlit app (`app/`), 464 automated Python/JS tests, and CI.
 
 ## Notebooks
 
@@ -50,45 +67,44 @@ How well the models price a listing in an area they have never seen, how reliabl
 <!-- notebooks:end -->
 
 ## Planned contents
-- [x] Data cleaning (PKR prices, area in sq yd and sq ft, Marla and Kanal for the 2018-19 file)
+- [x] Data cleaning (PKR prices, area in sq yd and sq ft, Marla and Kanal never guessed)
 - [x] Data quality report (reports/data_quality_report.md)
 - [x] SQL layer (DuckDB views) and aggregated area tables
 - [x] Exploratory analysis notebooks 01 to 04
 - [x] Feature engineering (allow list per model family, no price-based features)
-- [x] Price prediction models (grouped cross validation on unseen areas, honest error metrics, prediction ranges with measured coverage, SHAP explanations), notebook 05
-- [x] Unit tests, ruff and GitHub Actions CI
+- [x] Price prediction models (grouped cross validation on unseen areas, Ridge comparison, honest error metrics, prediction ranges with measured coverage, SHAP explanations), notebook 05
+- [x] Area scorecards, KMeans area segments, and regression-controlled feature premiums
+- [x] Unit tests (Python + Node JS), ruff, and GitHub Actions CI
 - [x] Area recommender (budget and needs search, similar areas, offline evaluation)
-- [ ] Streamlit app
-- [ ] Deployment
+- [x] Public static showcase (site/) and 6-page Streamlit app (app/)
+- [x] Deployment setup (GitHub Pages workflow, Streamlit config, MIT License, INTERVIEW_QA.md)
 
 ## Tech stack
-- Used now: Python, pandas, NumPy, DuckDB (SQL), scikit-learn (random forest, gradient boosting), SHAP, matplotlib, seaborn, Jupyter notebooks (jupytext), pytest, ruff, GitHub Actions
-- Planned for the app: Streamlit
+- **Python & ML:** pandas, NumPy, scikit-learn (Random Forest, HistGradientBoosting, Ridge, KMeans), SHAP, DuckDB (SQL), joblib
+- **Apps & Viz:** Streamlit, Altair, matplotlib, seaborn, HTML/CSS/JS, MapLibre GL 4.7.1, OpenFreeMap
+- **Engineering:** pytest, Node.js test runner, ruff, jupytext, GitHub Actions CI & Pages
 
 ## Setup
 
     python -m venv .venv
     .\.venv\Scripts\Activate.ps1
     pip install -r requirements.txt
+    streamlit run app/streamlit_app.py
 
 ## Data sources
 Three listing snapshots are used. Prices from different years are never merged into one price table.
-- 2018-19: Property Data for Pakistan (Zameen listings with prices, area and coordinates), Open Data Pakistan, organization CHISEL, licensed CC BY. Listings were added between Aug 2018 and Jul 2019 (dataset published May 2020). https://opendata.com.pk/dataset/property-data-for-pakistan . It has 60,484 Karachi rows (sale and rent). Basic cleaning is done: rows from other cities are removed, and suspicious prices or areas are flagged, not deleted. It is used for the price growth comparison with 2026, not for the price model.
-- 2023: Karachi property prices 2023 from opendata.com.pk. It has 8,414 rows, almost all sale, price and area are stored as text and there are no coordinates. No license is stated for this dataset, so it is used only for analysis and is never redistributed. Basic cleaning is done: suspicious prices are flagged, not deleted, and area is missing for 13 percent of rows. It is used only as a side note on three areas, not in the price model or the growth table.
-- 2026: a file of Karachi listings collected from Zameen.com on 2026-12-08 by a friend (25,994 raw rows). This is the only snapshot used for the price model. The robots.txt file of the site has an explicit Disallow rule for Karachi pages and its terms of use could not be verified, so the license status is unverified. We did not scrape the site ourselves. The person who collected the file is no longer reachable, so the scraper filters and the rent period could not be confirmed.
-
-Raw data files are not stored in this repository. The public app will show aggregated data and model outputs only, never listing titles, links, descriptions or contact details.
+- **2018-19:** Property Data for Pakistan (Zameen listings with prices, area and coordinates), Open Data Pakistan, organization CHISEL, licensed CC BY. Listings were added between Aug 2018 and Jul 2019 (dataset published May 2020): https://opendata.com.pk/dataset/property-data-for-pakistan . 60,484 Karachi rows (sale and rent); used only for nominal price growth comparison with 2026.
+- **2023:** Karachi property prices 2023 from opendata.com.pk (8,414 rows, almost all sale, text price/area, no coordinates, no stated license). Used only as a side note on three areas and never redistributed.
+- **2026:** Karachi listings snapshot collected from Zameen.com on 2026-12-08 (25,994 raw rows). Used for the price models and area tables. License is unverified (robots.txt Disallow for Karachi pages); raw data is never committed, and public pages show aggregated statistics and model outputs only.
 
 ## Data quality and limits
-These points describe the 2026 snapshot. Full details: reports/data_quality_report.md
-- 25,994 raw rows, 24,692 kept. Removed: 450 rows with status not found (no coordinates), 2 sale prices written in thousands and 850 strong duplicates (same key fields and description).
-- 24,447 rows (99.0 percent) are marked model ready. Suspicious prices and areas are flagged, not deleted.
-- 5,426 rows share their key fields with an earlier row (for example units in the same project). They are flagged and kept. Their effect was checked by scoring the models with and without them in the test rows (subset checked_no_repeats in reports/tuned_metrics.csv).
-- Place names come from the two-part location text (child and parent). Small places are rolled up into their parent area. 812 rows stay in small areas and 367 rows are in 5 wide areas, which are left out of area price statistics.
-- Coordinates are area-level pins, not exact addresses. 33 of 246 areas have a single pin (2,576 rows).
-- Rent is treated as monthly. This is inferred from a median gross yield of 4.27 percent and is not confirmed.
-- Sale and rent are always analysed separately. Areas are in square yards (Karachi convention) and 1 square yard is 9 square feet. Marla and Kanal are never converted by guessing.
-- Built year is known for only about 24 percent of rows. Furnished status comes only from the exact tag, so no tag means unknown. Unknown parking stays missing, not zero.
+Full details: `reports/data_quality_report.md` and `INTERVIEW_QA.md`.
+- 25,994 raw rows, 24,692 kept (removed 450 not found, 2 prices in thousands, 850 strong duplicates); 24,447 (99.0%) marked `model_ready`.
+- 5,426 repeated key rows are flagged and kept; sensitivity is reported separately (`checked_no_repeats` in `reports/tuned_metrics.csv`).
+- Coordinates are area-level pins, not exact street addresses.
+- Rent is treated as monthly (inferred from 4.27% median gross yield, unconfirmed).
+- Sale and rent are always analysed separately. Areas are in sq yd (1 sq yd = 9 sq ft); Marla and Kanal are never converted by guessing.
+- Built year is known for ~24% of rows; no furnished tag means unknown; unknown parking stays missing.
 
 <!-- growth:start -->
 ## Price growth by place (2018-19 to 2026)
