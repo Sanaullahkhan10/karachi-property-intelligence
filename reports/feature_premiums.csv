@@ -1,0 +1,9 @@
+family,feature,rows_with_feature,rows_without_feature,raw_premium_percent,controlled_premium_percent
+sale_home,furnished_tag,2011,5229,6.8,1.2
+sale_home,parking_mentioned,3906,3334,14.6,-0.6
+sale_home,off_plan,242,6998,15.9,-4.6
+sale_home,age_known,2469,4771,21.0,3.1
+rent_home,furnished_tag,1992,5397,23.9,4.6
+rent_home,parking_mentioned,4043,3346,23.3,-1.0
+rent_home,age_known,2870,4519,26.0,2.2
+sale_plot,is_commercial,276,6452,966.7,289.3

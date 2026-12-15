@@ -1,0 +1,199 @@
+purpose,type_group,area,listings,median_price_per_sq_yd,median_area_sq_yd,dist_centre_km,segment_id,segment_label,silhouette_score
+rent,flat,Askari 6,62,350.61,333.0,16.17,1,Central Value,0.418
+rent,flat,Badar Commercial Area,37,769.23,106.0,14.33,3,Outer Value,0.418
+rent,flat,Bahadurabad,37,900.0,200.0,4.87,2,Central Premium,0.418
+rent,flat,Bahria Apartments,36,325.09,106.0,25.84,3,Outer Value,0.418
+rent,flat,Bath Island,87,1045.08,244.0,11.32,2,Central Premium,0.418
+rent,flat,Bukhari Commercial Area,98,1159.79,106.0,14.56,3,Outer Value,0.418
+rent,flat,Burj-Ul-Harmain,52,406.02,189.0,7.63,1,Central Value,0.418
+rent,flat,Civil Lines,83,1074.22,259.0,10.31,2,Central Premium,0.418
+rent,flat,Clifton,39,819.67,233.0,12.18,2,Central Premium,0.418
+rent,flat,Clifton - Block 1,39,902.26,140.0,14.78,3,Outer Value,0.418
+rent,flat,Clifton - Block 2,61,900.9,200.0,14.22,2,Central Premium,0.418
+rent,flat,Clifton - Block 7,31,900.9,243.0,11.84,2,Central Premium,0.418
+rent,flat,Clifton - Block 8,94,1005.62,216.5,11.23,2,Central Premium,0.418
+rent,flat,Clifton - Block 9,80,1083.57,222.0,11.72,2,Central Premium,0.418
+rent,flat,Creek Vista,112,1012.52,417.0,16.0,0,Outer Premium,0.418
+rent,flat,DHA Phase 2 Extension,42,734.87,111.0,10.22,3,Outer Value,0.418
+rent,flat,DHA Phase 5,67,735.85,111.0,13.16,3,Outer Value,0.418
+rent,flat,DHA Phase 6,139,1041.67,106.0,13.14,3,Outer Value,0.418
+rent,flat,DHA Phase 7,32,801.89,116.5,11.19,3,Outer Value,0.418
+rent,flat,DHA Phase 7 Extension,55,1100.0,100.0,11.33,3,Outer Value,0.418
+rent,flat,DHA Phase 8,67,1311.48,183.0,16.55,0,Outer Premium,0.418
+rent,flat,Emaar Coral Towers,84,1242.26,240.0,18.92,0,Outer Premium,0.418
+rent,flat,Emaar Crescent Bay,129,1456.04,222.0,18.8,0,Outer Premium,0.418
+rent,flat,Emaar Pearl Towers,108,1447.04,244.0,19.16,0,Outer Premium,0.418
+rent,flat,Emaar Reef Towers,61,1433.82,272.0,19.06,0,Outer Premium,0.418
+rent,flat,Emaar The Views,133,1442.79,205.0,18.38,0,Outer Premium,0.418
+rent,flat,Frere Town,43,961.54,194.0,10.33,2,Central Premium,0.418
+rent,flat,Gulistan-e-Jauhar,39,485.44,161.0,4.34,1,Central Value,0.418
+rent,flat,Gulshan-e-Iqbal,43,486.11,133.0,1.32,1,Central Value,0.418
+rent,flat,Khalid Bin Walid Road,51,901.64,200.0,6.08,2,Central Premium,0.418
+rent,flat,Muslim Commercial Area,44,1325.38,50.0,16.06,3,Outer Value,0.418
+rent,flat,Nishat Commercial Area,33,925.0,150.0,13.73,3,Outer Value,0.418
+rent,flat,Scheme 33,45,429.69,134.0,6.83,1,Central Value,0.418
+rent,flat,Shaheed Millat Road,97,952.38,211.0,5.31,2,Central Premium,0.418
+rent,house,Askari 6,92,445.0,375.0,16.17,0,Outer Value,0.449
+rent,house,Bahria Town - Ali Block,30,480.0,125.0,28.09,2,Outer Value (2),0.449
+rent,house,Bahria Town - Precinct 10-A,33,325.0,200.0,26.69,2,Outer Value (2),0.449
+rent,house,Clifton - Block 5,36,1331.82,500.0,12.73,1,Central Premium,0.449
+rent,house,DHA Phase 2,30,1100.0,600.0,10.24,1,Central Premium,0.449
+rent,house,DHA Phase 5,170,1000.0,500.0,13.16,1,Central Premium,0.449
+rent,house,DHA Phase 6,312,1166.67,500.0,13.14,1,Central Premium,0.449
+rent,house,DHA Phase 7,57,1040.0,500.0,11.19,1,Central Premium,0.449
+rent,house,DHA Phase 7 Extension,66,2091.67,100.0,11.33,3,Central Premium (2),0.449
+rent,house,DHA Phase 8,252,1500.0,500.0,16.55,1,Central Premium,0.449
+rent,house,Falcon Complex New Malir,104,641.43,500.0,13.65,0,Outer Value,0.449
+rent,house,KDA Scheme 1,31,1250.0,650.0,4.57,1,Central Premium,0.449
+rent,house,PECHS,40,1316.67,375.0,6.46,1,Central Premium,0.449
+rent,house,PECHS Block 2,37,1400.0,300.0,6.34,1,Central Premium,0.449
+rent,house,PECHS Block 6,63,1600.0,600.0,6.71,1,Central Premium,0.449
+rent,house,Saadi Town,30,329.17,120.0,9.47,0,Outer Value,0.449
+rent,house,Shahra-e-Faisal,46,1470.07,875.0,6.51,1,Central Premium,0.449
+sale,flat,Askari 5,33,150150.15,289.0,9.85,1,Outer Premium,0.423
+sale,flat,Askari 5 - Sector J,39,166666.67,276.0,9.66,1,Outer Premium,0.423
+sale,flat,Askari 6,66,129129.13,333.0,16.17,1,Outer Premium,0.423
+sale,flat,Bahria Apartments,32,81094.34,106.0,25.84,2,Outer Premium (2),0.423
+sale,flat,Bath Island,33,329341.32,250.0,11.32,1,Outer Premium,0.423
+sale,flat,Bukhari Commercial Area,49,260000.0,116.0,14.56,2,Outer Premium (2),0.423
+sale,flat,Callachi Cooperative Housing Society,174,172998.08,197.5,2.5,0,Central Value,0.423
+sale,flat,Clifton - Block 2,42,197834.74,230.5,14.22,1,Outer Premium,0.423
+sale,flat,Clifton - Block 9,31,284360.19,244.0,11.72,1,Outer Premium,0.423
+sale,flat,Creek Vista,41,323204.42,417.0,16.0,1,Outer Premium,0.423
+sale,flat,DHA Phase 5,47,148000.0,111.0,13.16,2,Outer Premium (2),0.423
+sale,flat,DHA Phase 6,59,226415.09,111.0,13.14,2,Outer Premium (2),0.423
+sale,flat,DHA Phase 8,63,376000.0,200.0,16.55,3,Outer Premium (3),0.423
+sale,flat,Emaar Crescent Bay,58,370769.37,201.0,18.8,3,Outer Premium (3),0.423
+sale,flat,Emaar Panorama,75,404530.74,206.0,18.88,3,Outer Premium (3),0.423
+sale,flat,Emaar Pearl Towers,47,393835.62,272.0,19.16,3,Outer Premium (3),0.423
+sale,flat,Emaar The Views,70,451755.55,206.0,18.38,3,Outer Premium (3),0.423
+sale,flat,Gulistan-e-Jauhar,69,107638.89,156.0,4.34,0,Central Value,0.423
+sale,flat,Gulshan-e-Iqbal,92,145904.26,150.0,1.32,0,Central Value,0.423
+sale,flat,Gulshan-e-Iqbal - Block 13-D2,32,114450.45,156.0,1.79,0,Central Value,0.423
+sale,flat,Gulshan-e-Iqbal Town,35,135135.14,121.0,2.86,0,Central Value,0.423
+sale,flat,Gulzar-e-Hijri,52,110384.05,122.0,5.6,0,Central Value,0.423
+sale,flat,HMR Waterfront,163,377528.09,160.0,18.98,3,Outer Premium (3),0.423
+sale,flat,Ittehad Commercial Area,32,271907.22,114.0,13.37,2,Outer Premium (2),0.423
+sale,flat,Jinnah Avenue,35,130331.75,200.0,8.97,0,Central Value,0.423
+sale,flat,Naya Nazimabad,99,139175.26,140.0,7.36,0,Central Value,0.423
+sale,flat,North Karachi,51,74358.97,83.0,6.41,0,Central Value,0.423
+sale,flat,North Nazimabad,56,118503.12,111.0,5.34,0,Central Value,0.423
+sale,flat,North Nazimabad - Block F,30,179977.73,183.5,4.59,0,Central Value,0.423
+sale,flat,Scheme 33,171,112612.61,128.0,6.83,0,Central Value,0.423
+sale,flat,Shaheed Millat Road,44,307027.03,222.0,5.31,1,Outer Premium,0.423
+sale,house,Askari 6,131,265000.0,300.0,16.17,0,Outer Premium,0.43
+sale,house,Bahria Hills,37,140000.0,500.0,26.01,1,Outer Value,0.43
+sale,house,Bahria Sports City,42,61857.14,350.0,36.51,1,Outer Value,0.43
+sale,house,Bahria Town - Ali Block,40,131600.0,125.0,28.09,1,Outer Value,0.43
+sale,house,Bahria Town - Precinct 1,36,145220.59,272.0,23.86,1,Outer Value,0.43
+sale,house,Bahria Town - Precinct 10-A,38,108500.0,200.0,26.69,1,Outer Value,0.43
+sale,house,Bahria Town - Precinct 11-A,33,105263.16,200.0,27.51,1,Outer Value,0.43
+sale,house,Bahria Town - Precinct 31,40,70212.77,235.0,34.15,1,Outer Value,0.43
+sale,house,Bahria Town - Precinct 8,34,136933.82,272.0,26.6,1,Outer Value,0.43
+sale,house,Capital Cooperative Housing Society,61,250000.0,240.0,6.63,2,Central Value,0.43
+sale,house,DHA Phase 4,54,412500.0,300.0,11.15,0,Outer Premium,0.43
+sale,house,DHA Phase 5,115,310000.0,515.0,13.16,0,Outer Premium,0.43
+sale,house,DHA Phase 6,250,368933.93,500.0,13.14,0,Outer Premium,0.43
+sale,house,DHA Phase 7,78,355000.0,500.0,11.19,0,Outer Premium,0.43
+sale,house,DHA Phase 7 Extension,40,575000.0,100.0,11.33,3,Central Premium,0.43
+sale,house,DHA Phase 8,312,550000.0,500.0,16.55,0,Outer Premium,0.43
+sale,house,Falcon Complex New Malir,141,285714.29,500.0,13.65,0,Outer Premium,0.43
+sale,house,Federal B Area,60,308333.33,120.0,2.04,3,Central Premium,0.43
+sale,house,Gulistan-e-Jauhar,41,233333.33,200.0,4.34,2,Central Value,0.43
+sale,house,Gulshan-e-Maymar,31,175000.0,240.0,11.76,2,Central Value,0.43
+sale,house,Naya Nazimabad,49,329166.67,120.0,7.36,3,Central Premium,0.43
+sale,house,North Karachi,64,242708.33,120.0,6.41,2,Central Value,0.43
+sale,house,North Nazimabad,63,229166.67,240.0,5.34,2,Central Value,0.43
+sale,house,Saadi Garden,30,169791.67,120.0,11.48,2,Central Value,0.43
+sale,house,Saadi Town,56,185416.67,120.0,9.47,2,Central Value,0.43
+sale,house,Saima Villas,30,130625.0,160.0,11.62,2,Central Value,0.43
+sale,house,Scheme 33,67,195833.33,120.0,6.83,2,Central Value,0.43
+sale,plot,Ali Garh Society,46,70833.33,400.0,8.76,3,Outer Premium,0.458
+sale,plot,Ali Garh Society - Sector 5A,32,60000.0,400.0,7.06,3,Outer Premium,0.458
+sale,plot,Andaleeb Cooperative Housing Society,64,150000.0,120.0,9.2,1,Central Premium,0.458
+sale,plot,Bahria Golf City,44,19500.0,500.0,24.86,0,Outer Value,0.458
+sale,plot,Bahria Hills,33,33000.0,500.0,26.01,0,Outer Value,0.458
+sale,plot,Bahria Paradise,37,18000.0,272.0,30.31,0,Outer Value,0.458
+sale,plot,Bahria Town - Ali Block,63,44000.0,125.0,28.09,2,Outer Value (2),0.458
+sale,plot,Bahria Town - Precinct 1,35,53308.82,272.0,23.86,0,Outer Value,0.458
+sale,plot,Bahria Town - Precinct 15,49,28787.88,125.0,29.15,2,Outer Value (2),0.458
+sale,plot,Bahria Town - Precinct 16,40,23713.24,272.0,27.77,0,Outer Value,0.458
+sale,plot,Bahria Town - Precinct 17,32,30000.0,500.0,26.6,0,Outer Value,0.458
+sale,plot,Bahria Town - Precinct 6,35,31250.0,272.0,25.39,0,Outer Value,0.458
+sale,plot,Bahria Town - Precinct 8,46,37213.52,272.0,26.6,0,Outer Value,0.458
+sale,plot,Bahria Town Karachi,185,19000.0,500.0,29.75,0,Outer Value,0.458
+sale,plot,DHA City - Sector 10,37,23000.0,500.0,36.51,0,Outer Value,0.458
+sale,plot,DHA City - Sector 11,43,21000.0,500.0,36.71,0,Outer Value,0.458
+sale,plot,DHA City - Sector 12,90,20000.0,500.0,39.76,0,Outer Value,0.458
+sale,plot,DHA City - Sector 13,75,21600.0,200.0,37.9,2,Outer Value (2),0.458
+sale,plot,DHA City - Sector 14,65,25000.0,125.0,39.05,2,Outer Value (2),0.458
+sale,plot,DHA City - Sector 15,31,22400.0,500.0,40.35,0,Outer Value,0.458
+sale,plot,DHA City - Sector 16,39,32500.0,1000.0,42.06,0,Outer Value,0.458
+sale,plot,DHA City - Sector 2,49,35000.0,300.0,37.41,0,Outer Value,0.458
+sale,plot,DHA City - Sector 3,48,42000.0,500.0,38.87,0,Outer Value,0.458
+sale,plot,DHA City - Sector 3C,37,38000.0,200.0,40.21,2,Outer Value (2),0.458
+sale,plot,DHA City - Sector 3D,30,44000.0,125.0,39.79,2,Outer Value (2),0.458
+sale,plot,DHA City - Sector 3E,33,33600.0,125.0,40.74,2,Outer Value (2),0.458
+sale,plot,DHA City - Sector 4,58,31666.67,300.0,36.03,0,Outer Value,0.458
+sale,plot,DHA City - Sector 5,50,29000.0,500.0,37.25,0,Outer Value,0.458
+sale,plot,DHA City - Sector 6,140,27200.0,125.0,40.03,2,Outer Value (2),0.458
+sale,plot,DHA City - Sector 7,91,29500.0,500.0,36.51,0,Outer Value,0.458
+sale,plot,DHA City - Sector 9,77,24000.0,300.0,40.01,0,Outer Value,0.458
+sale,plot,DHA City Karachi,100,30000.0,500.0,32.62,0,Outer Value,0.458
+sale,plot,DHA Phase 5,45,250000.0,500.0,13.16,3,Outer Premium,0.458
+sale,plot,DHA Phase 6,111,260000.0,1000.0,13.14,3,Outer Premium,0.458
+sale,plot,DHA Phase 7 Extension,57,383333.33,150.0,11.33,1,Central Premium,0.458
+sale,plot,DHA Phase 8,395,250000.0,500.0,16.55,3,Outer Premium,0.458
+sale,plot,DHA Phase 8 - Zone A,72,312500.0,1000.0,15.18,3,Outer Premium,0.458
+sale,plot,DHA Phase 8 - Zone B,67,300000.0,500.0,14.94,3,Outer Premium,0.458
+sale,plot,DHA Phase 8 - Zone C,60,199500.0,500.0,17.75,3,Outer Premium,0.458
+sale,plot,DHA Phase 8 - Zone D,62,205000.0,500.0,18.13,3,Outer Premium,0.458
+sale,plot,DHA Phase 8 - Zone E,91,250000.0,1000.0,17.03,3,Outer Premium,0.458
+sale,plot,DHA Phase 8 Extension,66,216666.67,300.0,17.42,3,Outer Premium,0.458
+sale,plot,Falaknaz Dreams,32,37916.67,120.0,15.02,1,Central Premium,0.458
+sale,plot,Faridi Niazi Society,38,92708.33,240.0,8.33,1,Central Premium,0.458
+sale,plot,Federal Government Employees Housing Foundation,31,104166.67,201.0,6.85,1,Central Premium,0.458
+sale,plot,Gandhara Society,65,135416.67,240.0,8.47,1,Central Premium,0.458
+sale,plot,Garden City,60,40000.0,240.0,14.13,1,Central Premium,0.458
+sale,plot,Gulshan-e-Maymar,83,70000.0,400.0,11.76,3,Outer Premium,0.458
+sale,plot,Gulshan-e-Maymar - Sector Q,33,75000.0,120.0,13.43,1,Central Premium,0.458
+sale,plot,Gulshan-e-Maymar - Sector W,30,65476.19,600.0,11.73,3,Outer Premium,0.458
+sale,plot,Gulshan-e-Mehran,130,28333.33,270.0,12.39,1,Central Premium,0.458
+sale,plot,Gulshan-e-Mehran - Block 1C,43,39583.33,240.0,12.59,1,Central Premium,0.458
+sale,plot,Gulshan-e-Roomi,94,93984.96,127.0,8.4,1,Central Premium,0.458
+sale,plot,Hansa Society,37,150000.0,120.0,8.38,1,Central Premium,0.458
+sale,plot,Malir Town Residency,42,40000.0,92.0,14.58,1,Central Premium,0.458
+sale,plot,Meerut Society,100,97500.0,400.0,8.86,3,Outer Premium,0.458
+sale,plot,Naya Nazimabad,179,195833.33,120.0,7.36,1,Central Premium,0.458
+sale,plot,Naya Nazimabad - Block A,35,258333.33,160.0,7.84,1,Central Premium,0.458
+sale,plot,Naya Nazimabad - Block C,67,241875.0,160.0,8.99,1,Central Premium,0.458
+sale,plot,Naya Nazimabad - Block D,92,231250.0,160.0,9.37,1,Central Premium,0.458
+sale,plot,Naya Nazimabad - Block M,78,141666.67,120.0,8.82,1,Central Premium,0.458
+sale,plot,North Town Residency,117,60000.0,120.0,11.01,1,Central Premium,0.458
+sale,plot,PIA Society,48,94791.67,240.0,8.82,1,Central Premium,0.458
+sale,plot,Pak Ideal Cooperative Housing Society,40,111250.0,516.5,7.59,3,Outer Premium,0.458
+sale,plot,Pakistan Audit Department Society,33,135000.0,240.0,5.36,1,Central Premium,0.458
+sale,plot,Pakistan Merchant Navy Society,42,128125.0,600.0,5.01,3,Outer Premium,0.458
+sale,plot,Pir Ahmed Zaman Town,32,65000.0,120.0,11.26,1,Central Premium,0.458
+sale,plot,Pir Ahmed Zaman Town - Block 1,37,89166.67,120.0,10.53,1,Central Premium,0.458
+sale,plot,Pir Ahmed Zaman Town - Block 2,30,64583.33,240.0,10.89,1,Central Premium,0.458
+sale,plot,Pir Ahmed Zaman Town - Block 3,58,58333.33,180.0,11.32,1,Central Premium,0.458
+sale,plot,Pir Ahmed Zaman Town - Block 4,37,75000.0,143.0,10.76,1,Central Premium,0.458
+sale,plot,Pir Gul Hassan Town,121,35000.0,120.0,10.16,1,Central Premium,0.458
+sale,plot,Radio Pakistan Employees Cooperative Society,55,120833.33,120.0,9.24,1,Central Premium,0.458
+sale,plot,Saadi Garden,73,70833.33,120.0,11.48,1,Central Premium,0.458
+sale,plot,Saadi Garden - Block 2,45,73333.33,120.0,11.36,1,Central Premium,0.458
+sale,plot,Saadi Garden - Block 3,35,75000.0,120.0,11.36,1,Central Premium,0.458
+sale,plot,Saadi Garden - Block 5,30,87500.0,120.0,10.68,1,Central Premium,0.458
+sale,plot,Saadi Town,35,89583.33,146.0,9.47,1,Central Premium,0.458
+sale,plot,Sachal Sarmast Society,58,39375.0,120.0,6.2,1,Central Premium,0.458
+sale,plot,Sadaf Cooperative Housing Society,30,109375.0,200.0,4.77,1,Central Premium,0.458
+sale,plot,Sahafee Society,34,75000.0,120.0,6.53,1,Central Premium,0.458
+sale,plot,Scheme 33,322,82500.0,200.0,6.83,1,Central Premium,0.458
+sale,plot,Scheme 33 - Sector 17-A,30,150000.0,240.0,5.63,1,Central Premium,0.458
+sale,plot,Scheme 33 - Sector 27-A,57,63333.33,120.0,8.6,1,Central Premium,0.458
+sale,plot,Scheme 33 - Sector 51-A,37,58333.33,120.0,9.96,1,Central Premium,0.458
+sale,plot,Scheme 33 - Sector 52-A,43,83333.33,200.0,10.23,1,Central Premium,0.458
+sale,plot,Sector 25-A - Karachi Bar Association Cooperative Housing Society,43,110416.67,240.0,7.47,1,Central Premium,0.458
+sale,plot,Sector 31 - Punjabi Saudagar City Phase 2,61,141666.67,120.0,8.28,1,Central Premium,0.458
+sale,plot,Sector 32 - Punjabi Saudagar City Phase 1,31,137500.0,120.0,8.67,1,Central Premium,0.458
