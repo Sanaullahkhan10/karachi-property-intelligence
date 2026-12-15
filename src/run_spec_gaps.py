@@ -1,4 +1,4 @@
-﻿# Build area scorecards, clustered area segments, and regression-controlled feature premiums.
+# Build area scorecards, clustered area segments, and regression-controlled feature premiums.
 # Run it from the project folder: python src\run_spec_gaps.py
 
 from pathlib import Path

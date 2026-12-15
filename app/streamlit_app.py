@@ -14,6 +14,8 @@ page = st.navigation(
         st.Page("views/estimator.py", title="Price estimator", icon=":material/calculate:"),
         st.Page("views/deal_checker.py", title="Deal checker", icon=":material/fact_check:"),
         st.Page("views/recommender.py", title="Area finder", icon=":material/travel_explore:"),
+        st.Page("views/insights.py", title="Market insights", icon=":material/insights:"),
+        st.Page("views/methods.py", title="Methods & model card", icon=":material/menu_book:"),
     ]
 )
 

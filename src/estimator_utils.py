@@ -13,6 +13,7 @@ import pandas as pd
 import sklearn
 
 from feature_utils import distance_km
+from insights_utils import load_typical_error_percent
 from interval_utils import group_keys
 from model_utils import CATEGORY_COLUMNS, build_matrix
 from shap_utils import merge_shap_columns
@@ -24,7 +25,7 @@ MAX_PUSH_GAP = 0.001  # largest allowed gap between the SHAP sum and the forest 
 
 # Median error on areas the model had not seen, listings with a price reference
 # (DECISIONS RESULT after 5.9h). Step 7.9 reads these numbers from the reports instead.
-TYPICAL_ERROR_PERCENT = {"sale_home": 17.1, "rent_home": 14.6, "sale_plot": 22.4}
+TYPICAL_ERROR_PERCENT = load_typical_error_percent()
 
 # Plain English names for the model features. Features with the same name are added together.
 DRIVER_LABELS = {

@@ -1,4 +1,4 @@
-﻿import numpy as np
+import numpy as np
 import pandas as pd
 
 from run_linear_model import make_linear_pipeline, predict_linear_oof
