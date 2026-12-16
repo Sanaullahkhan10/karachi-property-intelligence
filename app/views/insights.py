@@ -3,8 +3,9 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from app_data import TYPE_LABELS, format_pkr, load_table
+from app_data import TYPE_LABELS, load_table
 from format_utils import format_half_up
+from growth_utils import display_place
 from insights_utils import filter_scorecards, load_report, summarize_segments
 
 PAGE_STYLE = """
@@ -144,41 +145,37 @@ st.caption(
 )
 gr = data["growth"][data["growth"]["purpose"] == purpose].copy()
 if not gr.empty:
-    gr = gr.sort_values("ratio_2026_to_2019", ascending=False)
-    st.dataframe(
-        gr[
-            [
-                "place",
-                "rows_2019",
-                "rows_2026",
-                "ratio_2026_to_2019",
-                "ci_low",
-                "ci_high",
-                "confidence",
-            ]
-        ],
-        use_container_width=True,
-        hide_index=True,
+    # One property type at a time so each place appears once
+    type_group = st.selectbox(
+        "Property type", sorted(gr["type_group"].unique()), key="growth_type"
     )
+    gr = gr[gr["type_group"] == type_group].copy()
+    gr["place"] = gr["place_key"].map(display_place)
+    gr = gr.sort_values("ratio", ascending=False)
+    columns = ["place", "rows_2018_19", "rows_2026", "ratio"]
+    columns += ["ci_low", "ci_high", "confidence"]
+    st.dataframe(gr[columns], width="stretch", hide_index=True)
+
+    # Rank only places with high or medium confidence
     high_med = gr[gr["confidence"].isin(["high", "medium"])].head(15)
     if not high_med.empty:
         st.caption(
-            f"Showing top {len(high_med)} places with high or medium confidence "
-            "(low-confidence places are excluded from ranking)."
+            f"Chart: {len(high_med)} places with high or medium confidence, "
+            "sorted by ratio (highest first)."
         )
         gr_chart = (
             alt.Chart(high_med)
             .mark_bar(cornerRadiusEnd=4)
             .encode(
-                x=alt.X("ratio_2026_to_2019:Q", title="2026 / 2018-19 nominal ratio (x)"),
-                y=alt.Y("place:N", sort="-x", title=None),
-                tooltip=["place", "ratio_2026_to_2019", "ci_low", "ci_high", "confidence"],
+                x=alt.X("ratio:Q", title="2026 / 2018-19 asking price ratio (x)"),
+                y=alt.Y("place:N", sort=high_med["place"].tolist(), title=None),
+                tooltip=["place", "ratio", "ci_low", "ci_high", "confidence"],
             )
             .properties(height=360)
         )
-        st.altair_chart(gr_chart, use_container_width=True)
+        st.altair_chart(gr_chart, width="stretch")
         top_row = high_med.iloc[0]
         st.caption(
-            f"Highest ranked: {top_row['place']} at {format_half_up(top_row['ratio_2026_to_2019'], 2)}x "
-            f"(typical sale price/sq yd {format_pkr(top_row.get('median_2026', 0)) if 'median_2026' in top_row else 'see table'})."
+            f"Highest ranked: {top_row['place']} at "
+            f"{format_half_up(top_row['ratio'], 2)}x."
         )
