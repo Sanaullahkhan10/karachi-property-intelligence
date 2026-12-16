@@ -1,4 +1,4 @@
-# KHI Atlas â€” Karachi Property Intelligence
+# KHI Atlas - Karachi Property Intelligence
 
 [![CI](https://github.com/Sanaullahkhan10/karachi-property-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/Sanaullahkhan10/karachi-property-intelligence/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/License-MIT-0f5f58.svg)
@@ -6,8 +6,8 @@
 End-to-end real estate analytics, price estimation, and area intelligence for Karachi: data cleaning across three listing snapshots, DuckDB SQL views, Random Forest and Ridge price models with grouped cross-validation, calibrated prediction intervals, SHAP explanations, regression-controlled feature premiums, an area recommender, a public static showcase (`site/`), and a 6-page Streamlit app (`app/`).
 
 ## Live surfaces
-- **Public showcase (GitHub Pages):** [sanaullahkhan10.github.io/karachi-property-intelligence](https://sanaullahkhan10.github.io/karachi-property-intelligence/) â€” Price Map, Budget Explorer, Rent vs Buy & Salary Check, and Area Compare & Share Card.
-- **ML Workbench (Streamlit app):** `streamlit run app/streamlit_app.py` â€” Overview, Price Estimator (80%/90% ranges + SHAP), Deal Checker, Area Finder, Market Insights (scorecards, KMeans segments, controlled premiums, 2018-19 vs 2026 growth), and Methods & Model Card.
+- **Public showcase (GitHub Pages):** [sanaullahkhan10.github.io/karachi-property-intelligence](https://sanaullahkhan10.github.io/karachi-property-intelligence/) - Price Map, Budget Explorer, Rent vs Buy & Salary Check, and Area Compare & Share Card.
+- **ML Workbench (Streamlit app):** `streamlit run app/streamlit_app.py` - Overview, Price Estimator (80%/90% ranges + SHAP), Deal Checker, Area Finder, Market Insights (scorecards, KMeans segments, controlled premiums, 2018-19 vs 2026 growth), and Methods & Model Card.
 
 ## Architecture
 ```mermaid
