@@ -32,7 +32,7 @@ st.caption(
 
 st.subheader("1. Model comparison on unseen areas (checked rows)")
 comp = build_model_comparison_table(data["models"], data["linear"])
-st.dataframe(comp, use_container_width=True, hide_index=True)
+st.dataframe(comp, width="stretch", hide_index=True)
 
 comp_chart = (
     alt.Chart(comp)
@@ -46,14 +46,14 @@ comp_chart = (
     )
     .properties(height=280)
 )
-st.altair_chart(comp_chart, use_container_width=True)
+st.altair_chart(comp_chart, width="stretch")
 
 st.subheader("2. Prediction interval coverage (unseen out-of-fold)")
 st.caption(
     "80% and 90% ranges are calibrated from unseen out-of-fold log errors per area-quality status. "
     "Areas marked not_checked have wider intervals."
 )
-st.dataframe(data["intervals"], use_container_width=True, hide_index=True)
+st.dataframe(data["intervals"], width="stretch", hide_index=True)
 
 st.subheader("3. What drives model predictions (SHAP importance)")
 st.caption("SHAP shows how the Random Forest uses each feature; it does not prove causality.")
@@ -69,7 +69,7 @@ shap_chart = (
     )
     .properties(height=280)
 )
-st.altair_chart(shap_chart, use_container_width=True)
+st.altair_chart(shap_chart, width="stretch")
 
 st.subheader("4. Data sources and honest limits")
 st.markdown(

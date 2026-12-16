@@ -71,7 +71,7 @@ else:
         )
         .properties(height=200)
     )
-    st.altair_chart(bar, use_container_width=True)
+    st.altair_chart(bar, width="stretch")
     st.dataframe(
         sc[
             [
@@ -85,7 +85,7 @@ else:
                 "yield_score",
             ]
         ],
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -108,8 +108,8 @@ else:
         )
         .properties(height=340)
     )
-    st.altair_chart(scatter, use_container_width=True)
-    st.dataframe(seg_summary, use_container_width=True, hide_index=True)
+    st.altair_chart(scatter, width="stretch")
+    st.dataframe(seg_summary, width="stretch", hide_index=True)
 
 st.subheader("3. Feature premiums: raw average vs regression controls")
 st.caption(
@@ -136,7 +136,7 @@ prem_chart = (
     )
     .properties(height=320)
 )
-st.altair_chart(prem_chart, use_container_width=True)
+st.altair_chart(prem_chart, width="stretch")
 
 st.subheader("4. Nominal asking-price ratio: 2018-19 vs 2026")
 st.caption(
