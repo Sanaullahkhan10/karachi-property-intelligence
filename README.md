@@ -22,7 +22,7 @@ flowchart LR
 ```
 
 ## Status
-Complete (Phase 8). Implemented: cleaning pipeline for three snapshots (2018-19, 2023, 2026), data quality report, DuckDB SQL layer, 5 executed notebooks, Random Forest + Ridge comparison models with `GroupKFold` unseen-area validation, calibrated 80%/90% intervals, SHAP explanations, area scorecards, KMeans area segments, regression-controlled feature premiums, area recommender with offline evaluation, 4-page public showcase (`site/`), 6-page Streamlit app (`app/`), 464 automated Python/JS tests, and CI.
+Complete (Phase 8). Implemented: cleaning pipeline for three snapshots (2018-19, 2023, 2026), data quality report, DuckDB SQL layer, 5 executed notebooks, Random Forest + Ridge comparison models with `GroupKFold` unseen-area validation, calibrated 80%/90% intervals, SHAP explanations, area scorecards, KMeans area segments, regression-controlled feature premiums, area recommender with offline evaluation, 4-page public showcase (`site/`), 6-page Streamlit app (`app/`), 476 automated tests (pytest, including Node.js checks of the site logic), and CI.
 
 ## Notebooks
 
