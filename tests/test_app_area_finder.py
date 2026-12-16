@@ -1,4 +1,4 @@
-"""Run the area finder page without a browser, and check its wording helpers."""
+﻿"""Run the area finder page without a browser, and check its wording helpers."""
 from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
@@ -6,7 +6,7 @@ from streamlit.testing.v1 import AppTest
 from app_data import load_table
 from finder_utils import growth_text, near_text, need_labels, similar_html
 
-PAGE = str(Path(__file__).resolve().parents[1] / "app" / "views" / "recommender.py")
+PAGE = str(Path(__file__).resolve().parents[1] / "app" / "views" / "area_finder.py")
 
 
 def start_page():
