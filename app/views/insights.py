@@ -45,7 +45,7 @@ type_group = col2.selectbox(
     format_func=lambda t: TYPE_LABELS.get(t, t.title()),
 )
 
-st.subheader("1. Area scorecards (0 to 100 percentile)")
+st.subheader("1. Area scorecards (score 0 to 100)")
 sc = filter_scorecards(data["scorecards"], purpose, type_group)
 if sc.empty:
     st.info("No scorecards available for this selection.")
@@ -59,13 +59,13 @@ else:
         {"Metric": "Amenities (furnished or parking tag)", "Score": row["amenities_score"]},
     ]
     if pd.notna(row["yield_score"]):
-        score_rows.append({"Metric": "Gross yield (verified 20+ each side)", "Score": row["yield_score"]})
+        score_rows.append({"Metric": "Rent as share of price (20+ each side)", "Score": row["yield_score"]})
     score_df = pd.DataFrame(score_rows).dropna()
     bar = (
         alt.Chart(score_df)
         .mark_bar(cornerRadiusEnd=4)
         .encode(
-            x=alt.X("Score:Q", scale=alt.Scale(domain=[0, 100]), title="Percentile score (0-100)"),
+            x=alt.X("Score:Q", scale=alt.Scale(domain=[0, 100]), title="Score (0-100)"),
             y=alt.Y("Metric:N", sort="-x", title=None),
             tooltip=["Metric", "Score"],
         )
@@ -101,7 +101,7 @@ else:
         .mark_circle()
         .encode(
             x=alt.X("dist_centre_km:Q", title="Distance from listing centre (km)"),
-            y=alt.Y("median_price_per_sq_yd:Q", title="Median price per sq yd (PKR)"),
+            y=alt.Y("median_price_per_sq_yd:Q", title="Typical price per sq yd (PKR)"),
             size=alt.Size("listings:Q", title="Listings"),
             color=alt.Color("segment_label:N", title="Segment"),
             tooltip=["area", "segment_label", "listings", "median_price_per_sq_yd", "median_area_sq_yd"],
