@@ -26,4 +26,9 @@ st.sidebar.caption(
     "The license of this snapshot is unverified. Rent is assumed to be monthly."
 )
 
+st.sidebar.page_link(
+    "https://sanaullahkhan10.github.io/karachi-property-intelligence/",
+    label="Public showcase (map and budget tools)",
+    icon=":material/open_in_new:",
+)
 page.run()
