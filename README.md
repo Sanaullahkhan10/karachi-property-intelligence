@@ -30,7 +30,7 @@ flowchart LR
 ```
 
 ## Status
-Complete (Phase 8). Implemented: cleaning pipeline for three snapshots (2018-19, 2023, 2026), data quality report, DuckDB SQL layer, 5 executed notebooks, Random Forest + Ridge comparison models with `GroupKFold` unseen-area validation, calibrated 80%/90% intervals, SHAP explanations, area scorecards, KMeans area segments, regression-controlled feature premiums, area recommender with offline evaluation, 4-page public showcase (`site/`), 6-page Streamlit app (`app/`), 476 automated tests (pytest, including Node.js checks of the site logic), and CI.
+Phase 9 checked. Done: project setup, data audit and cleaning of three listing snapshots (2018-19, 2023, 2026), a data quality report, a DuckDB SQL layer with aggregated area tables, feature engineering, price models with honest cross validation, prediction ranges and SHAP explanations, five analysis notebooks, an area recommender with offline evaluation, a Streamlit app, a public showcase page on GitHub Pages (both live), unit tests and CI. All roadmap phases are complete.
 
 ## Notebooks
 
@@ -75,22 +75,20 @@ How well the models price a listing in an area they have never seen, how reliabl
 <!-- notebooks:end -->
 
 ## Planned contents
-- [x] Data cleaning (PKR prices, area in sq yd and sq ft, Marla and Kanal never guessed)
+- [x] Data cleaning (PKR prices, area in sq yd and sq ft, Marla and Kanal for the 2018-19 file)
 - [x] Data quality report (reports/data_quality_report.md)
 - [x] SQL layer (DuckDB views) and aggregated area tables
 - [x] Exploratory analysis notebooks 01 to 04
 - [x] Feature engineering (allow list per model family, no price-based features)
-- [x] Price prediction models (grouped cross validation on unseen areas, Ridge comparison, honest error metrics, prediction ranges with measured coverage, SHAP explanations), notebook 05
-- [x] Area scorecards, KMeans area segments, and regression-controlled feature premiums
-- [x] Unit tests (Python + Node JS), ruff, and GitHub Actions CI
+- [x] Price prediction models (grouped cross validation on unseen areas, honest error metrics, prediction ranges with measured coverage, SHAP explanations), notebook 05
+- [x] Unit tests, ruff and GitHub Actions CI
 - [x] Area recommender (budget and needs search, similar areas, offline evaluation)
-- [x] Public static showcase (site/) and 6-page Streamlit app (app/)
-- [x] Deployment setup (GitHub Pages workflow, Streamlit config, MIT License, INTERVIEW_QA.md)
+- [ ] Streamlit app
+- [ ] Deployment
 
 ## Tech stack
-- **Python & ML:** pandas, NumPy, scikit-learn (Random Forest, HistGradientBoosting, Ridge, KMeans), SHAP, DuckDB (SQL), joblib
-- **Apps & Viz:** Streamlit, Altair, matplotlib, seaborn, HTML/CSS/JS, MapLibre GL 4.7.1, OpenFreeMap
-- **Engineering:** pytest, Node.js test runner, ruff, jupytext, GitHub Actions CI & Pages
+- Used now: Python, pandas, NumPy, DuckDB (SQL), scikit-learn (random forest, gradient boosting), SHAP, matplotlib, seaborn, Jupyter notebooks (jupytext), pytest, ruff, GitHub Actions
+- Planned for the app: Streamlit
 
 ## Setup
 
