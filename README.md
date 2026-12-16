@@ -7,7 +7,7 @@ End-to-end real estate analytics, price estimation, and area intelligence for Ka
 
 ## Live surfaces
 - **Public showcase (GitHub Pages):** [sanaullahkhan10.github.io/karachi-property-intelligence](https://sanaullahkhan10.github.io/karachi-property-intelligence/) - Price Map, Budget Explorer, Rent vs Buy & Salary Check, and Area Compare & Share Card.
-- **ML Workbench (Streamlit app):** `streamlit run app/streamlit_app.py` - Overview, Price Estimator (80%/90% ranges + SHAP), Deal Checker, Area Finder, Market Insights (scorecards, KMeans segments, controlled premiums, 2018-19 vs 2026 growth), and Methods & Model Card.
+- **ML Workbench (Streamlit app):** [khi-atlas.streamlit.app](https://khi-atlas.streamlit.app/) (or run it locally with `streamlit run app/streamlit_app.py`) - Overview, Price Estimator (80%/90% ranges + SHAP), Deal Checker, Area Finder, Market Insights (scorecards, KMeans segments, controlled premiums, 2018-19 vs 2026 growth), and Methods & Model Card.
 
 ## Architecture
 ```mermaid
