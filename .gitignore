@@ -24,3 +24,7 @@ data/interim/
 Thumbs.db
 .pytest_cache/
 .ruff_cache/
+# Packaging folders created by pip install -e .
+*.egg-info/
+build/
+dist/

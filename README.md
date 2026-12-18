@@ -95,6 +95,7 @@ How well the models price a listing in an area they have never seen, how reliabl
     python -m venv .venv
     .\.venv\Scripts\Activate.ps1
     pip install -r requirements.txt
+    pip install -e .
     streamlit run app/streamlit_app.py
 
 ## Data sources
